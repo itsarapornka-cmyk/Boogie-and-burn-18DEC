@@ -1,0 +1,382 @@
+{
+  "app": "Boogie & Burn",
+  "totalMoves": 46,
+  "categories": {
+    "Squats & Lunges": 9,
+    "Hinges & Glutes": 6,
+    "Pull & Shoulders": 7,
+    "Push & Power": 6,
+    "Core & Conditioning": 15,
+    "Accessory / Swaps": 3
+  },
+  "moves": [
+    {
+      "id": 1,
+      "slug": "goblet-squat",
+      "filename": "goblet-squat.webp",
+      "imgPath": "./moves/goblet-squat.webp",
+      "category": "Squats & Lunges",
+      "model": "female"
+    },
+    {
+      "id": 2,
+      "slug": "fast-air-squat",
+      "filename": "fast-air-squat.webp",
+      "imgPath": "./moves/fast-air-squat.webp",
+      "category": "Squats & Lunges",
+      "model": "male"
+    },
+    {
+      "id": 3,
+      "slug": "jump-squat",
+      "filename": "jump-squat.webp",
+      "imgPath": "./moves/jump-squat.webp",
+      "category": "Squats & Lunges",
+      "model": "female"
+    },
+    {
+      "id": 4,
+      "slug": "bulgarian-split-squat",
+      "filename": "bulgarian-split-squat.webp",
+      "imgPath": "./moves/bulgarian-split-squat.webp",
+      "category": "Squats & Lunges",
+      "model": "male"
+    },
+    {
+      "id": 5,
+      "slug": "reverse-lunge",
+      "filename": "reverse-lunge.webp",
+      "imgPath": "./moves/reverse-lunge.webp",
+      "category": "Squats & Lunges",
+      "model": "female"
+    },
+    {
+      "id": 6,
+      "slug": "db-squat-to-press",
+      "filename": "db-squat-to-press.webp",
+      "imgPath": "./moves/db-squat-to-press.webp",
+      "category": "Squats & Lunges",
+      "model": "male"
+    },
+    {
+      "id": 7,
+      "slug": "db-thruster",
+      "filename": "db-thruster.webp",
+      "imgPath": "./moves/db-thruster.webp",
+      "category": "Squats & Lunges",
+      "model": "female"
+    },
+    {
+      "id": 8,
+      "slug": "rdl-to-drop-squat",
+      "filename": "rdl-to-drop-squat.webp",
+      "imgPath": "./moves/rdl-to-drop-squat.webp",
+      "category": "Squats & Lunges",
+      "model": "male"
+    },
+    {
+      "id": 9,
+      "slug": "standing-hip-abduction",
+      "filename": "standing-hip-abduction.webp",
+      "imgPath": "./moves/standing-hip-abduction.webp",
+      "category": "Squats & Lunges",
+      "model": "female"
+    },
+    {
+      "id": 10,
+      "slug": "hip-thrust",
+      "filename": "hip-thrust.webp",
+      "imgPath": "./moves/hip-thrust.webp",
+      "category": "Hinges & Glutes",
+      "model": "female"
+    },
+    {
+      "id": 11,
+      "slug": "glute-bridge",
+      "filename": "glute-bridge.webp",
+      "imgPath": "./moves/glute-bridge.webp",
+      "category": "Hinges & Glutes",
+      "model": "male"
+    },
+    {
+      "id": 12,
+      "slug": "romanian-deadlift",
+      "filename": "romanian-deadlift.webp",
+      "imgPath": "./moves/romanian-deadlift.webp",
+      "category": "Hinges & Glutes",
+      "model": "male"
+    },
+    {
+      "id": 13,
+      "slug": "good-morning",
+      "filename": "good-morning.webp",
+      "imgPath": "./moves/good-morning.webp",
+      "category": "Hinges & Glutes",
+      "model": "female"
+    },
+    {
+      "id": 14,
+      "slug": "kb-swing",
+      "filename": "kb-swing.webp",
+      "imgPath": "./moves/kb-swing.webp",
+      "category": "Hinges & Glutes",
+      "model": "male"
+    },
+    {
+      "id": 15,
+      "slug": "sumo-deadlift-high-pull",
+      "filename": "sumo-deadlift-high-pull.webp",
+      "imgPath": "./moves/sumo-deadlift-high-pull.webp",
+      "category": "Hinges & Glutes",
+      "model": "female"
+    },
+    {
+      "id": 16,
+      "slug": "gorilla-row",
+      "filename": "gorilla-row.webp",
+      "imgPath": "./moves/gorilla-row.webp",
+      "category": "Pull & Shoulders",
+      "model": "male"
+    },
+    {
+      "id": 17,
+      "slug": "bent-over-db-row",
+      "filename": "bent-over-db-row.webp",
+      "imgPath": "./moves/bent-over-db-row.webp",
+      "category": "Pull & Shoulders",
+      "model": "female"
+    },
+    {
+      "id": 18,
+      "slug": "single-arm-db-row",
+      "filename": "single-arm-db-row.webp",
+      "imgPath": "./moves/single-arm-db-row.webp",
+      "category": "Pull & Shoulders",
+      "model": "male"
+    },
+    {
+      "id": 19,
+      "slug": "db-pull-over",
+      "filename": "db-pull-over.webp",
+      "imgPath": "./moves/db-pull-over.webp",
+      "category": "Pull & Shoulders",
+      "model": "female"
+    },
+    {
+      "id": 20,
+      "slug": "lateral-raise",
+      "filename": "lateral-raise.webp",
+      "imgPath": "./moves/lateral-raise.webp",
+      "category": "Pull & Shoulders",
+      "model": "female"
+    },
+    {
+      "id": 21,
+      "slug": "band-pull-apart",
+      "filename": "band-pull-apart.webp",
+      "imgPath": "./moves/band-pull-apart.webp",
+      "category": "Pull & Shoulders",
+      "model": "male"
+    },
+    {
+      "id": 22,
+      "slug": "y-t-w-raise",
+      "filename": "y-t-w-raise.webp",
+      "imgPath": "./moves/y-t-w-raise.webp",
+      "category": "Pull & Shoulders",
+      "model": "female"
+    },
+    {
+      "id": 23,
+      "slug": "push-up",
+      "filename": "push-up.webp",
+      "imgPath": "./moves/push-up.webp",
+      "category": "Push & Power",
+      "model": "male"
+    },
+    {
+      "id": 24,
+      "slug": "floor-press",
+      "filename": "floor-press.webp",
+      "imgPath": "./moves/floor-press.webp",
+      "category": "Push & Power",
+      "model": "female"
+    },
+    {
+      "id": 25,
+      "slug": "overhead-press",
+      "filename": "overhead-press.webp",
+      "imgPath": "./moves/overhead-press.webp",
+      "category": "Push & Power",
+      "model": "male"
+    },
+    {
+      "id": 26,
+      "slug": "shoulder-press",
+      "filename": "shoulder-press.webp",
+      "imgPath": "./moves/shoulder-press.webp",
+      "category": "Push & Power",
+      "model": "female"
+    },
+    {
+      "id": 27,
+      "slug": "db-snatch",
+      "filename": "db-snatch.webp",
+      "imgPath": "./moves/db-snatch.webp",
+      "category": "Push & Power",
+      "model": "male"
+    },
+    {
+      "id": 28,
+      "slug": "db-clean-and-press",
+      "filename": "db-clean-and-press.webp",
+      "imgPath": "./moves/db-clean-and-press.webp",
+      "category": "Push & Power",
+      "model": "female"
+    },
+    {
+      "id": 29,
+      "slug": "forearm-plank",
+      "filename": "forearm-plank.webp",
+      "imgPath": "./moves/forearm-plank.webp",
+      "category": "Core & Conditioning",
+      "model": "male"
+    },
+    {
+      "id": 30,
+      "slug": "plank-shoulder-tap",
+      "filename": "plank-shoulder-tap.webp",
+      "imgPath": "./moves/plank-shoulder-tap.webp",
+      "category": "Core & Conditioning",
+      "model": "female"
+    },
+    {
+      "id": 31,
+      "slug": "dead-bug",
+      "filename": "dead-bug.webp",
+      "imgPath": "./moves/dead-bug.webp",
+      "category": "Core & Conditioning",
+      "model": "male"
+    },
+    {
+      "id": 32,
+      "slug": "leg-drop",
+      "filename": "leg-drop.webp",
+      "imgPath": "./moves/leg-drop.webp",
+      "category": "Core & Conditioning",
+      "model": "female"
+    },
+    {
+      "id": 33,
+      "slug": "leg-drop-hip-raise",
+      "filename": "leg-drop-hip-raise.webp",
+      "imgPath": "./moves/leg-drop-hip-raise.webp",
+      "category": "Core & Conditioning",
+      "model": "male"
+    },
+    {
+      "id": 34,
+      "slug": "flutter-kick",
+      "filename": "flutter-kick.webp",
+      "imgPath": "./moves/flutter-kick.webp",
+      "category": "Core & Conditioning",
+      "model": "female"
+    },
+    {
+      "id": 35,
+      "slug": "russian-twist",
+      "filename": "russian-twist.webp",
+      "imgPath": "./moves/russian-twist.webp",
+      "category": "Core & Conditioning",
+      "model": "male"
+    },
+    {
+      "id": 36,
+      "slug": "bicycle-crunch",
+      "filename": "bicycle-crunch.webp",
+      "imgPath": "./moves/bicycle-crunch.webp",
+      "category": "Core & Conditioning",
+      "model": "female"
+    },
+    {
+      "id": 37,
+      "slug": "v-up",
+      "filename": "v-up.webp",
+      "imgPath": "./moves/v-up.webp",
+      "category": "Core & Conditioning",
+      "model": "male"
+    },
+    {
+      "id": 38,
+      "slug": "elevated-crunch",
+      "filename": "elevated-crunch.webp",
+      "imgPath": "./moves/elevated-crunch.webp",
+      "category": "Core & Conditioning",
+      "model": "female"
+    },
+    {
+      "id": 39,
+      "slug": "sit-up",
+      "filename": "sit-up.webp",
+      "imgPath": "./moves/sit-up.webp",
+      "category": "Core & Conditioning",
+      "model": "male"
+    },
+    {
+      "id": 40,
+      "slug": "mountain-climber",
+      "filename": "mountain-climber.webp",
+      "imgPath": "./moves/mountain-climber.webp",
+      "category": "Core & Conditioning",
+      "model": "female"
+    },
+    {
+      "id": 41,
+      "slug": "burpee",
+      "filename": "burpee.webp",
+      "imgPath": "./moves/burpee.webp",
+      "category": "Core & Conditioning",
+      "model": "male"
+    },
+    {
+      "id": 42,
+      "slug": "high-knees",
+      "filename": "high-knees.webp",
+      "imgPath": "./moves/high-knees.webp",
+      "category": "Core & Conditioning",
+      "model": "female"
+    },
+    {
+      "id": 43,
+      "slug": "marching-punches",
+      "filename": "marching-punches.webp",
+      "imgPath": "./moves/marching-punches.webp",
+      "category": "Core & Conditioning",
+      "model": "male"
+    },
+    {
+      "id": 44,
+      "slug": "lateral-band-walk",
+      "filename": "lateral-band-walk.webp",
+      "imgPath": "./moves/lateral-band-walk.webp",
+      "category": "Accessory / Swaps",
+      "model": "female"
+    },
+    {
+      "id": 45,
+      "slug": "side-plank-hip-lift",
+      "filename": "side-plank-hip-lift.webp",
+      "imgPath": "./moves/side-plank-hip-lift.webp",
+      "category": "Accessory / Swaps",
+      "model": "male"
+    },
+    {
+      "id": 46,
+      "slug": "band-pulldown",
+      "filename": "band-pulldown.webp",
+      "imgPath": "./moves/band-pulldown.webp",
+      "category": "Accessory / Swaps",
+      "model": "female"
+    }
+  ]
+}
