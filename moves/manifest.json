@@ -1,0 +1,938 @@
+{
+  "version": "2.0",
+  "totalMoves": 92,
+  "batches": {
+    "1": {
+      "range": "1-46",
+      "count": 46,
+      "status": "ready"
+    },
+    "2": {
+      "range": "47-92",
+      "count": 46,
+      "status": "pending_images"
+    }
+  },
+  "moves": [
+    {
+      "id": 1,
+      "slug": "goblet-squat",
+      "category": "Squats & Lunges",
+      "model": "female",
+      "file": "goblet-squat.webp",
+      "imgPath": "./moves/goblet-squat.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 2,
+      "slug": "fast-air-squat",
+      "category": "Squats & Lunges",
+      "model": "male",
+      "file": "fast-air-squat.webp",
+      "imgPath": "./moves/fast-air-squat.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 3,
+      "slug": "jump-squat",
+      "category": "Squats & Lunges",
+      "model": "female",
+      "file": "jump-squat.webp",
+      "imgPath": "./moves/jump-squat.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 4,
+      "slug": "bulgarian-split-squat",
+      "category": "Squats & Lunges",
+      "model": "male",
+      "file": "bulgarian-split-squat.webp",
+      "imgPath": "./moves/bulgarian-split-squat.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 5,
+      "slug": "reverse-lunge",
+      "category": "Squats & Lunges",
+      "model": "female",
+      "file": "reverse-lunge.webp",
+      "imgPath": "./moves/reverse-lunge.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 6,
+      "slug": "db-squat-to-press",
+      "category": "Squats & Lunges",
+      "model": "male",
+      "file": "db-squat-to-press.webp",
+      "imgPath": "./moves/db-squat-to-press.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 7,
+      "slug": "db-thruster",
+      "category": "Squats & Lunges",
+      "model": "female",
+      "file": "db-thruster.webp",
+      "imgPath": "./moves/db-thruster.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 8,
+      "slug": "rdl-to-drop-squat",
+      "category": "Squats & Lunges",
+      "model": "male",
+      "file": "rdl-to-drop-squat.webp",
+      "imgPath": "./moves/rdl-to-drop-squat.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 9,
+      "slug": "standing-hip-abduction",
+      "category": "Squats & Lunges",
+      "model": "female",
+      "file": "standing-hip-abduction.webp",
+      "imgPath": "./moves/standing-hip-abduction.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 10,
+      "slug": "hip-thrust",
+      "category": "Hinges & Glutes",
+      "model": "female",
+      "file": "hip-thrust.webp",
+      "imgPath": "./moves/hip-thrust.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 11,
+      "slug": "glute-bridge",
+      "category": "Hinges & Glutes",
+      "model": "male",
+      "file": "glute-bridge.webp",
+      "imgPath": "./moves/glute-bridge.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 12,
+      "slug": "romanian-deadlift",
+      "category": "Hinges & Glutes",
+      "model": "male",
+      "file": "romanian-deadlift.webp",
+      "imgPath": "./moves/romanian-deadlift.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 13,
+      "slug": "good-morning",
+      "category": "Hinges & Glutes",
+      "model": "female",
+      "file": "good-morning.webp",
+      "imgPath": "./moves/good-morning.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 14,
+      "slug": "kb-swing",
+      "category": "Hinges & Glutes",
+      "model": "male",
+      "file": "kb-swing.webp",
+      "imgPath": "./moves/kb-swing.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 15,
+      "slug": "sumo-deadlift-high-pull",
+      "category": "Hinges & Glutes",
+      "model": "female",
+      "file": "sumo-deadlift-high-pull.webp",
+      "imgPath": "./moves/sumo-deadlift-high-pull.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 16,
+      "slug": "gorilla-row",
+      "category": "Pull & Shoulders",
+      "model": "male",
+      "file": "gorilla-row.webp",
+      "imgPath": "./moves/gorilla-row.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 17,
+      "slug": "bent-over-db-row",
+      "category": "Pull & Shoulders",
+      "model": "female",
+      "file": "bent-over-db-row.webp",
+      "imgPath": "./moves/bent-over-db-row.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 18,
+      "slug": "single-arm-db-row",
+      "category": "Pull & Shoulders",
+      "model": "male",
+      "file": "single-arm-db-row.webp",
+      "imgPath": "./moves/single-arm-db-row.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 19,
+      "slug": "db-pull-over",
+      "category": "Pull & Shoulders",
+      "model": "female",
+      "file": "db-pull-over.webp",
+      "imgPath": "./moves/db-pull-over.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 20,
+      "slug": "lateral-raise",
+      "category": "Pull & Shoulders",
+      "model": "female",
+      "file": "lateral-raise.webp",
+      "imgPath": "./moves/lateral-raise.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 21,
+      "slug": "band-pull-apart",
+      "category": "Pull & Shoulders",
+      "model": "male",
+      "file": "band-pull-apart.webp",
+      "imgPath": "./moves/band-pull-apart.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 22,
+      "slug": "y-t-w-raise",
+      "category": "Pull & Shoulders",
+      "model": "female",
+      "file": "y-t-w-raise.webp",
+      "imgPath": "./moves/y-t-w-raise.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 23,
+      "slug": "push-up",
+      "category": "Push & Power",
+      "model": "male",
+      "file": "push-up.webp",
+      "imgPath": "./moves/push-up.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 24,
+      "slug": "floor-press",
+      "category": "Push & Power",
+      "model": "female",
+      "file": "floor-press.webp",
+      "imgPath": "./moves/floor-press.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 25,
+      "slug": "overhead-press",
+      "category": "Push & Power",
+      "model": "male",
+      "file": "overhead-press.webp",
+      "imgPath": "./moves/overhead-press.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 26,
+      "slug": "shoulder-press",
+      "category": "Push & Power",
+      "model": "female",
+      "file": "shoulder-press.webp",
+      "imgPath": "./moves/shoulder-press.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 27,
+      "slug": "db-snatch",
+      "category": "Push & Power",
+      "model": "male",
+      "file": "db-snatch.webp",
+      "imgPath": "./moves/db-snatch.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 28,
+      "slug": "db-clean-and-press",
+      "category": "Push & Power",
+      "model": "female",
+      "file": "db-clean-and-press.webp",
+      "imgPath": "./moves/db-clean-and-press.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 29,
+      "slug": "forearm-plank",
+      "category": "Core & Conditioning",
+      "model": "male",
+      "file": "forearm-plank.webp",
+      "imgPath": "./moves/forearm-plank.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 30,
+      "slug": "plank-shoulder-tap",
+      "category": "Core & Conditioning",
+      "model": "female",
+      "file": "plank-shoulder-tap.webp",
+      "imgPath": "./moves/plank-shoulder-tap.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 31,
+      "slug": "dead-bug",
+      "category": "Core & Conditioning",
+      "model": "male",
+      "file": "dead-bug.webp",
+      "imgPath": "./moves/dead-bug.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 32,
+      "slug": "leg-drop",
+      "category": "Core & Conditioning",
+      "model": "female",
+      "file": "leg-drop.webp",
+      "imgPath": "./moves/leg-drop.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 33,
+      "slug": "leg-drop-hip-raise",
+      "category": "Core & Conditioning",
+      "model": "male",
+      "file": "leg-drop-hip-raise.webp",
+      "imgPath": "./moves/leg-drop-hip-raise.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 34,
+      "slug": "flutter-kick",
+      "category": "Core & Conditioning",
+      "model": "female",
+      "file": "flutter-kick.webp",
+      "imgPath": "./moves/flutter-kick.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 35,
+      "slug": "russian-twist",
+      "category": "Core & Conditioning",
+      "model": "male",
+      "file": "russian-twist.webp",
+      "imgPath": "./moves/russian-twist.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 36,
+      "slug": "bicycle-crunch",
+      "category": "Core & Conditioning",
+      "model": "female",
+      "file": "bicycle-crunch.webp",
+      "imgPath": "./moves/bicycle-crunch.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 37,
+      "slug": "v-up",
+      "category": "Core & Conditioning",
+      "model": "male",
+      "file": "v-up.webp",
+      "imgPath": "./moves/v-up.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 38,
+      "slug": "elevated-crunch",
+      "category": "Core & Conditioning",
+      "model": "female",
+      "file": "elevated-crunch.webp",
+      "imgPath": "./moves/elevated-crunch.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 39,
+      "slug": "sit-up",
+      "category": "Core & Conditioning",
+      "model": "male",
+      "file": "sit-up.webp",
+      "imgPath": "./moves/sit-up.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 40,
+      "slug": "mountain-climber",
+      "category": "Core & Conditioning",
+      "model": "female",
+      "file": "mountain-climber.webp",
+      "imgPath": "./moves/mountain-climber.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 41,
+      "slug": "burpee",
+      "category": "Core & Conditioning",
+      "model": "male",
+      "file": "burpee.webp",
+      "imgPath": "./moves/burpee.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 42,
+      "slug": "high-knees",
+      "category": "Core & Conditioning",
+      "model": "female",
+      "file": "high-knees.webp",
+      "imgPath": "./moves/high-knees.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 43,
+      "slug": "marching-punches",
+      "category": "Core & Conditioning",
+      "model": "male",
+      "file": "marching-punches.webp",
+      "imgPath": "./moves/marching-punches.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 44,
+      "slug": "lateral-band-walk",
+      "category": "Accessory / Swaps",
+      "model": "female",
+      "file": "lateral-band-walk.webp",
+      "imgPath": "./moves/lateral-band-walk.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 45,
+      "slug": "side-plank-hip-lift",
+      "category": "Accessory / Swaps",
+      "model": "male",
+      "file": "side-plank-hip-lift.webp",
+      "imgPath": "./moves/side-plank-hip-lift.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 46,
+      "slug": "band-pulldown",
+      "category": "Accessory / Swaps",
+      "model": "female",
+      "file": "band-pulldown.webp",
+      "imgPath": "./moves/band-pulldown.webp",
+      "batch": 1,
+      "status": "ready"
+    },
+    {
+      "id": 47,
+      "slug": "jumping-jack-warmup",
+      "category": "Warm-Up",
+      "model": "female",
+      "file": "jumping-jack-warmup.webp",
+      "imgPath": "./moves/jumping-jack-warmup.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 48,
+      "slug": "arm-circles-swings",
+      "category": "Warm-Up",
+      "model": "male",
+      "file": "arm-circles-swings.webp",
+      "imgPath": "./moves/arm-circles-swings.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 49,
+      "slug": "inchworm-walkout",
+      "category": "Warm-Up",
+      "model": "female",
+      "file": "inchworm-walkout.webp",
+      "imgPath": "./moves/inchworm-walkout.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 50,
+      "slug": "worlds-greatest-stretch",
+      "category": "Warm-Up",
+      "model": "male",
+      "file": "worlds-greatest-stretch.webp",
+      "imgPath": "./moves/worlds-greatest-stretch.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 51,
+      "slug": "hip-cars-circles",
+      "category": "Warm-Up",
+      "model": "female",
+      "file": "hip-cars-circles.webp",
+      "imgPath": "./moves/hip-cars-circles.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 52,
+      "slug": "cat-cow-thoracic",
+      "category": "Warm-Up",
+      "model": "male",
+      "file": "cat-cow-thoracic.webp",
+      "imgPath": "./moves/cat-cow-thoracic.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 53,
+      "slug": "skater-hops-light",
+      "category": "Warm-Up",
+      "model": "female",
+      "file": "skater-hops-light.webp",
+      "imgPath": "./moves/skater-hops-light.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 54,
+      "slug": "butt-kicks-tempo",
+      "category": "Warm-Up",
+      "model": "male",
+      "file": "butt-kicks-tempo.webp",
+      "imgPath": "./moves/butt-kicks-tempo.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 55,
+      "slug": "bootstrappers-squat",
+      "category": "Warm-Up",
+      "model": "female",
+      "file": "bootstrappers-squat.webp",
+      "imgPath": "./moves/bootstrappers-squat.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 56,
+      "slug": "scapular-pushup-prep",
+      "category": "Warm-Up",
+      "model": "male",
+      "file": "scapular-pushup-prep.webp",
+      "imgPath": "./moves/scapular-pushup-prep.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 57,
+      "slug": "ankle-rockers-cossack",
+      "category": "Warm-Up",
+      "model": "female",
+      "file": "ankle-rockers-cossack.webp",
+      "imgPath": "./moves/ankle-rockers-cossack.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 58,
+      "slug": "halo-light-kb",
+      "category": "Warm-Up",
+      "model": "male",
+      "file": "halo-light-kb.webp",
+      "imgPath": "./moves/halo-light-kb.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 59,
+      "slug": "figure-four-stretch",
+      "category": "Cool-Down",
+      "model": "female",
+      "file": "figure-four-stretch.webp",
+      "imgPath": "./moves/figure-four-stretch.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 60,
+      "slug": "couch-hip-flexor-stretch",
+      "category": "Cool-Down",
+      "model": "male",
+      "file": "couch-hip-flexor-stretch.webp",
+      "imgPath": "./moves/couch-hip-flexor-stretch.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 61,
+      "slug": "doorway-pec-opener",
+      "category": "Cool-Down",
+      "model": "female",
+      "file": "doorway-pec-opener.webp",
+      "imgPath": "./moves/doorway-pec-opener.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 62,
+      "slug": "childs-pose-side-reach",
+      "category": "Cool-Down",
+      "model": "male",
+      "file": "childs-pose-side-reach.webp",
+      "imgPath": "./moves/childs-pose-side-reach.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 63,
+      "slug": "seated-hamstring-fold",
+      "category": "Cool-Down",
+      "model": "female",
+      "file": "seated-hamstring-fold.webp",
+      "imgPath": "./moves/seated-hamstring-fold.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 64,
+      "slug": "supine-spinal-twist",
+      "category": "Cool-Down",
+      "model": "male",
+      "file": "supine-spinal-twist.webp",
+      "imgPath": "./moves/supine-spinal-twist.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 65,
+      "slug": "thread-the-needle",
+      "category": "Cool-Down",
+      "model": "female",
+      "file": "thread-the-needle.webp",
+      "imgPath": "./moves/thread-the-needle.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 66,
+      "slug": "calf-wall-stretch",
+      "category": "Cool-Down",
+      "model": "male",
+      "file": "calf-wall-stretch.webp",
+      "imgPath": "./moves/calf-wall-stretch.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 67,
+      "slug": "happy-baby-decompress",
+      "category": "Cool-Down",
+      "model": "female",
+      "file": "happy-baby-decompress.webp",
+      "imgPath": "./moves/happy-baby-decompress.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 68,
+      "slug": "cobra-rib-breath",
+      "category": "Cool-Down",
+      "model": "male",
+      "file": "cobra-rib-breath.webp",
+      "imgPath": "./moves/cobra-rib-breath.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 69,
+      "slug": "neck-upper-trap-release",
+      "category": "Cool-Down",
+      "model": "female",
+      "file": "neck-upper-trap-release.webp",
+      "imgPath": "./moves/neck-upper-trap-release.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 70,
+      "slug": "box-breathing-reset",
+      "category": "Cool-Down",
+      "model": "male",
+      "file": "box-breathing-reset.webp",
+      "imgPath": "./moves/box-breathing-reset.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 71,
+      "slug": "jumping-jacks-power",
+      "category": "Cardio & Free Weight",
+      "model": "female",
+      "file": "jumping-jacks-power.webp",
+      "imgPath": "./moves/jumping-jacks-power.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 72,
+      "slug": "db-arnold-press",
+      "category": "Cardio & Free Weight",
+      "model": "male",
+      "file": "db-arnold-press.webp",
+      "imgPath": "./moves/db-arnold-press.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 73,
+      "slug": "db-hammer-curl",
+      "category": "Cardio & Free Weight",
+      "model": "female",
+      "file": "db-hammer-curl.webp",
+      "imgPath": "./moves/db-hammer-curl.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 74,
+      "slug": "db-skullcrusher",
+      "category": "Cardio & Free Weight",
+      "model": "male",
+      "file": "db-skullcrusher.webp",
+      "imgPath": "./moves/db-skullcrusher.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 75,
+      "slug": "db-farmer-carry",
+      "category": "Cardio & Free Weight",
+      "model": "female",
+      "file": "db-farmer-carry.webp",
+      "imgPath": "./moves/db-farmer-carry.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 76,
+      "slug": "kb-goblet-curtsy-lunge",
+      "category": "Cardio & Free Weight",
+      "model": "male",
+      "file": "kb-goblet-curtsy-lunge.webp",
+      "imgPath": "./moves/kb-goblet-curtsy-lunge.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 77,
+      "slug": "db-renegade-row-brace",
+      "category": "Cardio & Free Weight",
+      "model": "female",
+      "file": "db-renegade-row-brace.webp",
+      "imgPath": "./moves/db-renegade-row-brace.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 78,
+      "slug": "kb-rack-walk",
+      "category": "Cardio & Free Weight",
+      "model": "male",
+      "file": "kb-rack-walk.webp",
+      "imgPath": "./moves/kb-rack-walk.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 79,
+      "slug": "db-step-back-clean",
+      "category": "Cardio & Free Weight",
+      "model": "female",
+      "file": "db-step-back-clean.webp",
+      "imgPath": "./moves/db-step-back-clean.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 80,
+      "slug": "db-zottman-curl",
+      "category": "Cardio & Free Weight",
+      "model": "male",
+      "file": "db-zottman-curl.webp",
+      "imgPath": "./moves/db-zottman-curl.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 81,
+      "slug": "db-man-maker",
+      "category": "Advanced",
+      "model": "female",
+      "file": "db-man-maker.webp",
+      "imgPath": "./moves/db-man-maker.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 82,
+      "slug": "db-devil-press",
+      "category": "Advanced",
+      "model": "male",
+      "file": "db-devil-press.webp",
+      "imgPath": "./moves/db-devil-press.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 83,
+      "slug": "deficit-bulgarian-split",
+      "category": "Advanced",
+      "model": "female",
+      "file": "deficit-bulgarian-split.webp",
+      "imgPath": "./moves/deficit-bulgarian-split.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 84,
+      "slug": "tempo-eccentric-pushup",
+      "category": "Advanced",
+      "model": "male",
+      "file": "tempo-eccentric-pushup.webp",
+      "imgPath": "./moves/tempo-eccentric-pushup.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 85,
+      "slug": "single-leg-rdl-db",
+      "category": "Advanced",
+      "model": "female",
+      "file": "single-leg-rdl-db.webp",
+      "imgPath": "./moves/single-leg-rdl-db.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 86,
+      "slug": "kb-windmill",
+      "category": "Advanced",
+      "model": "male",
+      "file": "kb-windmill.webp",
+      "imgPath": "./moves/kb-windmill.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 87,
+      "slug": "burpee-box-step-over",
+      "category": "Advanced",
+      "model": "female",
+      "file": "burpee-box-step-over.webp",
+      "imgPath": "./moves/burpee-box-step-over.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 88,
+      "slug": "hollow-body-rock-hold",
+      "category": "Advanced",
+      "model": "male",
+      "file": "hollow-body-rock-hold.webp",
+      "imgPath": "./moves/hollow-body-rock-hold.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 89,
+      "slug": "db-turkish-getup-half",
+      "category": "Advanced",
+      "model": "female",
+      "file": "db-turkish-getup-half.webp",
+      "imgPath": "./moves/db-turkish-getup-half.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 90,
+      "slug": "heavy-kb-swing-tabata",
+      "category": "Advanced",
+      "model": "male",
+      "file": "heavy-kb-swing-tabata.webp",
+      "imgPath": "./moves/heavy-kb-swing-tabata.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 91,
+      "slug": "split-stance-row-to-high-row",
+      "category": "Pull & Shoulders",
+      "model": "female",
+      "file": "split-stance-row-to-high-row.webp",
+      "imgPath": "./moves/split-stance-row-to-high-row.webp",
+      "batch": 2,
+      "status": "pending_image"
+    },
+    {
+      "id": 92,
+      "slug": "rotational-thruster",
+      "category": "Push & Power",
+      "model": "male",
+      "file": "rotational-thruster.webp",
+      "imgPath": "./moves/rotational-thruster.webp",
+      "batch": 2,
+      "status": "pending_image"
+    }
+  ]
+}
