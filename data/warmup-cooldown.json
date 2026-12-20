@@ -1,0 +1,1228 @@
+{
+  "version": "1.0",
+  "path": "./data/warmup-cooldown.json",
+  "warmupBlocks": [
+    {
+      "id": "morning-aperitif-joint-wake-up",
+      "type": "warmup",
+      "order": 1,
+      "name": "Morning Aperitif",
+      "nameTh": "มอร์นิ่ง อาเปริทีฟ",
+      "shortLabel": "Joint Wake-Up",
+      "shortLabelTh": "ปลุกข้อต่อเบาๆ",
+      "fullTitle": "Morning Aperitif (Joint Wake-Up)",
+      "fullTitleTh": "มอร์นิ่ง อาเปริทีฟ (ปลุกข้อต่อเบาๆ)",
+      "mode": "WARM-UP FLOW",
+      "modeTh": "วอร์มอัพโฟลว์",
+      "energy": "Lazy",
+      "durationMins": 4,
+      "durationSeconds": 240,
+      "workSec": 45,
+      "restSec": 15,
+      "rounds": 1,
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "focus": "Low-impact joint wake-up",
+      "focusTh": "ปลุกข้อต่อแบบไร้แรงกระแทก",
+      "muscles": "Shoulders, Thoracic Spine, Hips, Ankles",
+      "musclesTh": "หัวไหล่, กระดูกสันหลังส่วนอก, สะโพก, ข้อเท้า",
+      "subtitle": "Warm-Up Flow • 4 Min • Zero Gear",
+      "subtitleTh": "วอร์มอัพโฟลว์ • 4 นาที • ไม่ใช้อุปกรณ์",
+      "banner": "Warm-Up Flow (45s Move / 15s Transition):",
+      "bannerTh": "วอร์มอัพโฟลว์ (ทำ 45 วิ / เปลี่ยนท่า 15 วิ):",
+      "optional": "Zero jumping. Move smoothly through full range to lubricate joints before lifting or circuits.",
+      "optionalTh": "ไม่มีท่ากระโดด ขยับนุ่มนวลเต็มช่วงเพื่ออุ่นข้อต่อก่อนเริ่มเซสชันหลัก",
+      "recommendedFor": "Lower Body, Core, Mobility, or morning/low-impact sessions.",
+      "recommendedForTh": "เหมาะกับวันฝึกช่วงล่าง แกนกลาง ความยืดหยุ่น หรือวอร์มช่วงเช้า",
+      "moveSlugs": [
+        "arm-circles-swings",
+        "cat-cow-thoracic",
+        "bootstrappers-squat",
+        "ankle-rockers-cossack"
+      ],
+      "moves": [
+        "45s Arm Circles & Swings",
+        "45s Cat-Cow Thoracic Flow",
+        "45s Bootstrappers Squat",
+        "45s Ankle Rockers / Cossack Shift (L&R)"
+      ],
+      "movesTh": [
+        "45 วิ หมุนแขนและเหวี่ยงแขนคลายไหล่",
+        "45 วิ ท่าแมว-วัวคลายกระดูกสันหลัง",
+        "45 วิ สควอทจับปลายเท้ายืดหลังขา",
+        "45 วิ โยกข้อเท้าและถ่ายน้ำหนักคอสแซค (ซ้าย-ขวา)"
+      ],
+      "minTime": 4,
+      "defaultTargetMins": 4,
+      "stimulus": "Low-impact joint wake-up",
+      "stimulusTh": "ปลุกข้อต่อแบบไร้แรงกระแทก",
+      "vibe": "Lower Body, Core, Mobility, or morning/low-impact sessions.",
+      "vibeTh": "เหมาะกับวันฝึกช่วงล่าง แกนกลาง ความยืดหยุ่น หรือวอร์มช่วงเช้า",
+      "swapNote": "Zero jumping. Move smoothly through full range to lubricate joints before lifting or circuits.",
+      "swapNoteTh": "ไม่มีท่ากระโดด ขยับนุ่มนวลเต็มช่วงเพื่ออุ่นข้อต่อก่อนเริ่มเซสชันหลัก",
+      "tags": [
+        "beginner-friendly",
+        "zero-equipment"
+      ]
+    },
+    {
+      "id": "disco-primer-cardio-rhythm",
+      "type": "warmup",
+      "order": 2,
+      "name": "Disco Primer",
+      "nameTh": "ดิสโก้ ไพรเมอร์",
+      "shortLabel": "Cardio & Rhythm",
+      "shortLabelTh": "ปลุกหัวใจ & ไหล่",
+      "fullTitle": "Disco Primer (Cardio & Rhythm)",
+      "fullTitleTh": "ดิสโก้ ไพรเมอร์ (ปลุกหัวใจ & ไหล่)",
+      "mode": "WARM-UP FLOW",
+      "modeTh": "วอร์มอัพโฟลว์",
+      "energy": "Active",
+      "durationMins": 4,
+      "durationSeconds": 240,
+      "workSec": 45,
+      "restSec": 15,
+      "rounds": 1,
+      "beginnerFriendly": true,
+      "zeroEquipment": false,
+      "focus": "Cardio & shoulder prep",
+      "focusTh": "กระตุ้นหัวใจและอุ่นหัวไหล่",
+      "muscles": "Full Body, Shoulders, Hamstrings, Cardio",
+      "musclesTh": "ทั่วร่างกาย, หัวไหล่, ต้นขาด้านหลัง, คาร์ดิโอ",
+      "subtitle": "Warm-Up Flow • 4 Min • Heart-Rate Primer",
+      "subtitleTh": "วอร์มอัพโฟลว์ • 4 นาที • ปลุกชีพจร",
+      "banner": "Warm-Up Flow (45s Move / 15s Transition):",
+      "bannerTh": "วอร์มอัพโฟลว์ (ทำ 45 วิ / เปลี่ยนท่า 15 วิ):",
+      "optional": "No kettlebell? Do Light Halo Circles holding a water bottle or clasped hands.",
+      "optionalTh": "ไม่มีเคตเทิลเบล? ใช้ดัมเบลเบา ขวดน้ำ หรือประสานมือหมุนรอบศีรษะแทนได้",
+      "recommendedFor": "Cardio, Tabata, Upper Body, or high-energy Full Body pours.",
+      "recommendedForTh": "เหมาะกับวันคาร์ดิโอ Tabata ช่วงบน หรือทั่วร่างกายสายลุย",
+      "moveSlugs": [
+        "jumping-jack-warmup",
+        "butt-kicks-tempo",
+        "inchworm-walkout",
+        "halo-light-kb"
+      ],
+      "moves": [
+        "45s Jumping Jacks (Warm-Up)",
+        "45s Tempo Butt Kicks",
+        "45s Inchworm Walkouts",
+        "45s Light Halo Circles"
+      ],
+      "movesTh": [
+        "45 วิ กระโดดตบวอร์มอัพ",
+        "45 วิ วิ่งดีดส้นเท้าแตะก้น",
+        "45 วิ เดินมือหนอนคืบคลายหลังขา",
+        "45 วิ หมุนดัมเบล/เคตเทิลเบลรอบศีรษะ"
+      ],
+      "minTime": 4,
+      "defaultTargetMins": 4,
+      "stimulus": "Cardio & shoulder prep",
+      "stimulusTh": "กระตุ้นหัวใจและอุ่นหัวไหล่",
+      "vibe": "Cardio, Tabata, Upper Body, or high-energy Full Body pours.",
+      "vibeTh": "เหมาะกับวันคาร์ดิโอ Tabata ช่วงบน หรือทั่วร่างกายสายลุย",
+      "swapNote": "No kettlebell? Do Light Halo Circles holding a water bottle or clasped hands.",
+      "swapNoteTh": "ไม่มีเคตเทิลเบล? ใช้ดัมเบลเบา ขวดน้ำ หรือประสานมือหมุนรอบศีรษะแทนได้",
+      "tags": [
+        "beginner-friendly"
+      ]
+    },
+    {
+      "id": "lounge-mobility-flow-hips-t-spine",
+      "type": "warmup",
+      "order": 3,
+      "name": "Lounge Mobility Flow",
+      "nameTh": "เลานจ์ โมบิลิตี้ โฟลว์",
+      "shortLabel": "Hips & T-Spine",
+      "shortLabelTh": "เปิดสะโพก & อก",
+      "fullTitle": "Lounge Mobility Flow (Hips & T-Spine)",
+      "fullTitleTh": "เลานจ์ โมบิลิตี้ โฟลว์ (เปิดสะโพก & อก)",
+      "mode": "WARM-UP FLOW",
+      "modeTh": "วอร์มอัพโฟลว์",
+      "energy": "Active",
+      "durationMins": 4,
+      "durationSeconds": 255,
+      "workSec": 45,
+      "restSec": 15,
+      "rounds": 1,
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "focus": "Hip & thoracic mobility",
+      "focusTh": "เปิดสะโพกและกระดูกสันหลังส่วนอก",
+      "muscles": "Hips, Thoracic Spine, Lateral Glutes, Scapulae",
+      "musclesTh": "สะโพก, หลังส่วนบน, ก้นด้านข้าง, สะบัก",
+      "subtitle": "Warm-Up Flow • 4 Min • Zero Gear",
+      "subtitleTh": "วอร์มอัพโฟลว์ • 4 นาที • ไม่ใช้อุปกรณ์",
+      "banner": "Warm-Up Flow (45–60s Move / 15s Transition):",
+      "bannerTh": "วอร์มอัพโฟลว์ (ทำ 45–60 วิ / เปลี่ยนท่า 15 วิ):",
+      "optional": "Step side-to-side instead of hopping on Skater Hops if you prefer zero impact.",
+      "optionalTh": "สามารถก้าวสลับข้างแทนการกระโดดในท่า Skater Hops ได้หากต้องการไร้แรงกระแทก",
+      "recommendedFor": "Full Body, Lower Body, or days after long desk/sitting hours.",
+      "recommendedForTh": "เหมาะกับวันทั่วร่างกาย ช่วงล่าง หรือหลังนั่งทำงานนานๆ",
+      "moveSlugs": [
+        "worlds-greatest-stretch",
+        "hip-cars-circles",
+        "skater-hops-light",
+        "scapular-pushup-prep"
+      ],
+      "moves": [
+        "60s World's Greatest Stretch (L&R)",
+        "45s Hip CARs Circles (L&R)",
+        "45s Light Skater Hops",
+        "45s Scapular Push-Up Prep"
+      ],
+      "movesTh": [
+        "60 วิ ท่ายืดสะโพกและเปิดอก (World's Greatest) (ซ้าย-ขวา)",
+        "45 วิ หมุนเปิดข้อสะโพก (Hip CARs) (ซ้าย-ขวา)",
+        "45 วิ กระโดดสเก็ตเตอร์จังหวะเบา",
+        "45 วิ วิดพื้นขยับสะบักเปิดไหล่"
+      ],
+      "minTime": 4,
+      "defaultTargetMins": 4,
+      "stimulus": "Hip & thoracic mobility",
+      "stimulusTh": "เปิดสะโพกและกระดูกสันหลังส่วนอก",
+      "vibe": "Full Body, Lower Body, or days after long desk/sitting hours.",
+      "vibeTh": "เหมาะกับวันทั่วร่างกาย ช่วงล่าง หรือหลังนั่งทำงานนานๆ",
+      "swapNote": "Step side-to-side instead of hopping on Skater Hops if you prefer zero impact.",
+      "swapNoteTh": "สามารถก้าวสลับข้างแทนการกระโดดในท่า Skater Hops ได้หากต้องการไร้แรงกระแทก",
+      "tags": [
+        "beginner-friendly",
+        "zero-equipment"
+      ]
+    }
+  ],
+  "cooldownBlocks": [
+    {
+      "id": "last-call-unwind-lower-body-hips",
+      "type": "cooldown",
+      "order": 1,
+      "name": "Last Call Unwind",
+      "nameTh": "ลาสต์ คอลล์ อันไวนด์",
+      "shortLabel": "Lower Body & Hips",
+      "shortLabelTh": "คลายขา & สะโพก",
+      "fullTitle": "Last Call Unwind (Lower Body & Hips)",
+      "fullTitleTh": "ลาสต์ คอลล์ อันไวนด์ (คลายขา & สะโพก)",
+      "mode": "COOL-DOWN",
+      "modeTh": "คูลดาวน์",
+      "energy": "Lazy",
+      "durationMins": 5,
+      "durationSeconds": 300,
+      "workSec": 60,
+      "restSec": 15,
+      "rounds": 1,
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "focus": "Lower-body release",
+      "focusTh": "ยืดคลายกล้ามเนื้อช่วงล่างและสะโพก",
+      "muscles": "Glutes, Hip Flexors, Hamstrings, Calves",
+      "musclesTh": "ก้น, หน้าสะโพก, ต้นขาด้านหลัง, น่อง",
+      "subtitle": "Cool-Down • 5 Min • Lower-Body Release",
+      "subtitleTh": "คูลดาวน์ • 5 นาที • คลายช่วงล่าง",
+      "banner": "Cool-Down Holds (60s Each — Switch at 30s for L&R):",
+      "bannerTh": "ยืดค้างท่าละ 60 วิ (สลับข้างที่ 30 วิ สำหรับท่าซ้าย-ขวา):",
+      "optional": "Breathe slowly through your nose and soften into each stretch without forcing depth.",
+      "optionalTh": "หายใจเข้าออกช้าๆ ทางจมูก ผ่อนคลายลงในแต่ละท่าโดยไม่ฝืนดึงจนเจ็บ",
+      "recommendedFor": "After Lower Body, Cardio, or heavy squat/lunge Full Body pours.",
+      "recommendedForTh": "เหมาะหลังจบเซสชันช่วงล่าง คาร์ดิโอ หรือทั่วร่างกายที่เน้นขา",
+      "moveSlugs": [
+        "figure-four-stretch",
+        "couch-hip-flexor-stretch",
+        "seated-hamstring-fold",
+        "calf-wall-stretch"
+      ],
+      "moves": [
+        "60s Figure-4 Glute Stretch (L&R)",
+        "60s Kneeling Hip Flexor Stretch (L&R)",
+        "60s Seated Hamstring Fold",
+        "60s Calf Wall Stretch (L&R)"
+      ],
+      "movesTh": [
+        "60 วิ นอนไขว้ขาเลข 4 ยืดก้น (ซ้าย-ขวา)",
+        "60 วิ คุกเข่ายืดหน้าสะโพกและหน้าขา (ซ้าย-ขวา)",
+        "60 วิ นั่งพับตัวยืดหลังขา",
+        "60 วิ ดันกำแพงยืดน่อง (ซ้าย-ขวา)"
+      ],
+      "minTime": 5,
+      "defaultTargetMins": 5,
+      "stimulus": "Lower-body release",
+      "stimulusTh": "ยืดคลายกล้ามเนื้อช่วงล่างและสะโพก",
+      "vibe": "After Lower Body, Cardio, or heavy squat/lunge Full Body pours.",
+      "vibeTh": "เหมาะหลังจบเซสชันช่วงล่าง คาร์ดิโอ หรือทั่วร่างกายที่เน้นขา",
+      "swapNote": "Breathe slowly through your nose and soften into each stretch without forcing depth.",
+      "swapNoteTh": "หายใจเข้าออกช้าๆ ทางจมูก ผ่อนคลายลงในแต่ละท่าโดยไม่ฝืนดึงจนเจ็บ",
+      "tags": [
+        "beginner-friendly",
+        "zero-equipment"
+      ]
+    },
+    {
+      "id": "velvet-posture-reset-upper-body-neck",
+      "type": "cooldown",
+      "order": 2,
+      "name": "Velvet Posture Reset",
+      "nameTh": "เวลเว็ต พอสเจอร์ รีเซ็ต",
+      "shortLabel": "Upper Body & Neck",
+      "shortLabelTh": "คลายบ่า ไหล่ & คอ",
+      "fullTitle": "Velvet Posture Reset (Upper Body & Neck)",
+      "fullTitleTh": "เวลเว็ต พอสเจอร์ รีเซ็ต (คลายบ่า ไหล่ & คอ)",
+      "mode": "COOL-DOWN",
+      "modeTh": "คูลดาวน์",
+      "energy": "Lazy",
+      "durationMins": 5,
+      "durationSeconds": 300,
+      "workSec": 60,
+      "restSec": 15,
+      "rounds": 1,
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "focus": "Posture & breath reset",
+      "focusTh": "คลายอก ไหล่ บ่า คอ และปรับลมหายใจ",
+      "muscles": "Chest, Thoracic Spine, Upper Traps, Diaphragm",
+      "musclesTh": "หน้าอก, หลังส่วนบน, บ่าและคอ, กระบังลม",
+      "subtitle": "Cool-Down • 5 Min • Upper-Body & Breath",
+      "subtitleTh": "คูลดาวน์ • 5 นาที • คลายช่วงบน & ลมหายใจ",
+      "banner": "Cool-Down Holds (60s Each — Switch at 30s for L&R):",
+      "bannerTh": "ยืดค้างท่าละ 60 วิ (สลับข้างที่ 30 วิ สำหรับท่าซ้าย-ขวา):",
+      "optional": "Use a wall or doorway for Pec Opener, then finish eyes-closed with 4-4-4-4 Box Breathing.",
+      "optionalTh": "ใช้กำแพงหรือขอบประตูช่วยเปิดอก แล้วปิดท้ายด้วยการหายใจ 4-4-4-4 แบบหลับตาผ่อนคลาย",
+      "recommendedFor": "After Upper Body, push/pull pours, or desk-tension relief.",
+      "recommendedForTh": "เหมาะหลังฝึกช่วงบน ท่าดัน-ดึง หรือวันที่บ่าไหล่ตึงจากการทำงาน",
+      "moveSlugs": [
+        "doorway-pec-opener",
+        "thread-the-needle",
+        "neck-upper-trap-release",
+        "box-breathing-reset"
+      ],
+      "moves": [
+        "60s Doorway / Wall Pec Opener (L&R)",
+        "60s Thread the Needle (L&R)",
+        "60s Neck & Upper Trap Release (L&R)",
+        "60s Box Breathing Reset (4-4-4-4)"
+      ],
+      "movesTh": [
+        "60 วิ เปิดอกและไหล่ด้านหน้า (ซ้าย-ขวา)",
+        "60 วิ สอดแขนบิดเปิดสะบักและหลังส่วนบน (ซ้าย-ขวา)",
+        "60 วิ เอียงคอยืดบ่าและคอ (ซ้าย-ขวา)",
+        "60 วิ ฝึกหายใจ Box Breathing ผ่อนคลายระบบประสาท"
+      ],
+      "minTime": 5,
+      "defaultTargetMins": 5,
+      "stimulus": "Posture & breath reset",
+      "stimulusTh": "คลายอก ไหล่ บ่า คอ และปรับลมหายใจ",
+      "vibe": "After Upper Body, push/pull pours, or desk-tension relief.",
+      "vibeTh": "เหมาะหลังฝึกช่วงบน ท่าดัน-ดึง หรือวันที่บ่าไหล่ตึงจากการทำงาน",
+      "swapNote": "Use a wall or doorway for Pec Opener, then finish eyes-closed with 4-4-4-4 Box Breathing.",
+      "swapNoteTh": "ใช้กำแพงหรือขอบประตูช่วยเปิดอก แล้วปิดท้ายด้วยการหายใจ 4-4-4-4 แบบหลับตาผ่อนคลาย",
+      "tags": [
+        "beginner-friendly",
+        "zero-equipment"
+      ]
+    },
+    {
+      "id": "midnight-decompression-floor-nervous-system",
+      "type": "cooldown",
+      "order": 3,
+      "name": "Midnight Decompression",
+      "nameTh": "มิดไนท์ ดีคอมเพรสชัน",
+      "shortLabel": "Floor Decompression",
+      "shortLabelTh": "คลายหลังบนเสื่อ",
+      "fullTitle": "Midnight Decompression (Floor & Nervous System)",
+      "fullTitleTh": "มิดไนท์ ดีคอมเพรสชัน (คลายหลังและระบบประสาท)",
+      "mode": "COOL-DOWN",
+      "modeTh": "คูลดาวน์",
+      "energy": "Lazy",
+      "durationMins": 5,
+      "durationSeconds": 300,
+      "workSec": 60,
+      "restSec": 15,
+      "rounds": 1,
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "focus": "Floor decompression",
+      "focusTh": "คลายกระดูกสันหลังและระบบประสาทบนเสื่อ",
+      "muscles": "Lats, Lumbar Spine, Pelvis, Abs",
+      "musclesTh": "หลังปีก, หลังล่าง, เชิงกราน, หน้าท้อง",
+      "subtitle": "Cool-Down • 5 Min • Floor Reset",
+      "subtitleTh": "คูลดาวน์ • 5 นาที • คลายทั้งร่างบนเสื่อ",
+      "banner": "Cool-Down Holds (60s Each — Switch at 30s for L&R):",
+      "bannerTh": "ยืดค้างท่าละ 60 วิ (สลับข้างที่ 30 วิ สำหรับท่าซ้าย-ขวา):",
+      "optional": "All-floor sequence. Ideal for evening workouts to bring heart rate down before winding down.",
+      "optionalTh": "ทำบนเสื่อทั้งหมด เหมาะมากหลังออกกำลังกายช่วงเย็นเพื่อลดชีพจรและผ่อนคลายก่อนพักผ่อน",
+      "recommendedFor": "After Full Body, Core, Mobility, or evening sessions.",
+      "recommendedForTh": "เหมาะหลังจบเซสชันทั่วร่างกาย แกนกลาง หรือออกกำลังกายช่วงเย็น",
+      "moveSlugs": [
+        "childs-pose-side-reach",
+        "supine-spinal-twist",
+        "happy-baby-decompress",
+        "cobra-rib-breath"
+      ],
+      "moves": [
+        "60s Child's Pose Side Reach (L&R)",
+        "60s Supine Spinal Twist (L&R)",
+        "60s Happy Baby Decompression",
+        "60s Cobra Rib-Breath Stretch"
+      ],
+      "movesTh": [
+        "60 วิ ท่าเด็กหมอบเอื้อมแขนยืดข้างลำตัว (ซ้าย-ขวา)",
+        "60 วิ นอนหงายบิดลำตัวคลายหลังล่าง (ซ้าย-ขวา)",
+        "60 วิ ท่า Happy Baby คลายสะโพกและหลังล่าง",
+        "60 วิ ท่างูเห่าหายใจเปิดซี่โครงและหน้าท้อง"
+      ],
+      "minTime": 5,
+      "defaultTargetMins": 5,
+      "stimulus": "Floor decompression",
+      "stimulusTh": "คลายกระดูกสันหลังและระบบประสาทบนเสื่อ",
+      "vibe": "After Full Body, Core, Mobility, or evening sessions.",
+      "vibeTh": "เหมาะหลังจบเซสชันทั่วร่างกาย แกนกลาง หรือออกกำลังกายช่วงเย็น",
+      "swapNote": "All-floor sequence. Ideal for evening workouts to bring heart rate down before winding down.",
+      "swapNoteTh": "ทำบนเสื่อทั้งหมด เหมาะมากหลังออกกำลังกายช่วงเย็นเพื่อลดชีพจรและผ่อนคลายก่อนพักผ่อน",
+      "tags": [
+        "beginner-friendly",
+        "zero-equipment"
+      ]
+    }
+  ],
+  "smartRecommendations": {
+    "Lower Body": {
+      "warmup": "morning-aperitif-joint-wake-up",
+      "cooldown": "last-call-unwind-lower-body-hips"
+    },
+    "Upper Body": {
+      "warmup": "disco-primer-cardio-rhythm",
+      "cooldown": "velvet-posture-reset-upper-body-neck"
+    },
+    "Cardio": {
+      "warmup": "disco-primer-cardio-rhythm",
+      "cooldown": "last-call-unwind-lower-body-hips"
+    },
+    "Full Body": {
+      "warmup": "lounge-mobility-flow-hips-t-spine",
+      "cooldown": "midnight-decompression-floor-nervous-system"
+    },
+    "Core": {
+      "warmup": "morning-aperitif-joint-wake-up",
+      "cooldown": "midnight-decompression-floor-nervous-system"
+    },
+    "Mobility": {
+      "warmup": "lounge-mobility-flow-hips-t-spine",
+      "cooldown": "midnight-decompression-floor-nervous-system"
+    }
+  },
+  "moves": [
+    {
+      "id": 47,
+      "slug": "jumping-jack-warmup",
+      "nameEn": "Jumping Jacks (Warm-Up)",
+      "nameTh": "กระโดดตบวอร์มอัพ",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "female",
+      "imgPath": "./moves/jumping-jack-warmup.webp",
+      "keys": [
+        "jumping jack warmup",
+        "jumping jacks",
+        "jumping jack",
+        "jumping-jack-warmup"
+      ],
+      "musclesEn": "Full Body, Calves, Shoulders",
+      "musclesTh": "ทั่วร่างกาย, น่อง, หัวไหล่",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Active",
+      "format": "EMOM / Tabata",
+      "en": [
+        "Stand tall with feet together and arms resting at your sides.",
+        "Jump feet wide while sweeping both arms smoothly overhead.",
+        "Land softly on the balls of your feet and spring back to start."
+      ],
+      "th": [
+        "ยืนตัวตรง เท้าชิด แขนแนบข้างลำตัว",
+        "กระโดดแยกเท้าออกกว้างพร้อมวาดแขนทั้งสองขึ้นเหนือศีรษะอย่างนุ่มนวล",
+        "ลงพื้นเบาๆ ด้วยปลายเท้าแล้วกระโดดกลับสู่ท่าเริ่มต้นอย่างต่อเนื่อง"
+      ]
+    },
+    {
+      "id": 48,
+      "slug": "arm-circles-swings",
+      "nameEn": "Arm Circles & Swings",
+      "nameTh": "หมุนแขนและเหวี่ยงแขนคลายไหล่",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "male",
+      "imgPath": "./moves/arm-circles-swings.webp",
+      "keys": [
+        "arm circles swings",
+        "arm circles",
+        "arm swings",
+        "arm-circles-swings"
+      ],
+      "musclesEn": "Shoulders, Thoracic Spine",
+      "musclesTh": "หัวไหล่, กระดูกสันหลังช่วงอก",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "AMRAP / Flow",
+      "en": [
+        "Stand tall with ribs stacked over hips and arms extended out to the sides.",
+        "Draw wide, controlled forward and backward circles through the shoulders.",
+        "Alternate with gentle horizontal chest-opening cross swings."
+      ],
+      "th": [
+        "ยืนตัวตรงจัดแนวซี่โครงเหนือสะโพก เหยียดแขนกางออกด้านข้าง",
+        "หมุนแขนเป็นวงกว้างทั้งไปด้านหน้าและด้านหลังอย่างควบคุมผ่านข้อไหล่",
+        "สลับกับการแกว่งแขนไขว้หน้าอกและกางเปิดอกเบาๆ"
+      ]
+    },
+    {
+      "id": 49,
+      "slug": "inchworm-walkout",
+      "nameEn": "Inchworm Walkouts",
+      "nameTh": "เดินมือหนอนคืบคลายหลังขา",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "female",
+      "imgPath": "./moves/inchworm-walkout.webp",
+      "keys": [
+        "inchworm walkout",
+        "inchworm",
+        "walkout",
+        "inchworm-walkout"
+      ],
+      "musclesEn": "Hamstrings, Core, Shoulders",
+      "musclesTh": "ต้นขาด้านหลัง, แกนกลางลำตัว, หัวไหล่",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Active",
+      "format": "EMOM / Flow",
+      "en": [
+        "Hinge at the hips and place hands on the floor in front of your feet.",
+        "Walk hands forward step-by-step into a strong, straight high plank.",
+        "Pause briefly with core braced, then walk hands back and stand tall."
+      ],
+      "th": [
+        "พับสะโพกโน้มตัววางมือลงบนพื้นด้านหน้าปลายเท้า",
+        "ค่อยๆ ไต่ฝ่ามือเดินไปด้านหน้าจนลำตัวเหยียดตรงเป็นท่าแพลงก์แขนตึง",
+        "ค้างสั้นๆ พร้อมเกร็งแกนกลาง แล้วไต่ฝ่ามือกลับมายืนตัวตรง"
+      ]
+    },
+    {
+      "id": 50,
+      "slug": "worlds-greatest-stretch",
+      "nameEn": "World's Greatest Stretch",
+      "nameTh": "ท่ายืดสะโพกและเปิดอก (World's Greatest)",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "male",
+      "imgPath": "./moves/worlds-greatest-stretch.webp",
+      "keys": [
+        "worlds greatest stretch",
+        "world's greatest stretch",
+        "lunge thoracic twist",
+        "worlds-greatest-stretch"
+      ],
+      "musclesEn": "Hips, Hip Flexors, T-Spine",
+      "musclesTh": "สะโพก, ข้อสะโพกด้านหน้า, หลังช่วงอก",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Flow / Timed",
+      "en": [
+        "Step one foot forward into a deep runner's lunge with back knee lifted.",
+        "Drop the inside elbow toward your front ankle to open the hip.",
+        "Rotate your chest and reach the same arm skyward, following with your eyes."
+      ],
+      "th": [
+        "ก้าวเท้าข้างหนึ่งไปด้านหน้าเป็นท่าลันจ์ลึกโดยยกเข่าหลังลอยตรง",
+        "หย่อนศอกด้านในลงใกล้ข้อเท้าหน้าเพื่อเปิดข้อสะโพก",
+        "บิดช่วงอกเปิดขึ้นพร้อมชูแขนข้างเดียวกันขึ้นฟ้า มองตามปลายนิ้ว"
+      ]
+    },
+    {
+      "id": 51,
+      "slug": "hip-cars-circles",
+      "nameEn": "Hip CARs Circles",
+      "nameTh": "หมุนเปิดข้อสะโพก (Hip CARs)",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": true,
+      "model": "female",
+      "imgPath": "./moves/hip-cars-circles.webp",
+      "keys": [
+        "hip cars circles",
+        "hip cars",
+        "hip circles",
+        "hip-cars-circles"
+      ],
+      "musclesEn": "Hip Capsule, Glute Medius",
+      "musclesTh": "ข้อสะโพก, ก้นด้านข้าง",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "EMOM / Flow",
+      "en": [
+        "Stand tall on one supporting leg with core braced and hands on hips.",
+        "Drive the working knee up, open it wide to the side, and rotate back.",
+        "Trace the widest smooth circle possible without tilting your torso."
+      ],
+      "th": [
+        "ยืนตรงบนขาหลัก เกร็งแกนกลางลำตัว วางมือบนสะโพก",
+        "ยกเข่าอีกข้างขึ้นสูง เปิดเข่าออกด้านข้างกว้าง แล้วหมุนวนไปด้านหลัง",
+        "วาดวงกลมข้อสะโพกให้กว้างและลื่นไหลโดยไม่เอียงลำตัว"
+      ]
+    },
+    {
+      "id": 52,
+      "slug": "cat-cow-thoracic",
+      "nameEn": "Cat-Cow Thoracic Flow",
+      "nameTh": "ท่าแมว-วัวคลายกระดูกสันหลัง",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "male",
+      "imgPath": "./moves/cat-cow-thoracic.webp",
+      "keys": [
+        "cat cow thoracic",
+        "cat cow",
+        "cat-cow",
+        "cat-cow-thoracic"
+      ],
+      "musclesEn": "Spine, Scapulae, Core",
+      "musclesTh": "กระดูกสันหลัง, สะบัก, แกนกลางลำตัว",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Flow / Timed",
+      "en": [
+        "Start on hands and knees with wrists under shoulders and knees under hips.",
+        "Inhale to drop your belly, lift your chest, and look gently forward.",
+        "Exhale to press the floor away and round your spine toward the ceiling."
+      ],
+      "th": [
+        "ตั้งท่าคลานสี่ขา ข้อมือตรงใต้ไหล่และเข่าตรงใต้สะโพก",
+        "หายใจเข้าพร้อมหย่อนท้อง เปิดหน้าอก และเงยหน้ามองด้านหน้าเบาๆ",
+        "หายใจออกพร้อมดันพื้นโก่งแผ่นหลังขึ้นหาเพดาน"
+      ]
+    },
+    {
+      "id": 53,
+      "slug": "skater-hops-light",
+      "nameEn": "Light Skater Hops",
+      "nameTh": "กระโดดสเก็ตเตอร์จังหวะเบา",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "female",
+      "imgPath": "./moves/skater-hops-light.webp",
+      "keys": [
+        "skater hops light",
+        "light skater steps",
+        "skater hops",
+        "skater-hops-light"
+      ],
+      "musclesEn": "Lateral Glutes, Ankles",
+      "musclesTh": "ก้นด้านข้าง, ข้อเท้า",
+      "beginnerFriendly": false,
+      "zeroEquipment": true,
+      "energy": "Active",
+      "format": "Tabata / Flow",
+      "en": [
+        "Shift weight onto one leg with a soft knee and slight athletic hinge.",
+        "Bound lightly sideways onto the opposite foot, sweeping the trail leg behind.",
+        "Land quietly on mid-foot and flow rhythmically side to side."
+      ],
+      "th": [
+        "ถ่ายน้ำหนักลงขาข้างหนึ่ง งอเข่าเล็กน้อยและโน้มตัวพร้อมเคลื่อนไหว",
+        "ก้าวกระโดดเบาๆ ออกด้านข้างสลับไปลงอีกขาพร้อมตวัดขาหลังไขว้เบาๆ",
+        "ลงพื้นอย่างเงียบและนุ่มนวล สลับซ้าย-ขวาตามจังหวะ"
+      ]
+    },
+    {
+      "id": 54,
+      "slug": "butt-kicks-tempo",
+      "nameEn": "Tempo Butt Kicks",
+      "nameTh": "วิ่งดีดส้นเท้าแตะก้น",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "male",
+      "imgPath": "./moves/butt-kicks-tempo.webp",
+      "keys": [
+        "butt kicks tempo",
+        "butt kicks",
+        "heel kicks",
+        "butt-kicks-tempo"
+      ],
+      "musclesEn": "Hamstrings, Quads, Cardio",
+      "musclesTh": "ต้นขาด้านหลัง, ต้นขาด้านหน้า, คาร์ดิโอ",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Active",
+      "format": "Tabata / EMOM",
+      "en": [
+        "Jog lightly in place with tall posture and relaxed shoulders.",
+        "Snap each heel briskly up toward your glutes while keeping knees pointed down.",
+        "Stay springy on the balls of your feet with rhythmic arm swings."
+      ],
+      "th": [
+        "วิ่งเหยาะอยู่กับที่ ลำตัวตั้งตรง ผ่อนคลายหัวไหล่",
+        "ดีดส้นเท้าแต่ละข้างขึ้นหาสะโพกอย่างกระฉับกระเฉงโดยชี้เข่าลงพื้น",
+        "ลงน้ำหนักเบาๆ บนปลายเท้าพร้อมแกว่งแขนประสานจังหวะ"
+      ]
+    },
+    {
+      "id": 55,
+      "slug": "bootstrappers-squat",
+      "nameEn": "Bootstrappers Squat",
+      "nameTh": "สควอทจับปลายเท้ายืดหลังขา",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "female",
+      "imgPath": "./moves/bootstrappers-squat.webp",
+      "keys": [
+        "bootstrappers squat",
+        "bootstrappers",
+        "squat to stand",
+        "bootstrappers-squat"
+      ],
+      "musclesEn": "Hamstrings, Adductors, Hips",
+      "musclesTh": "ต้นขาด้านหลัง, ต้นขาด้านใน, สะโพก",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Flow / EMOM",
+      "en": [
+        "Stand shoulder-width apart, hinge down, and grab the fronts of your ankles or toes.",
+        "Drop your hips into a deep squat while lifting your chest and pressing knees out.",
+        "Keeping your grip, drive hips high to stretch hamstrings, then repeat."
+      ],
+      "th": [
+        "ยืนแยกเท้ากว้างเท่าไหล่ พับตัวลงใช้มือจับข้อเท้าหรือปลายเท้า",
+        "หย่อนสะโพกลงนั่งสควอทลึกพร้อมเปิดหน้าอกและดันเข่าออก",
+        "จับปลายเท้าไว้แล้วดันสะโพกขึ้นสูงเพื่อยืดต้นขาด้านหลัง ทำสลับต่อเนื่อง"
+      ]
+    },
+    {
+      "id": 56,
+      "slug": "scapular-pushup-prep",
+      "nameEn": "Scapular Push-Up Prep",
+      "nameTh": "วิดพื้นขยับสะบักเปิดไหล่",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "male",
+      "imgPath": "./moves/scapular-pushup-prep.webp",
+      "keys": [
+        "scapular pushup prep",
+        "scapular pushup",
+        "scap push-up",
+        "scapular-pushup-prep"
+      ],
+      "musclesEn": "Serratus, Lower Traps, Core",
+      "musclesTh": "กล้ามเนื้อข้างลำตัว, หลังล่างบนสะบัก, แกนกลาง",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Neutral",
+      "format": "EMOM / Flow",
+      "en": [
+        "Set a solid high plank with straight arms and core braced tight.",
+        "Keeping elbows locked, let your chest sink slightly so shoulder blades pinch together.",
+        "Press the floor away to spread your shoulder blades wide across your upper back."
+      ],
+      "th": [
+        "ตั้งท่าแพลงก์แขนเหยียดตรง เกร็งแกนกลางลำตัวให้มั่นคง",
+        "ล็อกศอกเหยียดตรงไว้แล้วหย่อนหน้าอกลงเล็กน้อยให้สะบักบีบเข้าหากัน",
+        "ออกแรงดันพื้นเพื่อแยกสะบักกว้างออกเต็มแผ่นหลังบน"
+      ]
+    },
+    {
+      "id": 57,
+      "slug": "ankle-rockers-cossack",
+      "nameEn": "Ankle Rockers / Cossack Shift",
+      "nameTh": "โยกข้อเท้าและถ่ายน้ำหนักคอสแซค",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": true,
+      "model": "female",
+      "imgPath": "./moves/ankle-rockers-cossack.webp",
+      "keys": [
+        "ankle rockers cossack",
+        "cossack shift",
+        "ankle rockers",
+        "ankle-rockers-cossack"
+      ],
+      "musclesEn": "Adductors, Ankles, Quads",
+      "musclesTh": "ต้นขาด้านใน, ข้อเท้า, ต้นขาด้านหน้า",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Flow / Timed",
+      "en": [
+        "Take a wide stance with toes angled slightly outward.",
+        "Shift weight smoothly to one side, bending that knee while keeping the heel flat.",
+        "Pause to open the inner thigh and ankle, then glide smoothly to the other side."
+      ],
+      "th": [
+        "ยืนแยกเท้ากว้าง เปิดปลายเท้าออกด้านนอกเล็กน้อย",
+        "ถ่ายน้ำหนักลงด้านข้าง งอเข่าข้างนั้นโดยวางส้นเท้าแนบพื้นสนิท",
+        "ค้างสั้นๆ เพื่อเปิดต้นขาด้านในและข้อเท้า แล้วสไลด์สลับไปอีกข้างอย่างนุ่มนวล"
+      ]
+    },
+    {
+      "id": 58,
+      "slug": "halo-light-kb",
+      "nameEn": "Light Halo Circles",
+      "nameTh": "หมุนดัมเบล/เคตเทิลเบลรอบศีรษะ",
+      "category": "Warm-Up",
+      "phase": "warmup",
+      "defaultDurationSec": 45,
+      "bilateral": false,
+      "model": "male",
+      "imgPath": "./moves/halo-light-kb.webp",
+      "keys": [
+        "halo light kb",
+        "kb halo",
+        "db halo",
+        "halo-light-kb"
+      ],
+      "musclesEn": "Shoulders, Triceps, Core",
+      "musclesTh": "หัวไหล่, หลังแขน, แกนกลางลำตัว",
+      "beginnerFriendly": true,
+      "zeroEquipment": false,
+      "energy": "Neutral",
+      "format": "EMOM / Flow",
+      "en": [
+        "Hold a light kettlebell or dumbbell upside down at chest height with elbows tucked.",
+        "Orbit the weight slowly around the back of your head, keeping ribs down.",
+        "Return to chest height and reverse direction with controlled shoulder motion."
+      ],
+      "th": [
+        "ถือเคตเทิลเบลหรือดัมเบลน้ำหนักเบาระดับอก เก็บศอกแนบตัว",
+        "หมุนน้ำหนักวนช้าๆ รอบหลังศีรษะโดยกดซี่โครงไม่ให้แอ่นหลัง",
+        "วนกลับมาหน้าอกแล้วหมุนสลับทิศทางอย่างควบคุม"
+      ]
+    },
+    {
+      "id": 59,
+      "slug": "figure-four-stretch",
+      "nameEn": "Figure-4 Glute Stretch",
+      "nameTh": "นอนไขว้ขาเลข 4 ยืดก้น",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "female",
+      "imgPath": "./moves/figure-four-stretch.webp",
+      "keys": [
+        "figure four stretch",
+        "figure-4 stretch",
+        "reclined pigeon",
+        "figure-four-stretch"
+      ],
+      "musclesEn": "Glutes, Piriformis",
+      "musclesTh": "ก้น, กล้ามเนื้อสะโพกชั้นลึก",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Lie on your back with knees bent and cross one ankle over the opposite thigh.",
+        "Thread hands behind the supporting thigh and draw it gently toward your chest.",
+        "Keep head and shoulders relaxed on the mat while breathing slowly into the glute."
+      ],
+      "th": [
+        "นอนหงายชันเข่า ไขว้ข้อเท้าข้างหนึ่งพาดบนต้นขาอีกข้างเป็นรูปเลข 4",
+        "สอดมือจับด้านหลังต้นขาข้างที่รองรับแล้วดึงเข้าหาอกเบาๆ",
+        "วางศีรษะและไหล่ผ่อนคลายบนเสื่อพร้อมหายใจลึกคลายกล้ามเนื้อก้น"
+      ]
+    },
+    {
+      "id": 60,
+      "slug": "couch-hip-flexor-stretch",
+      "nameEn": "Kneeling Hip Flexor Stretch",
+      "nameTh": "คุกเข่ายืดหน้าสะโพกและหน้าขา",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "male",
+      "imgPath": "./moves/couch-hip-flexor-stretch.webp",
+      "keys": [
+        "couch hip flexor stretch",
+        "half kneeling hip flexor",
+        "hip flexor stretch",
+        "couch-hip-flexor-stretch"
+      ],
+      "musclesEn": "Hip Flexors, Quads",
+      "musclesTh": "ข้อสะโพกด้านหน้า, ต้นขาด้านหน้า",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Kneel on one knee with the front foot planted flat at a 90-degree angle.",
+        "Tuck your tailbone under and squeeze the rear glute before shifting slightly forward.",
+        "Reach the same-side arm gently upward to deepen the front-hip release."
+      ],
+      "th": [
+        "คุกเข่าข้างหนึ่ง วางเท้าหน้าให้เข่าทำมุม 90 องศาอย่างมั่นคง",
+        "ม้วนก้นกบเข้าด้านในและเกร็งก้นขาหลังเล็กน้อยก่อนโน้มตัวไปด้านหน้าเบาๆ",
+        "ชูแขนฝั่งเดียวกับเข่าหลังขึ้นเหนือศีรษะเพื่อเพิ่มการยืดข้อสะโพกด้านหน้า"
+      ]
+    },
+    {
+      "id": 61,
+      "slug": "doorway-pec-opener",
+      "nameEn": "Doorway / Wall Pec Opener",
+      "nameTh": "เปิดอกและไหล่ด้านหน้า",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "female",
+      "imgPath": "./moves/doorway-pec-opener.webp",
+      "keys": [
+        "doorway pec opener",
+        "chest opener",
+        "pec stretch",
+        "doorway-pec-opener"
+      ],
+      "musclesEn": "Chest, Front Delts",
+      "musclesTh": "หน้าอก, หัวไหล่ด้านหน้า",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Stand tall with elbows bent at 90 degrees and forearms resting against a wall or frame.",
+        "Step gently forward until you feel a comfortable opening across the chest and front shoulders.",
+        "Keep ribs down and neck relaxed while holding steady, slow breaths."
+      ],
+      "th": [
+        "ยืนตรง งอศอก 90 องศา วางแขนท่อนล่างพิงขอบประตูหรือกำแพง",
+        "ก้าวเท้าไปด้านหน้าเบาๆ จนรู้สึกเปิดตึงสบายบริเวณหน้าอกและไหล่หน้า",
+        "เก็บซี่โครงและผ่อนคลายต้นคอพร้อมหายใจเข้าออกช้าๆ"
+      ]
+    },
+    {
+      "id": 62,
+      "slug": "childs-pose-side-reach",
+      "nameEn": "Child's Pose Side Reach",
+      "nameTh": "ท่าเด็กหมอบเอื้อมแขนยืดข้างลำตัว",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "male",
+      "imgPath": "./moves/childs-pose-side-reach.webp",
+      "keys": [
+        "childs pose side reach",
+        "child's pose",
+        "lat stretch floor",
+        "childs-pose-side-reach"
+      ],
+      "musclesEn": "Lats, Obliques, Lower Back",
+      "musclesTh": "หลังปีก, ท้องด้านข้าง, หลังส่วนล่าง",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Sit hips back onto your heels with knees comfortably wide and arms extended forward.",
+        "Walk both hands to one side to lengthen the opposite lat and ribcage.",
+        "Breathe deeply into the stretched side, then switch smoothly to the other side."
+      ],
+      "th": [
+        "นั่งพับสะโพกลงบนส้นเท้า แยกเข่าสบายๆ แล้วเหยียดแขนไปด้านหน้า",
+        "ค่อยๆ ไต่ฝ่ามือทั้งสองข้างเฉียงไปด้านข้างเพื่อยืดหลังปีกและซี่โครงฝั่งตรงข้าม",
+        "หายใจลึกเข้าสู่ด้านข้างลำตัวที่ยืด แล้วสลับทำอีกข้าง"
+      ]
+    },
+    {
+      "id": 63,
+      "slug": "seated-hamstring-fold",
+      "nameEn": "Seated Hamstring Fold",
+      "nameTh": "นั่งพับตัวยืดหลังขา",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": false,
+      "model": "female",
+      "imgPath": "./moves/seated-hamstring-fold.webp",
+      "keys": [
+        "seated hamstring fold",
+        "seated forward fold",
+        "hamstring stretch",
+        "seated-hamstring-fold"
+      ],
+      "musclesEn": "Hamstrings, Calves",
+      "musclesTh": "ต้นขาด้านหลัง, น่อง",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Sit tall with legs extended forward and toes gently flexed upward.",
+        "Hinge forward from the hips with a long spine, reaching toward shins or feet.",
+        "Relax your shoulders and breathe slowly without forcing a rounded back."
+      ],
+      "th": [
+        "นั่งเหยียดขาตรงไปด้านหน้า กระดกปลายเท้าเข้าหาตัวเล็กน้อย",
+        "พับตัวจากข้อสะโพกโดยยืดแผ่นหลังยาว เอื้อมมือแตะหน้าแข้งหรือปลายเท้า",
+        "ผ่อนคลายหัวไหล่และหายใจช้าๆ โดยไม่ฝืนโก่งหลัง"
+      ]
+    },
+    {
+      "id": 64,
+      "slug": "supine-spinal-twist",
+      "nameEn": "Supine Spinal Twist",
+      "nameTh": "นอนหงายบิดลำตัวคลายหลังล่าง",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "male",
+      "imgPath": "./moves/supine-spinal-twist.webp",
+      "keys": [
+        "supine spinal twist",
+        "lying twist",
+        "spinal twist",
+        "supine-spinal-twist"
+      ],
+      "musclesEn": "Obliques, Lumbar Spine",
+      "musclesTh": "ท้องด้านข้าง, หลังส่วนล่าง",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Lie on your back with arms opened wide in a T position.",
+        "Draw one knee across your body toward the opposite floor while keeping shoulders grounded.",
+        "Turn your gaze gently away from the knee and exhale into the twist."
+      ],
+      "th": [
+        "นอนหงาย กางแขนทั้งสองข้างออกเป็นรูปตัว T",
+        "พับเข่าข้างหนึ่งข้ามลำตัวลงหาพื้นฝั่งตรงข้ามโดยกดหัวไหล่ทั้งสองแนบพื้น",
+        "หันศีรษะมองสวนทางกับเข่าเบาๆ แล้วผ่อนลมหายใจคลายหลังล่าง"
+      ]
+    },
+    {
+      "id": 65,
+      "slug": "thread-the-needle",
+      "nameEn": "Thread the Needle",
+      "nameTh": "สอดแขนบิดเปิดสะบักและหลังส่วนบน",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "female",
+      "imgPath": "./moves/thread-the-needle.webp",
+      "keys": [
+        "thread the needle",
+        "thoracic thread",
+        "thread-the-needle"
+      ],
+      "musclesEn": "Rear Delts, Thoracic Spine",
+      "musclesTh": "ไหล่หลัง, กระดูกสันหลังช่วงอก",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Start on hands and knees with hips stacked directly over knees.",
+        "Slide one arm underneath your torso, resting the shoulder and temple softly on the mat.",
+        "Breathe deeply into your upper back before switching smoothly to the other side."
+      ],
+      "th": [
+        "ตั้งท่าคลานสี่ขา จัดสะโพกให้อยู่ตรงเหนือหัวเข่า",
+        "สอดแขนข้างหนึ่งลอดใต้ลำตัว วางหัวไหล่และขมับลงบนเสื่อเบาๆ",
+        "หายใจลึกคลายแผ่นหลังส่วนบนและสะบัก ก่อนสลับทำอีกข้าง"
+      ]
+    },
+    {
+      "id": 66,
+      "slug": "calf-wall-stretch",
+      "nameEn": "Calf Wall Stretch",
+      "nameTh": "ดันกำแพงยืดน่อง",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "male",
+      "imgPath": "./moves/calf-wall-stretch.webp",
+      "keys": [
+        "calf wall stretch",
+        "wall calf stretch",
+        "calf stretch",
+        "calf-wall-stretch"
+      ],
+      "musclesEn": "Gastrocnemius, Soleus",
+      "musclesTh": "น่อง",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Place both hands against a wall and step one foot back with heel pressed flat.",
+        "Lean gently forward with the back leg straight to release the upper calf.",
+        "Slightly bend the back knee for the last breaths to target the lower soleus."
+      ],
+      "th": [
+        "วางมือทั้งสองยันกำแพงแล้วก้าวเท้าข้างหนึ่งไปด้านหลัง กดส้นเท้าแนบพื้น",
+        "เอนลำตัวเข้าหากำแพงเบาๆ โดยเหยียดขาหลังตรงเพื่อยืดน่องส่วนบน",
+        "งอเข่าหลังเล็กน้อยในช่วงท้ายเพื่อยืดน่องส่วนล่าง"
+      ]
+    },
+    {
+      "id": 67,
+      "slug": "happy-baby-decompress",
+      "nameEn": "Happy Baby Decompression",
+      "nameTh": "ท่า Happy Baby คลายสะโพกและหลังล่าง",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": false,
+      "model": "female",
+      "imgPath": "./moves/happy-baby-decompress.webp",
+      "keys": [
+        "happy baby decompress",
+        "happy baby",
+        "supine hip decompression",
+        "happy-baby-decompress"
+      ],
+      "musclesEn": "Adductors, Pelvis",
+      "musclesTh": "ต้นขาด้านใน, เชิงกราน",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Lie on your back and draw both knees wide toward your armpits.",
+        "Hold the outer edges of your feet or shins with ankles stacked over knees.",
+        "Keep your tailbone heavy on the mat and gently rock if comfortable."
+      ],
+      "th": [
+        "นอนหงายแล้วดึงเข่าทั้งสองข้างแยกกว้างเข้าหาข้างลำตัว",
+        "ใช้มือจับขอบเท้าด้านนอกหรือหน้าแข้งโดยให้ข้อเท้าตั้งตรงเหนือเข่า",
+        "กดแผ่นหลังล่างและก้นกบแนบเสื่อ ผ่อนคลายสะโพกและโยกตัวเบาๆ ได้"
+      ]
+    },
+    {
+      "id": 68,
+      "slug": "cobra-rib-breath",
+      "nameEn": "Cobra Rib-Breath Stretch",
+      "nameTh": "ท่างูเห่าหายใจเปิดซี่โครงและหน้าท้อง",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": false,
+      "model": "male",
+      "imgPath": "./moves/cobra-rib-breath.webp",
+      "keys": [
+        "cobra rib breath",
+        "sphinx stretch",
+        "cobra breath",
+        "cobra-rib-breath"
+      ],
+      "musclesEn": "Abs, Hip Flexors",
+      "musclesTh": "หน้าท้อง, ข้อสะโพกด้านหน้า",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Lie face down and prop onto forearms or hands with shoulders pulled away from ears.",
+        "Press gently into the floor to lift your chest and lengthen the front of your torso.",
+        "Take slow, deep belly breaths without jamming your lower back."
+      ],
+      "th": [
+        "นอนคว่ำ วางแขนท่อนล่างหรือฝ่ามือดันตัวขึ้น กดหัวไหล่ห่างจากใบหู",
+        "ค่อยๆ เปิดหน้าอกขึ้นเพื่อยืดกล้ามเนื้อหน้าท้องและด้านหน้าลำตัว",
+        "หายใจเข้าออกลึกๆ ช้าๆ โดยไม่แอ่นกดหลังล่างเกินไป"
+      ]
+    },
+    {
+      "id": 69,
+      "slug": "neck-upper-trap-release",
+      "nameEn": "Neck & Upper Trap Release",
+      "nameTh": "เอียงคอยืดบ่าและคอ",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": true,
+      "model": "female",
+      "imgPath": "./moves/neck-upper-trap-release.webp",
+      "keys": [
+        "neck upper trap release",
+        "upper trap stretch",
+        "neck stretch",
+        "neck-upper-trap-release"
+      ],
+      "musclesEn": "Upper Traps, Levator Scapulae",
+      "musclesTh": "บ่า, ต้นคอ",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Sit or stand tall and let one shoulder drop heavily toward the floor.",
+        "Gently tilt your opposite ear toward your shoulder with light fingertip guidance.",
+        "Hold with slow exhales, then switch sides without pulling forcefully."
+      ],
+      "th": [
+        "นั่งหรือยืนตัวตรง ปล่อยหัวไหล่ข้างหนึ่งทิ้งน้ำหนักลงต่ำ",
+        "เอียงศีรษะนำใบหูฝั่งตรงข้ามลงหาไหล่ ใช้ปลายนิ้วประคองเบาๆ",
+        "ค้างไว้พร้อมผ่อนลมหายใจช้าๆ แล้วสลับข้างโดยไม่ดึงแรง"
+      ]
+    },
+    {
+      "id": 70,
+      "slug": "box-breathing-reset",
+      "nameEn": "Box Breathing Reset (4-4-4-4)",
+      "nameTh": "ฝึกหายใจ Box Breathing ผ่อนคลายระบบประสาท",
+      "category": "Cool-Down",
+      "phase": "cooldown",
+      "defaultDurationSec": 60,
+      "bilateral": false,
+      "model": "male",
+      "imgPath": "./moves/box-breathing-reset.webp",
+      "keys": [
+        "box breathing reset",
+        "90/90 box breathing",
+        "box breathing",
+        "box-breathing-reset"
+      ],
+      "musclesEn": "Parasympathetic / Diaphragm",
+      "musclesTh": "ระบบประสาทผ่อนคลาย, กะบังลม",
+      "beginnerFriendly": true,
+      "zeroEquipment": true,
+      "energy": "Lazy",
+      "format": "Timed Hold",
+      "en": [
+        "Lie supine with calves resting on a bench or knees bent, one hand on belly and one on chest.",
+        "Inhale calmly for 4 seconds, hold 4 seconds, exhale 4 seconds, pause 4 seconds.",
+        "Let your jaw, shoulders, and lower back melt into the floor each cycle."
+      ],
+      "th": [
+        "นอนหงายพาดน่องบนม้านั่งหรือชันเข่า วางมือหนึ่งบนหน้าท้องและอีกมือบนหน้าอก",
+        "หายใจเข้า 4 วิ กลั้นไว้ 4 วิ ผ่อนลมออก 4 วิ และพัก 4 วิ เป็นจังหวะสม่ำเสมอ",
+        "ปล่อยขากรรไกร หัวไหล่ และแผ่นหลังผ่อนคลายจมลงบนพื้นในทุกรอบหายใจ"
+      ]
+    }
+  ]
+}

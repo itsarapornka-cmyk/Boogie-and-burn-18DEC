@@ -1,0 +1,2760 @@
+[
+  {
+    "id": 1,
+    "slug": "goblet-squat",
+    "category": "Squats & Lunges",
+    "model": "female",
+    "imgPath": "./moves/goblet-squat.webp",
+    "keys": [
+      "goblet squat",
+      "goblet-squat"
+    ],
+    "musclesEn": "Quads, Glutes, Core",
+    "musclesTh": "ต้นขาด้านหน้า, ก้น, แกนกลางลำตัว",
+    "en": [
+      "Hold one dumbbell vertically at chest height with elbows tucked.",
+      "Lower hips back and down until thighs are at least parallel.",
+      "Drive through mid-foot and heels to stand tall, bracing core.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "ถือดัมเบลแนวตั้งชิดหน้าอก เก็บศอกแนบลำตัว",
+      "ดันสะโพกไปด้านหลังแล้วย่อตัวลงจนต้นขาขนานพื้นหรือต่ำกว่า",
+      "ออกแรงดันจากกลางเท้าและส้นเท้าเพื่อยืนขึ้นตรงพร้อมเกร็งหน้าท้อง",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "For Time / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 2,
+    "slug": "fast-air-squat",
+    "category": "Squats & Lunges",
+    "model": "male",
+    "imgPath": "./moves/fast-air-squat.webp",
+    "keys": [
+      "fast air squat",
+      "air squat",
+      "bodyweight squat",
+      "fast-air-squat"
+    ],
+    "musclesEn": "Quads, Glutes, Calves",
+    "musclesTh": "ต้นขาด้านหน้า, ก้น, น่อง",
+    "en": [
+      "Stand with feet shoulder-width apart and toes slightly turned out.",
+      "Drop rapidly into a controlled squat with arms reaching forward.",
+      "Snap back up to full hip extension while keeping knees tracking over toes."
+    ],
+    "th": [
+      "ยืนแยกเท้ากว้างเท่าหัวไหล่ ปลายเท้าเปิดออกเล็กน้อย",
+      "ย่อตัวลงอย่างรวดเร็วแต่คุมจังหวะ พร้อมเหยียดแขนไปด้านหน้า",
+      "ดันตัวกลับขึ้นยืนตรงสุดสะโพก โดยคุมเข่าให้ตรงแนวปลายเท้า"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 3,
+    "slug": "jump-squat",
+    "category": "Squats & Lunges",
+    "model": "female",
+    "imgPath": "./moves/jump-squat.webp",
+    "keys": [
+      "jump squat",
+      "squat jump",
+      "jumping squat",
+      "jump-squat"
+    ],
+    "musclesEn": "Quads, Glutes, Calves, Power",
+    "musclesTh": "ต้นขาด้านหน้า, ก้น, น่อง, พลังระเบิด",
+    "en": [
+      "Lower into a quarter-to-half squat with arms swung back.",
+      "Explode upward off both feet, swinging arms overhead.",
+      "Land softly on mid-foot and immediately absorb into the next squat."
+    ],
+    "th": [
+      "ย่อตัวลงระดับครึ่งสควอท พร้อมเหวี่ยงแขนไปด้านหลัง",
+      "ระเบิดพลังกระโดดขึ้นสูง เหวี่ยงแขนขึ้นเหนือศีรษะ",
+      "ลงพื้นเบาๆ ด้วยกลางเท้าและซับแรงกลับลงสู่ท่าสควอทต่อเนื่อง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 4,
+    "slug": "bulgarian-split-squat",
+    "category": "Squats & Lunges",
+    "model": "male",
+    "imgPath": "./moves/bulgarian-split-squat.webp",
+    "keys": [
+      "bulgarian split squat",
+      "rear foot elevated split squat",
+      "bulgarian-split-squat"
+    ],
+    "musclesEn": "Quads, Glutes, Balance",
+    "musclesTh": "ต้นขาด้านหน้า, ก้น, การทรงตัว",
+    "en": [
+      "Rest your rear foot laces on a bench, front foot flat and forward.",
+      "Lower back knee toward the floor with a slight forward torso lean.",
+      "Drive through the front heel to rise back to the start position.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "วางหลังเท้าข้างหนึ่งบนม้านั่ง เท้าหน้าวางราบมั่นคงด้านหน้า",
+      "หย่อนเข่าหลังลงหาพื้น โน้มลำตัวไปด้านหน้าเล็กน้อย",
+      "ออกแรงดันจากส้นเท้าหน้าเพื่อกลับขึ้นสู่ท่าเริ่มต้น",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 5,
+    "slug": "reverse-lunge",
+    "category": "Squats & Lunges",
+    "model": "female",
+    "imgPath": "./moves/reverse-lunge.webp",
+    "keys": [
+      "reverse lunge",
+      "backward lunge",
+      "reverse-lunge"
+    ],
+    "musclesEn": "Quads, Glutes, Hamstrings",
+    "musclesTh": "ต้นขาด้านหน้า, ก้น, ต้นขาด้านหลัง",
+    "en": [
+      "Stand tall with feet hip-width apart and core engaged.",
+      "Step one foot back and lower until both knees reach ~90 degrees.",
+      "Push through the front foot to return cleanly to standing."
+    ],
+    "th": [
+      "ยืนตัวตรง เท้ากว้างเท่าสะโพก เกร็งแกนกลางลำตัว",
+      "ก้าวเท้าข้างหนึ่งถอยหลัง แล้วย่อลงจนเข่าทั้งสองข้างทำมุมราว 90 องศา",
+      "ออกแรงดันจากเท้าหน้าเพื่อดึงตัวกลับมายืนตรง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "EMOM / For Time",
+    "batch": 1
+  },
+  {
+    "id": 6,
+    "slug": "db-squat-to-press",
+    "category": "Squats & Lunges",
+    "model": "male",
+    "imgPath": "./moves/db-squat-to-press.webp",
+    "keys": [
+      "db squat to press",
+      "dumbbell squat to press",
+      "squat-to-press",
+      "db-squat-to-press"
+    ],
+    "musclesEn": "Quads, Glutes, Shoulders",
+    "musclesTh": "ต้นขาด้านหน้า, ก้น, หัวไหล่",
+    "en": [
+      "Hold dumbbells at shoulder level with palms facing in or forward.",
+      "Perform a full squat while keeping your chest tall.",
+      "Stand up smoothly, then press both dumbbells overhead."
+    ],
+    "th": [
+      "ถือดัมเบลระดับหัวไหล่ ฝ่ามือหันเข้าหากันหรือหันไปด้านหน้า",
+      "ย่อตัวลงสควอทให้ลึกโดยรักษาอกผายตรง",
+      "ยืนขึ้นอย่างต่อเนื่องแล้วดันดัมเบลทั้งสองขึ้นเหนือศีรษะ"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "EMOM",
+    "batch": 1
+  },
+  {
+    "id": 7,
+    "slug": "db-thruster",
+    "category": "Squats & Lunges",
+    "model": "female",
+    "imgPath": "./moves/db-thruster.webp",
+    "keys": [
+      "db thruster",
+      "dumbbell thruster",
+      "thruster",
+      "db-thruster"
+    ],
+    "musclesEn": "Full Body, Quads, Shoulders",
+    "musclesTh": "ทั่วร่างกาย, ต้นขาด้านหน้า, หัวไหล่",
+    "en": [
+      "Rack dumbbells on your shoulders with elbows slightly forward.",
+      "Drop into a deep squat while maintaining an upright torso.",
+      "Use hip drive out of the bottom to launch dumbbells overhead in one fluid rep."
+    ],
+    "th": [
+      "พักดัมเบลไว้บนหัวไหล่ ยกศอกชี้ไปด้านหน้าเล็กน้อย",
+      "ย่อตัวลงสควอทลึกโดยคุมลำตัวให้ตั้งตรง",
+      "ใช้แรงส่งจากสะโพกพุ่งตัวขึ้นแล้วดันดัมเบลเหนือศีรษะในจังหวะเดียว"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "For Time",
+    "batch": 1
+  },
+  {
+    "id": 8,
+    "slug": "rdl-to-drop-squat",
+    "category": "Squats & Lunges",
+    "model": "male",
+    "imgPath": "./moves/rdl-to-drop-squat.webp",
+    "keys": [
+      "rdl to drop squat",
+      "hinge to drop squat",
+      "rdl-to-drop-squat"
+    ],
+    "musclesEn": "Hamstrings, Glutes, Quads",
+    "musclesTh": "ต้นขาด้านหลัง, ก้น, ต้นขาด้านหน้า",
+    "en": [
+      "Hinge hips back into a Romanian deadlift with a flat spine.",
+      "Snap hips upright as you transition immediately to a quick drop squat.",
+      "Absorb the landing softly with chest up and knees tracking outward.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "พับสะโพกไปด้านหลังในท่า RDL โดยรักษาแผ่นหลังตรง",
+      "ดีดสะโพกขึ้นแล้วเปลี่ยนจังหวะลงสู่ท่าดรอปสควอทอย่างรวดเร็ว",
+      "ซับแรงอย่างนุ่มนวล อกผาย และคุมเข่าเปิดออกตามแนวปลายเท้า",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "EMOM",
+    "batch": 1
+  },
+  {
+    "id": 9,
+    "slug": "standing-hip-abduction",
+    "category": "Squats & Lunges",
+    "model": "female",
+    "imgPath": "./moves/standing-hip-abduction.webp",
+    "keys": [
+      "standing hip abduction",
+      "side leg raise",
+      "standing-hip-abduction"
+    ],
+    "musclesEn": "Glute Medius, Outer Hip",
+    "musclesTh": "ก้นด้านข้าง, สะโพกด้านนอก",
+    "en": [
+      "Stand tall on the supporting leg with slight soft knee.",
+      "Lift the working leg straight out to the side without leaning your torso.",
+      "Pause briefly at the top, then lower slowly with control.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "ยืนตัวตรงบนขาข้างที่รับน้ำหนัก โดยงอเข่าเล็กน้อย",
+      "กางขาอีกข้างออกด้านข้างตรงๆ โดยไม่เอียงลำตัว",
+      "ค้างไว้สั้นๆ ที่จุดสูงสุด แล้วค่อยๆ ลดขาลงอย่างควบคุม",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "For Time",
+    "batch": 1
+  },
+  {
+    "id": 10,
+    "slug": "hip-thrust",
+    "category": "Hinges & Glutes",
+    "model": "female",
+    "imgPath": "./moves/hip-thrust.webp",
+    "keys": [
+      "hip thrust",
+      "bench hip thrust",
+      "hip-thrust"
+    ],
+    "musclesEn": "Glutes, Hamstrings",
+    "musclesTh": "ก้น, ต้นขาด้านหลัง",
+    "en": [
+      "Rest upper back on a bench with feet planted flat and shins vertical at top.",
+      "Lower hips smoothly while keeping ribs tucked and chin neutral.",
+      "Drive through heels to extend hips fully and squeeze glutes hard.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "พิงหลังช่วงบนกับม้านั่ง วางเท้าราบให้หน้าแข้งตั้งฉากที่จุดสูงสุด",
+      "ลดสะโพกลงอย่างนุ่มนวล เก็บซี่โครงและคางอยู่ในแนวตรง",
+      "ออกแรงดันจากส้นเท้าเพื่อยกสะโพกขึ้นสุดพร้อมบีบก้นให้แน่น",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "For Time",
+    "batch": 1
+  },
+  {
+    "id": 11,
+    "slug": "glute-bridge",
+    "category": "Hinges & Glutes",
+    "model": "male",
+    "imgPath": "./moves/glute-bridge.webp",
+    "keys": [
+      "glute bridge",
+      "floor bridge",
+      "glute-bridge"
+    ],
+    "musclesEn": "Glutes, Hamstrings, Core",
+    "musclesTh": "ก้น, ต้นขาด้านหลัง, แกนกลางลำตัว",
+    "en": [
+      "Lie supine with knees bent and heels close to your glutes.",
+      "Press heels into the floor to lift hips into a straight knee-to-shoulder line.",
+      "Hold the top squeeze briefly without overarching your lower back.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "นอนหงาย ชันเข่าขึ้น วางส้นเท้าใกล้กับสะโพก",
+      "กดส้นเท้าลงพื้นเพื่อยกสะโพกขึ้นจนแนวเข่า-สะโพก-ไหล่เป็นเส้นตรง",
+      "ค้างไว้สั้นๆ พร้อมเกร็งก้นโดยไม่แอ่นหลังล่างเกินไป",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "EMOM / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 12,
+    "slug": "romanian-deadlift",
+    "category": "Hinges & Glutes",
+    "model": "male",
+    "imgPath": "./moves/romanian-deadlift.webp",
+    "keys": [
+      "romanian deadlift",
+      "rdl",
+      "romanian-deadlift"
+    ],
+    "musclesEn": "Hamstrings, Glutes, Lower Back",
+    "musclesTh": "ต้นขาด้านหลัง, ก้น, หลังส่วนล่าง",
+    "en": [
+      "Hold dumbbells in front of thighs with shoulders packed back.",
+      "Push hips far back with soft knees, sliding weights down your legs.",
+      "Reverse by driving hips forward once you feel a deep hamstring stretch.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "ถือดัมเบลไว้หน้าต้นขา ดึงสะบักเก็บไหล่ไปด้านหลัง",
+      "ดันสะโพกไปด้านหลังโดยงอเข่าเล็กน้อย เลื่อนน้ำหนักชิดหน้าขาลงไป",
+      "เมื่อรู้สึกตึงต้นขาด้านหลังให้ดันสะโพกกลับไปด้านหน้าเพื่อยืนตรง",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "EMOM / For Time",
+    "batch": 1
+  },
+  {
+    "id": 13,
+    "slug": "good-morning",
+    "category": "Hinges & Glutes",
+    "model": "female",
+    "imgPath": "./moves/good-morning.webp",
+    "keys": [
+      "good morning",
+      "hip hinge",
+      "good-morning"
+    ],
+    "musclesEn": "Hamstrings, Glutes, Erectors",
+    "musclesTh": "ต้นขาด้านหลัง, ก้น, หลังล่าง",
+    "en": [
+      "Place hands behind your head or hold light weight at your upper back.",
+      "Hinge at the hips with a flat back until torso nears parallel.",
+      "Squeeze glutes and hamstrings to bring torso back upright.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "วางมือประสานหลังศีรษะหรือถือน้ำหนักเบาบริเวณหลังส่วนบน",
+      "พับสะโพกไปด้านหลังโดยรักษาหลังตรงจนลำตัวเกือบขนานพื้น",
+      "เกร็งก้นและต้นขาด้านหลังเพื่อดึงลำตัวกลับขึ้นตรง",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 14,
+    "slug": "kb-swing",
+    "category": "Hinges & Glutes",
+    "model": "male",
+    "imgPath": "./moves/kb-swing.webp",
+    "keys": [
+      "kb swing",
+      "kettlebell swing",
+      "kb or db swing",
+      "kb-swing"
+    ],
+    "musclesEn": "Glutes, Hamstrings, Conditioning",
+    "musclesTh": "ก้น, ต้นขาด้านหลัง, ความทนทานหัวใจ",
+    "en": [
+      "Hike the kettlebell high between your legs with a flat spine.",
+      "Snap hips forcefully forward to float the bell to chest height.",
+      "Let the bell fall back down and hinge only when wrists approach hips."
+    ],
+    "th": [
+      "เหวี่ยงเคตเทิลเบลล์ลอดหว่างขาไปด้านหลังโดยรักษาหลังตรง",
+      "กระแทกสะโพกไปด้านหน้าอย่างมีพลังเพื่อส่งลูกตุ้มลอยระดับอก",
+      "ปล่อยให้ลูกตุ้มตกลงตามแรงโน้มถ่วงแล้วค่อยพับสะโพกรับเมื่อข้อมือเข้าใกล้ลำตัว"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "EMOM / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 15,
+    "slug": "sumo-deadlift-high-pull",
+    "category": "Hinges & Glutes",
+    "model": "female",
+    "imgPath": "./moves/sumo-deadlift-high-pull.webp",
+    "keys": [
+      "sumo deadlift high pull",
+      "sdhp",
+      "sumo-deadlift-high-pull"
+    ],
+    "musclesEn": "Glutes, Quads, Traps, Shoulders",
+    "musclesTh": "ก้น, ต้นขาด้านหน้า, บ่า, หัวไหล่",
+    "en": [
+      "Take a wide sumo stance with toes out and grip weight inside knees.",
+      "Drive through the floor to extend knees and hips explosively.",
+      "Pull elbows high and wide to bring the weight up to chin/collarbone height."
+    ],
+    "th": [
+      "ยืนกว้างแบบซูโม่ ปลายเท้าเปิดออก จับน้ำหนักระหว่างเข่า",
+      "ออกแรงดันพื้นเหยียดเข่าและสะโพกขึ้นอย่างรวดเร็ว",
+      "ดึงศอกขึ้นสูงและกางออกเพื่อยกน้ำหนักขึ้นระดับคางหรือไหปลาร้า"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Neutral",
+    "format": "For Time",
+    "batch": 1
+  },
+  {
+    "id": 16,
+    "slug": "gorilla-row",
+    "category": "Pull & Shoulders",
+    "model": "male",
+    "imgPath": "./moves/gorilla-row.webp",
+    "keys": [
+      "gorilla row",
+      "alternating row",
+      "gorilla-row"
+    ],
+    "musclesEn": "Lats, Upper Back, Core",
+    "musclesTh": "หลังปีก, หลังส่วนบน, แกนกลางลำตัว",
+    "en": [
+      "Hinge deep over two kettlebells or dumbbells in a wide stance.",
+      "Push the non-working hand down into the bell for core tension.",
+      "Row the working elbow tightly toward your hip without twisting torso."
+    ],
+    "th": [
+      "ยืนกว้างและพับสะโพกลงลึกเหนือดัมเบลหรือเคตเทิลเบลล์คู่",
+      "กดมือข้างที่ไม่ได้ดึงลงกับน้ำหนักเพื่อสร้างความมั่นคง",
+      "ดึงศอกข้างที่ทำงานชิดข้างลำตัวเข้าหาสะโพกโดยไม่บิดตัว"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "For Time / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 17,
+    "slug": "bent-over-db-row",
+    "category": "Pull & Shoulders",
+    "model": "female",
+    "imgPath": "./moves/bent-over-db-row.webp",
+    "keys": [
+      "bent over db row",
+      "bent-over db row",
+      "bent over row",
+      "bent-over-db-row"
+    ],
+    "musclesEn": "Lats, Rhomboids, Rear Delts",
+    "musclesTh": "หลังปีก, หลังกลาง, ไหล่หลัง",
+    "en": [
+      "Hinge forward ~45 degrees with dumbbells hanging under shoulders.",
+      "Pull both dumbbells back toward your hips, squeezing shoulder blades.",
+      "Lower smoothly to full arm extension without rounding your back."
+    ],
+    "th": [
+      "พับลำตัวไปด้านหน้าราว 45 องศา ปล่อยดัมเบลห้อยตรงใต้หัวไหล่",
+      "ดึงดัมเบลทั้งสองเข้าหาสะโพกพร้อมบีบสะบักเข้าหากัน",
+      "ค่อยๆ ผ่อนลงจนแขนเหยียดสุดโดยไม่โก่งหลัง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "For Time / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 18,
+    "slug": "single-arm-db-row",
+    "category": "Pull & Shoulders",
+    "model": "male",
+    "imgPath": "./moves/single-arm-db-row.webp",
+    "keys": [
+      "single arm db row",
+      "single-arm db row",
+      "one arm row",
+      "single-arm-db-row"
+    ],
+    "musclesEn": "Lats, Upper Back, Core",
+    "musclesTh": "หลังปีก, หลังส่วนบน, แกนกลางลำตัว",
+    "en": [
+      "Support one hand on a bench or thigh with a neutral, flat spine.",
+      "Row the dumbbell smoothly toward your hip while keeping shoulder down.",
+      "Lower under full control to stretch the lat before the next rep."
+    ],
+    "th": [
+      "ยันมือข้างหนึ่งบนม้านั่งหรือต้นขา รักษาแผ่นหลังตรงเป็นธรรมชาติ",
+      "ดึงดัมเบลเข้าหาสะโพกโดยกดหัวไหล่ลงไม่ให้ยัก",
+      "ลดน้ำหนักลงอย่างควบคุมเพื่อยืดกล้ามเนื้อหลังก่อนทำครั้งถัดไป"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Lazy",
+    "format": "EMOM",
+    "batch": 1
+  },
+  {
+    "id": 19,
+    "slug": "db-pull-over",
+    "category": "Pull & Shoulders",
+    "model": "female",
+    "imgPath": "./moves/db-pull-over.webp",
+    "keys": [
+      "db pull over",
+      "pull-over",
+      "dumbbell pullover",
+      "db-pull-over"
+    ],
+    "musclesEn": "Lats, Chest, Serratus",
+    "musclesTh": "หลังปีก, หน้าอก, กล้ามเนื้อข้างลำตัว",
+    "en": [
+      "Lie flat with both hands holding one dumbbell straight over your chest.",
+      "Keep a slight elbow bend and lower the bell in an arc behind your head.",
+      "Pull back over your chest by engaging lats while keeping ribs down."
+    ],
+    "th": [
+      "นอนหงายใช้สองมือจับดัมเบลหนึ่งอันเหยียดตรงเหนือหน้าอก",
+      "งอศอกเล็กน้อยแล้วลดดัมเบลเป็นแนวโค้งไปด้านหลังศีรษะ",
+      "ออกแรงกล้ามเนื้อหลังดึงดัมเบลกลับเหนืออกโดยกดซี่โครงไม่ให้แอ่น"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "For Time / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 20,
+    "slug": "lateral-raise",
+    "category": "Pull & Shoulders",
+    "model": "female",
+    "imgPath": "./moves/lateral-raise.webp",
+    "keys": [
+      "lateral raise",
+      "side raise",
+      "lateral-raise"
+    ],
+    "musclesEn": "Side Delts, Traps",
+    "musclesTh": "หัวไหล่ด้านข้าง, บ่า",
+    "en": [
+      "Stand tall holding light dumbbells at your sides with soft elbows.",
+      "Raise arms out to the sides until level with shoulders (slightly forward).",
+      "Lower slowly for 2 seconds without swinging your hips."
+    ],
+    "th": [
+      "ยืนตัวตรงถือดัมเบลน้ำหนักเบาข้างลำตัว งอศอกเล็กน้อย",
+      "กางแขนขึ้นด้านข้างจนขนานกับระดับหัวไหล่ เฉียงไปด้านหน้าเล็กน้อย",
+      "ค่อยๆ ลดลงช้าๆ 2 วินาทีโดยไม่เหวี่ยงสะโพกช่วย"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "For Time / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 21,
+    "slug": "band-pull-apart",
+    "category": "Pull & Shoulders",
+    "model": "male",
+    "imgPath": "./moves/band-pull-apart.webp",
+    "keys": [
+      "band pull apart",
+      "band pull-apart",
+      "pull apart",
+      "band-pull-apart"
+    ],
+    "musclesEn": "Rear Delts, Rhomboids, Posture",
+    "musclesTh": "ไหล่หลัง, หลังกลาง, บุคลิกภาพ",
+    "en": [
+      "Hold a resistance band straight in front of your chest with light tension.",
+      "Pull arms wide apart until the band touches your sternum.",
+      "Squeeze shoulder blades together and return smoothly to start."
+    ],
+    "th": [
+      "ถือยางยืดเหยียดแขนตรงระดับหน้าอกให้มีแรงตึงเล็กน้อย",
+      "ดึงแขนกางออกด้านข้างจนยางยืดแตะกลางอก",
+      "บีบสะบักเข้าหากันแล้วค่อยๆ ผ่อนกลับสู่ท่าเริ่มต้น"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Lazy",
+    "format": "AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 22,
+    "slug": "y-t-w-raise",
+    "category": "Pull & Shoulders",
+    "model": "female",
+    "imgPath": "./moves/y-t-w-raise.webp",
+    "keys": [
+      "y t w raise",
+      "y-t-w",
+      "ytw",
+      "y-t-w-raise"
+    ],
+    "musclesEn": "Lower Traps, Rear Delts, Rotator Cuff",
+    "musclesTh": "หลังล่างบนสะบัก, ไหล่หลัง, ข้อไหล่",
+    "en": [
+      "Hinge torso forward ~45 degrees with thumbs angled upward.",
+      "Raise arms in a Y shape, then T shape, then W shape with controlled pauses.",
+      "Keep neck long and avoid shrugging shoulders toward your ears."
+    ],
+    "th": [
+      "พับลำตัวไปด้านหน้าราว 45 องศา ชูนิ้วโป้งขึ้นด้านบน",
+      "ยกแขนสลับเป็นรูปตัว Y, ตัว T และตัว W โดยค้างไว้สั้นๆ ทุกท่า",
+      "รักษาคอให้ยาวตรงและไม่ยักไหล่ขึ้นหาหู"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 23,
+    "slug": "push-up",
+    "category": "Push & Power",
+    "model": "male",
+    "imgPath": "./moves/push-up.webp",
+    "keys": [
+      "push up",
+      "push-up",
+      "pushup"
+    ],
+    "musclesEn": "Chest, Triceps, Front Delts, Core",
+    "musclesTh": "หน้าอก, หลังแขน, ไหล่หน้า, แกนกลางลำตัว",
+    "en": [
+      "Start in a rigid high plank with hands slightly wider than shoulders.",
+      "Lower chest toward the floor with elbows angled ~45 degrees.",
+      "Press the floor away until arms lock out while keeping hips level.",
+      "Modified version: Can be done with knees on the floor."
+    ],
+    "th": [
+      "ตั้งท่าแพลงก์แขนเหยียด มือกว้างกว่าหัวไหล่เล็กน้อย",
+      "ลดหน้าอกลงใกล้พื้น โดยเก็บศอกทำมุมราว 45 องศากับลำตัว",
+      "ดันพื้นขึ้นจนแขนเหยียดตรงโดยไม่ให้สะโพกหย่อนหรือโด่ง",
+      "เวอร์ชันปรับท่า: สามารถวางเข่าลงบนพื้นได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "For Time / EMOM",
+    "batch": 1
+  },
+  {
+    "id": 24,
+    "slug": "floor-press",
+    "category": "Push & Power",
+    "model": "female",
+    "imgPath": "./moves/floor-press.webp",
+    "keys": [
+      "floor press",
+      "db floor press",
+      "floor-press"
+    ],
+    "musclesEn": "Chest, Triceps, Front Delts",
+    "musclesTh": "หน้าอก, หลังแขน, ไหล่หน้า",
+    "en": [
+      "Lie supine with knees bent and elbows angled ~45 degrees from ribs.",
+      "Lower dumbbells until upper arms gently touch the floor and pause briefly.",
+      "Press both weights straight up over your chest without bouncing elbows."
+    ],
+    "th": [
+      "นอนหงายชันเข่า ศอกทำมุมราว 45 องศาจากซี่โครง",
+      "ลดดัมเบลลงจนต้นแขนแตะพื้นเบาๆ และค้างไว้ครู่หนึ่ง",
+      "ดันน้ำหนักทั้งสองขึ้นตรงเหนือหน้าอกโดยไม่กระแทกศอกกับพื้น"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Neutral",
+    "format": "For Time",
+    "batch": 1
+  },
+  {
+    "id": 25,
+    "slug": "overhead-press",
+    "category": "Push & Power",
+    "model": "male",
+    "imgPath": "./moves/overhead-press.webp",
+    "keys": [
+      "overhead press",
+      "strict press",
+      "ohp",
+      "overhead-press"
+    ],
+    "musclesEn": "Shoulders, Triceps, Core",
+    "musclesTh": "หัวไหล่, หลังแขน, แกนกลางลำตัว",
+    "en": [
+      "Stand tall with dumbbells racked at shoulder height and glutes squeezed.",
+      "Press weights straight overhead until biceps align next to ears.",
+      "Lower slowly back to shoulders without leaning your lower back."
+    ],
+    "th": [
+      "ยืนตรงถือดัมเบลระดับหัวไหล่ เกร็งก้นและหน้าท้อง",
+      "ดันน้ำหนักขึ้นตรงเหนือศีรษะจนต้นแขนอยู่แนวเดียวกับใบหู",
+      "ลดดัมเบลกลับสู่หัวไหล่อย่างช้าๆ โดยไม่แอ่นหลังล่าง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 26,
+    "slug": "shoulder-press",
+    "category": "Push & Power",
+    "model": "female",
+    "imgPath": "./moves/shoulder-press.webp",
+    "keys": [
+      "shoulder press",
+      "db shoulder press",
+      "shoulder-press"
+    ],
+    "musclesEn": "Delts, Triceps, Upper Chest",
+    "musclesTh": "หัวไหล่, หลังแขน, อกบน",
+    "en": [
+      "Hold dumbbells wide at ear level with wrists stacked over elbows.",
+      "Press both weights upward in a slight inward arc to lockout.",
+      "Control the descent back to 90 degrees at the elbows."
+    ],
+    "th": [
+      "ถือดัมเบลกางระดับหู ข้อมือตรงเหนือข้อศอก",
+      "ดันน้ำหนักขึ้นเป็นแนวโค้งเข้าด้านในเล็กน้อยจนแขนเหยียดสุด",
+      "ค่อยๆ ลดลงกลับไปที่มุมศอก 90 องศาอย่างควบคุม"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 27,
+    "slug": "db-snatch",
+    "category": "Push & Power",
+    "model": "male",
+    "imgPath": "./moves/db-snatch.webp",
+    "keys": [
+      "db snatch",
+      "dumbbell snatch",
+      "db-snatch"
+    ],
+    "musclesEn": "Full Body, Glutes, Shoulders, Power",
+    "musclesTh": "ทั่วร่างกาย, ก้น, หัวไหล่, พลังระเบิด",
+    "en": [
+      "Start with one dumbbell between feet, chest proud and back flat.",
+      "Extend hips and shrug aggressively, pulling the bell close to your body.",
+      "Punch your hand straight overhead to lock out smoothly."
+    ],
+    "th": [
+      "เริ่มโดยวางดัมเบลข้างเดียวระหว่างเท้า อกผาย หลังตรง",
+      "เหยียดสะโพกและยักไหล่ขึ้นอย่างมีพลัง ดึงดัมเบลแนบชิดลำตัว",
+      "กระทุ้งแขนขึ้นล็อกเหนือศีรษะอย่างมั่นคง"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "For Time / Tabata",
+    "batch": 1
+  },
+  {
+    "id": 28,
+    "slug": "db-clean-and-press",
+    "category": "Push & Power",
+    "model": "female",
+    "imgPath": "./moves/db-clean-and-press.webp",
+    "keys": [
+      "db clean and press",
+      "clean and press",
+      "clean & press",
+      "db-clean-and-press"
+    ],
+    "musclesEn": "Full Body, Legs, Back, Shoulders",
+    "musclesTh": "ทั่วร่างกาย, ขา, หลัง, หัวไหล่",
+    "en": [
+      "Hinge down with dumbbells near your shins and spine flat.",
+      "Pop hips up to clean both weights smoothly onto your shoulders.",
+      "Brace core and press dumbbells straight overhead to lockout."
+    ],
+    "th": [
+      "พับสะโพกลงให้ดัมเบลอยู่ใกล้หน้าแข้ง หลังตรง",
+      "ดีดสะโพกขึ้นเพื่อตวัดดัมเบลมาพักบนหัวไหล่อย่างนุ่มนวล",
+      "เกร็งแกนกลางลำตัวแล้วดันดัมเบลขึ้นตรงเหนือศีรษะจนแขนสุด"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 29,
+    "slug": "forearm-plank",
+    "category": "Core & Conditioning",
+    "model": "male",
+    "imgPath": "./moves/forearm-plank.webp",
+    "keys": [
+      "forearm plank",
+      "plank",
+      "forearm-plank"
+    ],
+    "musclesEn": "Core, Abs, Shoulders",
+    "musclesTh": "แกนกลางลำตัว, หน้าท้อง, หัวไหล่",
+    "en": [
+      "Set elbows directly under shoulders with forearms parallel.",
+      "Form a rigid straight line from head through heels.",
+      "Tuck tailbone slightly and breathe steadily while bracing abs."
+    ],
+    "th": [
+      "วางข้อศอกตรงใต้หัวไหล่ แขนท่อนล่างขนานกัน",
+      "จัดลำตัวเป็นเส้นตรงมั่นคงตั้งแต่ศีรษะจรดส้นเท้า",
+      "ม้วนก้นกบเข้าด้านในเล็กน้อย หายใจสม่ำเสมอพร้อมเกร็งหน้าท้อง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "EMOM",
+    "batch": 1
+  },
+  {
+    "id": 30,
+    "slug": "plank-shoulder-tap",
+    "category": "Core & Conditioning",
+    "model": "female",
+    "imgPath": "./moves/plank-shoulder-tap.webp",
+    "keys": [
+      "plank shoulder tap",
+      "shoulder tap",
+      "plank-shoulder-tap"
+    ],
+    "musclesEn": "Core, Anti-Rotation, Shoulders",
+    "musclesTh": "แกนกลางลำตัว, การกันลำตัวบิด, หัวไหล่",
+    "en": [
+      "Start in a high plank with feet slightly wider for stability.",
+      "Lift one hand to gently tap the opposite shoulder.",
+      "Keep hips completely square to the floor as you alternate sides."
+    ],
+    "th": [
+      "ตั้งท่าแพลงก์แขนเหยียด แยกเท้ากว้างขึ้นเล็กน้อยเพื่อความมั่นคง",
+      "ยกมือข้างหนึ่งแตะหัวไหล่ฝั่งตรงข้ามเบาๆ",
+      "คุมสะโพกให้อยู่ระดับขนานพื้นไม่ส่ายขณะสลับข้าง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 31,
+    "slug": "dead-bug",
+    "category": "Core & Conditioning",
+    "model": "male",
+    "imgPath": "./moves/dead-bug.webp",
+    "keys": [
+      "dead bug",
+      "deadbug",
+      "dead-bug"
+    ],
+    "musclesEn": "Deep Core, Transverse Abs",
+    "musclesTh": "แกนกลางลำตัวชั้นลึก, หน้าท้องส่วนล่าง",
+    "en": [
+      "Lie supine with arms vertical and knees bent at 90 degrees over hips.",
+      "Simultaneously extend opposite arm and leg low toward the floor.",
+      "Keep lower back firmly pressed into the mat throughout the switch."
+    ],
+    "th": [
+      "นอนหงาย ชูแขนตั้งฉาก และชันเข่า 90 องศาเหนือสะโพก",
+      "เหยียดแขนและขาฝั่งตรงข้ามลงใกล้พื้นพร้อมกัน",
+      "กดแผ่นหลังส่วนล่างแนบพื้นตลอดเวลาที่สลับข้าง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "EMOM / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 32,
+    "slug": "leg-drop",
+    "category": "Core & Conditioning",
+    "model": "female",
+    "imgPath": "./moves/leg-drop.webp",
+    "keys": [
+      "leg drop",
+      "leg raise",
+      "leg-drop"
+    ],
+    "musclesEn": "Lower Abs, Hip Flexors",
+    "musclesTh": "หน้าท้องส่วนล่าง, ข้อสะโพกด้านหน้า",
+    "en": [
+      "Lie flat on your back with straight legs vertical above hips.",
+      "Slowly lower both legs together toward the floor with abs braced.",
+      "Stop before lower back lifts, then return legs to vertical."
+    ],
+    "th": [
+      "นอนหงาย เหยียดขาทั้งสองตรงชี้ขึ้นตั้งฉากเหนือสะโพก",
+      "ค่อยๆ ลดขาทั้งสองข้างลงพร้อมกันใกล้พื้นโดยเกร็งหน้าท้องไว้",
+      "หยุดก่อนที่หลังล่างจะแอ่นขึ้นจากพื้น แล้วดึงขากลับตั้งฉาก"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 33,
+    "slug": "leg-drop-hip-raise",
+    "category": "Core & Conditioning",
+    "model": "male",
+    "imgPath": "./moves/leg-drop-hip-raise.webp",
+    "keys": [
+      "leg drop hip raise",
+      "leg drop + hip raise",
+      "reverse crunch leg raise",
+      "leg-drop-hip-raise"
+    ],
+    "musclesEn": "Lower Abs, Core",
+    "musclesTh": "หน้าท้องส่วนล่าง, แกนกลางลำตัว",
+    "en": [
+      "Lower straight legs under control toward the mat.",
+      "Bring legs back to vertical and peel your hips gently off the floor.",
+      "Lower hips smoothly without using momentum to repeat."
+    ],
+    "th": [
+      "ลดขาที่เหยียดตรงลงหาพื้นอย่างควบคุม",
+      "ดึงขากลับมาตั้งฉากแล้วม้วนยกสะโพกขึ้นจากพื้นเบาๆ",
+      "ค่อยๆ วางสะโพกลงอย่างนุ่มนวลโดยไม่ใช้แรงเหวี่ยง"
+    ],
+    "beginnerFriendly": false,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "For Time / AMRAP",
+    "batch": 1
+  },
+  {
+    "id": 34,
+    "slug": "flutter-kick",
+    "category": "Core & Conditioning",
+    "model": "female",
+    "imgPath": "./moves/flutter-kick.webp",
+    "keys": [
+      "flutter kick",
+      "flutter kicks",
+      "flutter-kick"
+    ],
+    "musclesEn": "Lower Abs, Hip Flexors",
+    "musclesTh": "หน้าท้องส่วนล่าง, ข้อสะโพกด้านหน้า",
+    "en": [
+      "Lie supine with lower back pinned flat and legs hovering low.",
+      "Make small, crisp alternating kicks up and down from the hips.",
+      "Keep toes pointed and core tightly braced throughout."
+    ],
+    "th": [
+      "นอนหงาย กดหลังล่างแนบพื้น ยกขาทั้งสองลอยเหนือพื้นเล็กน้อย",
+      "เตะขาสลับขึ้นลงสั้นๆ และกระชับโดยออกแรงจากสะโพก",
+      "เหยียดปลายเท้าและเกร็งหน้าท้องให้แน่นตลอดเวลา"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 35,
+    "slug": "russian-twist",
+    "category": "Core & Conditioning",
+    "model": "male",
+    "imgPath": "./moves/russian-twist.webp",
+    "keys": [
+      "russian twist",
+      "russian-twist"
+    ],
+    "musclesEn": "Obliques, Core",
+    "musclesTh": "ท้องด้านข้าง, แกนกลางลำตัว",
+    "en": [
+      "Sit with knees bent, lean back ~45 degrees with a long straight spine.",
+      "Rotate your ribcage smoothly from side to side holding hands or light weight.",
+      "Keep legs steady and follow your hands with your eyes.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "นั่งชันเข่า เอนลำตัวไปด้านหลังราว 45 องศาโดยรักษาหลังตรง",
+      "บิดช่วงอกซ้าย-ขวาอย่างต่อเนื่องโดยประสานมือหรือถือน้ำหนักเบา",
+      "คุมขาให้นิ่งและมองตามทิศทางของมือ",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "For Time / EMOM",
+    "batch": 1
+  },
+  {
+    "id": 36,
+    "slug": "bicycle-crunch",
+    "category": "Core & Conditioning",
+    "model": "female",
+    "imgPath": "./moves/bicycle-crunch.webp",
+    "keys": [
+      "bicycle crunch",
+      "bicycle crunches",
+      "bicycle-crunch"
+    ],
+    "musclesEn": "Obliques, Abs",
+    "musclesTh": "ท้องด้านข้าง, หน้าท้อง",
+    "en": [
+      "Lie supine with fingers lightly behind your head and elbows wide.",
+      "Twist opposite shoulder toward the driven knee while extending the other leg.",
+      "Move smoothly without pulling on your neck."
+    ],
+    "th": [
+      "นอนหงาย วางปลายนิ้วหลังศีรษะเบาๆ กางข้อศอกออก",
+      "บิดหัวไหล่เข้าหาเข่าฝั่งตรงข้ามพร้อมเหยียดขาอีกข้างออกไปตรงๆ",
+      "สลับข้างอย่างต่อเนื่องโดยไม่ใช้มือกดหรือดึงต้นคอ"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 37,
+    "slug": "v-up",
+    "category": "Core & Conditioning",
+    "model": "male",
+    "imgPath": "./moves/v-up.webp",
+    "keys": [
+      "v up",
+      "v-up",
+      "jackknife"
+    ],
+    "musclesEn": "Full Abs, Hip Flexors",
+    "musclesTh": "หน้าท้องทั้งหมด, ข้อสะโพกด้านหน้า",
+    "en": [
+      "Lie fully extended with arms overhead and legs straight.",
+      "Snap torso and legs upward together into a tight V shape reaching toes.",
+      "Lower smoothly back to a hollow position without slamming heels.",
+      "Modified version: Can be done holding added weight."
+    ],
+    "th": [
+      "นอนเหยียดตัวตรง แขนชูเหนือศีรษะ ขาเหยียดตรง",
+      "พับลำตัวและยกขาขึ้นพร้อมกันเป็นรูปตัว V เอื้อมมือแตะปลายเท้า",
+      "ค่อยๆ ลดลงกลับสู่ท่าเริ่มต้นอย่างควบคุมไม่กระแทกส้นเท้า",
+      "เวอร์ชันปรับท่า: สามารถถือน้ำหนักเพิ่มได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Neutral",
+    "format": "For Time",
+    "batch": 1
+  },
+  {
+    "id": 38,
+    "slug": "elevated-crunch",
+    "category": "Core & Conditioning",
+    "model": "female",
+    "imgPath": "./moves/elevated-crunch.webp",
+    "keys": [
+      "elevated crunch",
+      "legs up crunch",
+      "elevated-crunch"
+    ],
+    "musclesEn": "Upper Abs, Core",
+    "musclesTh": "หน้าท้องส่วนบน, แกนกลางลำตัว",
+    "en": [
+      "Lie supine with knees bent at 90 degrees and shins parallel to the floor.",
+      "Curl shoulder blades up off the mat by drawing ribs toward hips.",
+      "Pause briefly at peak squeeze before lowering slowly.",
+      "Modified version: Can be done holding weight or with ankle weights."
+    ],
+    "th": [
+      "นอนหงาย ยกเข่าทำมุม 90 องศา หน้าแข้งขนานกับพื้น",
+      "ยกสะบักพ้นพื้นโดยเกร็งหน้าท้องดึงซี่โครงเข้าหาสะโพก",
+      "ค้างไว้ที่จุดเกร็งสูงสุดสักครู่แล้วค่อยๆ ผ่อนลงช้าๆ",
+      "เวอร์ชันปรับท่า: สามารถถือน้ำหนักหรือถ่วงน้ำหนักที่ขา/ข้อเท้าได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "For Time",
+    "batch": 1
+  },
+  {
+    "id": 39,
+    "slug": "sit-up",
+    "category": "Core & Conditioning",
+    "model": "male",
+    "imgPath": "./moves/sit-up.webp",
+    "keys": [
+      "sit up",
+      "sit-up",
+      "situp"
+    ],
+    "musclesEn": "Abs, Hip Flexors",
+    "musclesTh": "หน้าท้อง, ข้อสะโพกด้านหน้า",
+    "en": [
+      "Lie back with knees bent, feet flat, and arms crossed or reaching.",
+      "Curl all the way up until torso meets near upright over hips.",
+      "Roll back down smoothly one vertebra at a time.",
+      "Modified version: Can be done holding added weight."
+    ],
+    "th": [
+      "นอนหงายชันเข่า เท้าวางราบ พาดแขนไว้ที่อกหรือเหยียดตรง",
+      "ยกตัวขึ้นจนลำตัวตั้งตรงเหนือสะโพก",
+      "ค่อยๆ ม้วนแผ่นหลังไล่ลงแตะพื้นอย่างควบคุม",
+      "เวอร์ชันปรับท่า: สามารถถือน้ำหนักเพิ่มได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "AMRAP / EMOM",
+    "batch": 1
+  },
+  {
+    "id": 40,
+    "slug": "mountain-climber",
+    "category": "Core & Conditioning",
+    "model": "female",
+    "imgPath": "./moves/mountain-climber.webp",
+    "keys": [
+      "mountain climber",
+      "mountain climbers",
+      "mountain-climber"
+    ],
+    "musclesEn": "Core, Conditioning, Shoulders",
+    "musclesTh": "แกนกลางลำตัว, ความทนทานหัวใจ, หัวไหล่",
+    "en": [
+      "Start in a strong high plank with hands stacked under shoulders.",
+      "Drive one knee briskly toward your chest, then rapidly switch legs.",
+      "Keep hips low and flat without bouncing upward."
+    ],
+    "th": [
+      "ตั้งท่าแพลงก์แขนเหยียด มือตรงใต้หัวไหล่",
+      "ดึงเข่าข้างหนึ่งเข้าหาอกอย่างกระฉับกระเฉงแล้วสลับขาอย่างรวดเร็ว",
+      "คุมสะโพกให้อยู่ระดับต่ำและนิ่งไม่เด้งขึ้นสูง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 41,
+    "slug": "burpee",
+    "category": "Core & Conditioning",
+    "model": "male",
+    "imgPath": "./moves/burpee.webp",
+    "keys": [
+      "burpee",
+      "burpees"
+    ],
+    "musclesEn": "Full Body, Cardio, Power",
+    "musclesTh": "ทั่วร่างกาย, คาร์ดิโอ, พลังระเบิด",
+    "en": [
+      "Plant hands on the floor and kick feet back into a plank or chest-to-floor.",
+      "Snap feet forward outside your hands into a low squat base.",
+      "Stand tall and finish with a crisp vertical jump and arms overhead."
+    ],
+    "th": [
+      "วางมือลงพื้นแล้วดีดเท้าไปด้านหลังเป็นท่าแพลงก์หรือลดอกแตะพื้น",
+      "กระโดดดึงเท้ากลับเข้ามาด้านนอกมือในท่าสควอทต่ำ",
+      "ลุกขึ้นยืนแล้วกระโดดตัวตรงชูแขนเหนือศีรษะ"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "AMRAP / EMOM",
+    "batch": 1
+  },
+  {
+    "id": 42,
+    "slug": "high-knees",
+    "category": "Core & Conditioning",
+    "model": "female",
+    "imgPath": "./moves/high-knees.webp",
+    "keys": [
+      "high knees",
+      "high knee run",
+      "high-knees"
+    ],
+    "musclesEn": "Cardio, Core, Hip Flexors",
+    "musclesTh": "คาร์ดิโอ, แกนกลางลำตัว, ข้อสะโพกด้านหน้า",
+    "en": [
+      "Run in place driving each knee rapidly up to hip height.",
+      "Pump opposite arm forward with each knee drive.",
+      "Stay light on the balls of your feet with a tall posture."
+    ],
+    "th": [
+      "วิ่งอยู่กับที่โดยยกเข่าสลับขึ้นสูงถึงระดับสะโพกอย่างรวดเร็ว",
+      "แกว่งแขนฝั่งตรงข้ามไปด้านหน้าประสานจังหวะกับเข่าที่ยก",
+      "ลงน้ำหนักเบาๆ บนปลายเท้าและรักษาตัวตั้งตรง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 43,
+    "slug": "air-punches",
+    "category": "Core & Conditioning",
+    "model": "male",
+    "imgPath": "./moves/air-punches.webp",
+    "keys": [
+      "air punches",
+      "air punch",
+      "shadow boxing",
+      "air-punches"
+    ],
+    "musclesEn": "Cardio, Core, Shoulders",
+    "musclesTh": "คาร์ดิโอ, แกนกลางลำตัว, หัวไหล่",
+    "en": [
+      "Stand in a light athletic stance with knees soft and fists raised by your guard.",
+      "Snap crisp alternating punches straight forward at shoulder height with slight torso rotation.",
+      "Brace your core, keep shoulders relaxed, and maintain a fast, rhythmic tempo."
+    ],
+    "th": [
+      "ยืนแยกเท้ากว้างเท่าไหล่ งอเข่าเล็กน้อย ยกหมัดตั้งการ์ดระดับคาง",
+      "ชกหมัดสลับซ้าย-ขวาตรงไปด้านหน้าระดับหัวไหล่อย่างกระชับพร้อมบิดลำตัวเล็กน้อย",
+      "เกร็งแกนกลางลำตัว ผ่อนคลายหัวไหล่ และรักษาจังหวะชกให้เร็วสม่ำเสมอ"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Tabata",
+    "batch": 1
+  },
+  {
+    "id": 44,
+    "slug": "lateral-band-walk",
+    "category": "Accessory / Swaps",
+    "model": "female",
+    "imgPath": "./moves/lateral-band-walk.webp",
+    "keys": [
+      "lateral band walk",
+      "monster walk",
+      "lateral-band-walk"
+    ],
+    "musclesEn": "Glute Medius, Outer Hips",
+    "musclesTh": "ก้นด้านข้าง, สะโพกด้านนอก",
+    "en": [
+      "Loop a resistance band above knees or ankles and sit into a half squat.",
+      "Step sideways with the lead foot while keeping constant tension.",
+      "Follow with the trailing foot without letting knees cave inward.",
+      "Modified version: Can be done with or without a resistance band."
+    ],
+    "th": [
+      "คล้องยางยืดเหนือเข่าหรือข้อเท้าแล้วย่อตัวในท่าครึ่งสควอท",
+      "ก้าวเท้าข้างหนึ่งออกด้านข้างโดยรักษาแรงตึงของยางยืดตลอด",
+      "ก้าวเท้าหลังตามมาโดยไม่ปล่อยให้เข่าหุบเข้าด้านใน",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้ยางยืดก็ได้"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Swap",
+    "batch": 1
+  },
+  {
+    "id": 45,
+    "slug": "side-plank-hip-lift",
+    "category": "Accessory / Swaps",
+    "model": "male",
+    "imgPath": "./moves/side-plank-hip-lift.webp",
+    "keys": [
+      "side plank hip lift",
+      "side plank dips",
+      "side-plank-hip-lift"
+    ],
+    "musclesEn": "Obliques, Glute Medius, Core",
+    "musclesTh": "ท้องด้านข้าง, ก้นด้านข้าง, แกนกลางลำตัว",
+    "en": [
+      "Set forearm directly below shoulder with body stacked on its side.",
+      "Lower bottom hip gently toward the floor without collapsing shoulder.",
+      "Drive bottom hip high to form a straight line and squeeze obliques."
+    ],
+    "th": [
+      "วางแขนท่อนล่างตรงใต้หัวไหล่ จัดลำตัวตะแคงเป็นแนวตรง",
+      "ค่อยๆ ลดสะโพกด้านล่างเข้าหาพื้นโดยไม่ปล่อยไหล่ทรุด",
+      "ดันสะโพกขึ้นสูงจนลำตัวเป็นเส้นตรงพร้อมเกร็งท้องด้านข้าง"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Swap",
+    "batch": 1
+  },
+  {
+    "id": 46,
+    "slug": "band-pulldown",
+    "category": "Accessory / Swaps",
+    "model": "female",
+    "imgPath": "./moves/band-pulldown.webp",
+    "keys": [
+      "band pulldown",
+      "lat pulldown band",
+      "band-pulldown"
+    ],
+    "musclesEn": "Lats, Upper Back, Biceps",
+    "musclesTh": "หลังปีก, หลังส่วนบน, หน้าแขน",
+    "en": [
+      "Hold a resistance band anchored overhead with arms fully extended.",
+      "Pull elbows down and slightly back toward your ribs.",
+      "Pause at the bottom squeeze, then extend arms smoothly back up."
+    ],
+    "th": [
+      "จับยางยืดที่ยึดด้านบนไว้ให้แขนเหยียดสุด",
+      "ดึงศอกลงและเฉียงไปด้านหลังเข้าหาซี่โครง",
+      "ค้างไว้จังหวะเกร็งด้านล่างแล้วค่อยๆ เหยียดแขนกลับขึ้นอย่างนุ่มนวล"
+    ],
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "Swap",
+    "batch": 1
+  },
+  {
+    "id": 47,
+    "slug": "jumping-jack-warmup",
+    "category": "Warm-Up",
+    "model": "female",
+    "imgPath": "./moves/jumping-jack-warmup.webp",
+    "keys": [
+      "jumping jack warmup",
+      "jumping jacks",
+      "jumping jack",
+      "jumping-jack-warmup"
+    ],
+    "musclesEn": "Full Body, Calves, Shoulders",
+    "musclesTh": "ทั่วร่างกาย, น่อง, หัวไหล่",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "EMOM / Tabata",
+    "batch": 2,
+    "en": [
+      "Stand tall with feet together and arms resting at your sides.",
+      "Jump feet wide while sweeping both arms smoothly overhead.",
+      "Land softly on the balls of your feet and spring back to start."
+    ],
+    "th": [
+      "ยืนตัวตรง เท้าชิด แขนแนบข้างลำตัว",
+      "กระโดดแยกเท้าออกกว้างพร้อมวาดแขนทั้งสองขึ้นเหนือศีรษะอย่างนุ่มนวล",
+      "ลงพื้นเบาๆ ด้วยปลายเท้าแล้วกระโดดกลับสู่ท่าเริ่มต้นอย่างต่อเนื่อง"
+    ]
+  },
+  {
+    "id": 48,
+    "slug": "arm-circles-swings",
+    "category": "Warm-Up",
+    "model": "male",
+    "imgPath": "./moves/arm-circles-swings.webp",
+    "keys": [
+      "arm circles swings",
+      "arm circles",
+      "arm swings",
+      "arm-circles-swings"
+    ],
+    "musclesEn": "Shoulders, Thoracic Spine",
+    "musclesTh": "หัวไหล่, กระดูกสันหลังช่วงอก",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "AMRAP / Flow",
+    "batch": 2,
+    "en": [
+      "Stand tall with ribs stacked over hips and arms extended out to the sides.",
+      "Draw wide, controlled forward and backward circles through the shoulders.",
+      "Alternate with gentle horizontal chest-opening cross swings."
+    ],
+    "th": [
+      "ยืนตัวตรงจัดแนวซี่โครงเหนือสะโพก เหยียดแขนกางออกด้านข้าง",
+      "หมุนแขนเป็นวงกว้างทั้งไปด้านหน้าและด้านหลังอย่างควบคุมผ่านข้อไหล่",
+      "สลับกับการแกว่งแขนไขว้หน้าอกและกางเปิดอกเบาๆ"
+    ]
+  },
+  {
+    "id": 49,
+    "slug": "inchworm-walkout",
+    "category": "Warm-Up",
+    "model": "female",
+    "imgPath": "./moves/inchworm-walkout.webp",
+    "keys": [
+      "inchworm walkout",
+      "inchworm",
+      "walkout",
+      "inchworm-walkout"
+    ],
+    "musclesEn": "Hamstrings, Core, Shoulders",
+    "musclesTh": "ต้นขาด้านหลัง, แกนกลางลำตัว, หัวไหล่",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "EMOM / Flow",
+    "batch": 2,
+    "en": [
+      "Hinge at the hips and place hands on the floor in front of your feet.",
+      "Walk hands forward step-by-step into a strong, straight high plank.",
+      "Pause briefly with core braced, then walk hands back and stand tall."
+    ],
+    "th": [
+      "พับสะโพกโน้มตัววางมือลงบนพื้นด้านหน้าปลายเท้า",
+      "ค่อยๆ ไต่ฝ่ามือเดินไปด้านหน้าจนลำตัวเหยียดตรงเป็นท่าแพลงก์แขนตึง",
+      "ค้างสั้นๆ พร้อมเกร็งแกนกลาง แล้วไต่ฝ่ามือกลับมายืนตัวตรง"
+    ]
+  },
+  {
+    "id": 50,
+    "slug": "worlds-greatest-stretch",
+    "category": "Warm-Up",
+    "model": "male",
+    "imgPath": "./moves/worlds-greatest-stretch.webp",
+    "keys": [
+      "worlds greatest stretch",
+      "world's greatest stretch",
+      "lunge thoracic twist",
+      "worlds-greatest-stretch"
+    ],
+    "musclesEn": "Hips, Hip Flexors, T-Spine",
+    "musclesTh": "สะโพก, ข้อสะโพกด้านหน้า, หลังช่วงอก",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Flow / Timed",
+    "batch": 2,
+    "en": [
+      "Step one foot forward into a deep runner's lunge with back knee lifted.",
+      "Drop the inside elbow toward your front ankle to open the hip.",
+      "Rotate your chest and reach the same arm skyward, following with your eyes."
+    ],
+    "th": [
+      "ก้าวเท้าข้างหนึ่งไปด้านหน้าเป็นท่าลันจ์ลึกโดยยกเข่าหลังลอยตรง",
+      "หย่อนศอกด้านในลงใกล้ข้อเท้าหน้าเพื่อเปิดข้อสะโพก",
+      "บิดช่วงอกเปิดขึ้นพร้อมชูแขนข้างเดียวกันขึ้นฟ้า มองตามปลายนิ้ว"
+    ]
+  },
+  {
+    "id": 51,
+    "slug": "hip-cars-circles",
+    "category": "Warm-Up",
+    "model": "female",
+    "imgPath": "./moves/hip-cars-circles.webp",
+    "keys": [
+      "hip cars circles",
+      "hip cars",
+      "hip circles",
+      "hip-cars-circles"
+    ],
+    "musclesEn": "Hip Capsule, Glute Medius",
+    "musclesTh": "ข้อสะโพก, ก้นด้านข้าง",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "EMOM / Flow",
+    "batch": 2,
+    "en": [
+      "Stand tall on one supporting leg with core braced and hands on hips.",
+      "Drive the working knee up, open it wide to the side, and rotate back.",
+      "Trace the widest smooth circle possible without tilting your torso."
+    ],
+    "th": [
+      "ยืนตรงบนขาหลัก เกร็งแกนกลางลำตัว วางมือบนสะโพก",
+      "ยกเข่าอีกข้างขึ้นสูง เปิดเข่าออกด้านข้างกว้าง แล้วหมุนวนไปด้านหลัง",
+      "วาดวงกลมข้อสะโพกให้กว้างและลื่นไหลโดยไม่เอียงลำตัว"
+    ]
+  },
+  {
+    "id": 52,
+    "slug": "cat-cow-thoracic",
+    "category": "Warm-Up",
+    "model": "male",
+    "imgPath": "./moves/cat-cow-thoracic.webp",
+    "keys": [
+      "cat cow thoracic",
+      "cat cow",
+      "cat-cow",
+      "cat-cow-thoracic"
+    ],
+    "musclesEn": "Spine, Scapulae, Core",
+    "musclesTh": "กระดูกสันหลัง, สะบัก, แกนกลางลำตัว",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Flow / Timed",
+    "batch": 2,
+    "en": [
+      "Start on hands and knees with wrists under shoulders and knees under hips.",
+      "Inhale to drop your belly, lift your chest, and look gently forward.",
+      "Exhale to press the floor away and round your spine toward the ceiling."
+    ],
+    "th": [
+      "ตั้งท่าคลานสี่ขา ข้อมือตรงใต้ไหล่และเข่าตรงใต้สะโพก",
+      "หายใจเข้าพร้อมหย่อนท้อง เปิดหน้าอก และเงยหน้ามองด้านหน้าเบาๆ",
+      "หายใจออกพร้อมดันพื้นโก่งแผ่นหลังขึ้นหาเพดาน"
+    ]
+  },
+  {
+    "id": 53,
+    "slug": "skater-hops-light",
+    "category": "Warm-Up",
+    "model": "female",
+    "imgPath": "./moves/skater-hops-light.webp",
+    "keys": [
+      "skater hops light",
+      "light skater steps",
+      "skater hops",
+      "skater-hops-light"
+    ],
+    "musclesEn": "Lateral Glutes, Ankles",
+    "musclesTh": "ก้นด้านข้าง, ข้อเท้า",
+    "beginnerFriendly": false,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Tabata / Flow",
+    "batch": 2,
+    "en": [
+      "Shift weight onto one leg with a soft knee and slight athletic hinge.",
+      "Bound lightly sideways onto the opposite foot, sweeping the trail leg behind.",
+      "Land quietly on mid-foot and flow rhythmically side to side."
+    ],
+    "th": [
+      "ถ่ายน้ำหนักลงขาข้างหนึ่ง งอเข่าเล็กน้อยและโน้มตัวพร้อมเคลื่อนไหว",
+      "ก้าวกระโดดเบาๆ ออกด้านข้างสลับไปลงอีกขาพร้อมตวัดขาหลังไขว้เบาๆ",
+      "ลงพื้นอย่างเงียบและนุ่มนวล สลับซ้าย-ขวาตามจังหวะ"
+    ]
+  },
+  {
+    "id": 54,
+    "slug": "butt-kicks-tempo",
+    "category": "Warm-Up",
+    "model": "male",
+    "imgPath": "./moves/butt-kicks-tempo.webp",
+    "keys": [
+      "butt kicks tempo",
+      "butt kicks",
+      "heel kicks",
+      "butt-kicks-tempo"
+    ],
+    "musclesEn": "Hamstrings, Quads, Cardio",
+    "musclesTh": "ต้นขาด้านหลัง, ต้นขาด้านหน้า, คาร์ดิโอ",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Tabata / EMOM",
+    "batch": 2,
+    "en": [
+      "Jog lightly in place with tall posture and relaxed shoulders.",
+      "Snap each heel briskly up toward your glutes while keeping knees pointed down.",
+      "Stay springy on the balls of your feet with rhythmic arm swings."
+    ],
+    "th": [
+      "วิ่งเหยาะอยู่กับที่ ลำตัวตั้งตรง ผ่อนคลายหัวไหล่",
+      "ดีดส้นเท้าแต่ละข้างขึ้นหาสะโพกอย่างกระฉับกระเฉงโดยชี้เข่าลงพื้น",
+      "ลงน้ำหนักเบาๆ บนปลายเท้าพร้อมแกว่งแขนประสานจังหวะ"
+    ]
+  },
+  {
+    "id": 55,
+    "slug": "bootstrappers-squat",
+    "category": "Warm-Up",
+    "model": "female",
+    "imgPath": "./moves/bootstrappers-squat.webp",
+    "keys": [
+      "bootstrappers squat",
+      "bootstrappers",
+      "squat to stand",
+      "bootstrappers-squat"
+    ],
+    "musclesEn": "Hamstrings, Adductors, Hips",
+    "musclesTh": "ต้นขาด้านหลัง, ต้นขาด้านใน, สะโพก",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Flow / EMOM",
+    "batch": 2,
+    "en": [
+      "Stand shoulder-width apart, hinge down, and grab the fronts of your ankles or toes.",
+      "Drop your hips into a deep squat while lifting your chest and pressing knees out.",
+      "Keeping your grip, drive hips high to stretch hamstrings, then repeat."
+    ],
+    "th": [
+      "ยืนแยกเท้ากว้างเท่าไหล่ พับตัวลงใช้มือจับข้อเท้าหรือปลายเท้า",
+      "หย่อนสะโพกลงนั่งสควอทลึกพร้อมเปิดหน้าอกและดันเข่าออก",
+      "จับปลายเท้าไว้แล้วดันสะโพกขึ้นสูงเพื่อยืดต้นขาด้านหลัง ทำสลับต่อเนื่อง"
+    ]
+  },
+  {
+    "id": 56,
+    "slug": "scapular-pushup-prep",
+    "category": "Warm-Up",
+    "model": "male",
+    "imgPath": "./moves/scapular-pushup-prep.webp",
+    "keys": [
+      "scapular pushup prep",
+      "scapular pushup",
+      "scap push-up",
+      "scapular-pushup-prep"
+    ],
+    "musclesEn": "Serratus, Lower Traps, Core",
+    "musclesTh": "กล้ามเนื้อข้างลำตัว, หลังล่างบนสะบัก, แกนกลาง",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Neutral",
+    "format": "EMOM / Flow",
+    "batch": 2,
+    "en": [
+      "Set a solid high plank with straight arms and core braced tight.",
+      "Keeping elbows locked, let your chest sink slightly so shoulder blades pinch together.",
+      "Press the floor away to spread your shoulder blades wide across your upper back."
+    ],
+    "th": [
+      "ตั้งท่าแพลงก์แขนเหยียดตรง เกร็งแกนกลางลำตัวให้มั่นคง",
+      "ล็อกศอกเหยียดตรงไว้แล้วหย่อนหน้าอกลงเล็กน้อยให้สะบักบีบเข้าหากัน",
+      "ออกแรงดันพื้นเพื่อแยกสะบักกว้างออกเต็มแผ่นหลังบน"
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "ankle-rockers-cossack",
+    "category": "Warm-Up",
+    "model": "female",
+    "imgPath": "./moves/ankle-rockers-cossack.webp",
+    "keys": [
+      "ankle rockers cossack",
+      "cossack shift",
+      "ankle rockers",
+      "ankle-rockers-cossack"
+    ],
+    "musclesEn": "Adductors, Ankles, Quads",
+    "musclesTh": "ต้นขาด้านใน, ข้อเท้า, ต้นขาด้านหน้า",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Flow / Timed",
+    "batch": 2,
+    "en": [
+      "Take a wide stance with toes angled slightly outward.",
+      "Shift weight smoothly to one side, bending that knee while keeping the heel flat.",
+      "Pause to open the inner thigh and ankle, then glide smoothly to the other side."
+    ],
+    "th": [
+      "ยืนแยกเท้ากว้าง เปิดปลายเท้าออกด้านนอกเล็กน้อย",
+      "ถ่ายน้ำหนักลงด้านข้าง งอเข่าข้างนั้นโดยวางส้นเท้าแนบพื้นสนิท",
+      "ค้างสั้นๆ เพื่อเปิดต้นขาด้านในและข้อเท้า แล้วสไลด์สลับไปอีกข้างอย่างนุ่มนวล"
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "halo-light-kb",
+    "category": "Warm-Up",
+    "model": "male",
+    "imgPath": "./moves/halo-light-kb.webp",
+    "keys": [
+      "halo light kb",
+      "kb halo",
+      "db halo",
+      "halo-light-kb"
+    ],
+    "musclesEn": "Shoulders, Triceps, Core",
+    "musclesTh": "หัวไหล่, หลังแขน, แกนกลางลำตัว",
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Neutral",
+    "format": "EMOM / Flow",
+    "batch": 2,
+    "en": [
+      "Hold a light kettlebell or dumbbell upside down at chest height with elbows tucked.",
+      "Orbit the weight slowly around the back of your head, keeping ribs down.",
+      "Return to chest height and reverse direction with controlled shoulder motion."
+    ],
+    "th": [
+      "ถือเคตเทิลเบลหรือดัมเบลน้ำหนักเบาระดับอก เก็บศอกแนบตัว",
+      "หมุนน้ำหนักวนช้าๆ รอบหลังศีรษะโดยกดซี่โครงไม่ให้แอ่นหลัง",
+      "วนกลับมาหน้าอกแล้วหมุนสลับทิศทางอย่างควบคุม"
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "figure-four-stretch",
+    "category": "Cool-Down",
+    "model": "female",
+    "imgPath": "./moves/figure-four-stretch.webp",
+    "keys": [
+      "figure four stretch",
+      "figure-4 stretch",
+      "reclined pigeon",
+      "figure-four-stretch"
+    ],
+    "musclesEn": "Glutes, Piriformis",
+    "musclesTh": "ก้น, กล้ามเนื้อสะโพกชั้นลึก",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Lie on your back with knees bent and cross one ankle over the opposite thigh.",
+      "Thread hands behind the supporting thigh and draw it gently toward your chest.",
+      "Keep head and shoulders relaxed on the mat while breathing slowly into the glute."
+    ],
+    "th": [
+      "นอนหงายชันเข่า ไขว้ข้อเท้าข้างหนึ่งพาดบนต้นขาอีกข้างเป็นรูปเลข 4",
+      "สอดมือจับด้านหลังต้นขาข้างที่รองรับแล้วดึงเข้าหาอกเบาๆ",
+      "วางศีรษะและไหล่ผ่อนคลายบนเสื่อพร้อมหายใจลึกคลายกล้ามเนื้อก้น"
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "couch-hip-flexor-stretch",
+    "category": "Cool-Down",
+    "model": "male",
+    "imgPath": "./moves/couch-hip-flexor-stretch.webp",
+    "keys": [
+      "couch hip flexor stretch",
+      "half kneeling hip flexor",
+      "hip flexor stretch",
+      "couch-hip-flexor-stretch"
+    ],
+    "musclesEn": "Hip Flexors, Quads",
+    "musclesTh": "ข้อสะโพกด้านหน้า, ต้นขาด้านหน้า",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Kneel on one knee with the front foot planted flat at a 90-degree angle.",
+      "Tuck your tailbone under and squeeze the rear glute before shifting slightly forward.",
+      "Reach the same-side arm gently upward to deepen the front-hip release."
+    ],
+    "th": [
+      "คุกเข่าข้างหนึ่ง วางเท้าหน้าให้เข่าทำมุม 90 องศาอย่างมั่นคง",
+      "ม้วนก้นกบเข้าด้านในและเกร็งก้นขาหลังเล็กน้อยก่อนโน้มตัวไปด้านหน้าเบาๆ",
+      "ชูแขนฝั่งเดียวกับเข่าหลังขึ้นเหนือศีรษะเพื่อเพิ่มการยืดข้อสะโพกด้านหน้า"
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "doorway-pec-opener",
+    "category": "Cool-Down",
+    "model": "female",
+    "imgPath": "./moves/doorway-pec-opener.webp",
+    "keys": [
+      "doorway pec opener",
+      "chest opener",
+      "pec stretch",
+      "doorway-pec-opener"
+    ],
+    "musclesEn": "Chest, Front Delts",
+    "musclesTh": "หน้าอก, หัวไหล่ด้านหน้า",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Stand tall with elbows bent at 90 degrees and forearms resting against a wall or frame.",
+      "Step gently forward until you feel a comfortable opening across the chest and front shoulders.",
+      "Keep ribs down and neck relaxed while holding steady, slow breaths."
+    ],
+    "th": [
+      "ยืนตรง งอศอก 90 องศา วางแขนท่อนล่างพิงขอบประตูหรือกำแพง",
+      "ก้าวเท้าไปด้านหน้าเบาๆ จนรู้สึกเปิดตึงสบายบริเวณหน้าอกและไหล่หน้า",
+      "เก็บซี่โครงและผ่อนคลายต้นคอพร้อมหายใจเข้าออกช้าๆ"
+    ]
+  },
+  {
+    "id": 62,
+    "slug": "childs-pose-side-reach",
+    "category": "Cool-Down",
+    "model": "male",
+    "imgPath": "./moves/childs-pose-side-reach.webp",
+    "keys": [
+      "childs pose side reach",
+      "child's pose",
+      "lat stretch floor",
+      "childs-pose-side-reach"
+    ],
+    "musclesEn": "Lats, Obliques, Lower Back",
+    "musclesTh": "หลังปีก, ท้องด้านข้าง, หลังส่วนล่าง",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Sit hips back onto your heels with knees comfortably wide and arms extended forward.",
+      "Walk both hands to one side to lengthen the opposite lat and ribcage.",
+      "Breathe deeply into the stretched side, then switch smoothly to the other side."
+    ],
+    "th": [
+      "นั่งพับสะโพกลงบนส้นเท้า แยกเข่าสบายๆ แล้วเหยียดแขนไปด้านหน้า",
+      "ค่อยๆ ไต่ฝ่ามือทั้งสองข้างเฉียงไปด้านข้างเพื่อยืดหลังปีกและซี่โครงฝั่งตรงข้าม",
+      "หายใจลึกเข้าสู่ด้านข้างลำตัวที่ยืด แล้วสลับทำอีกข้าง"
+    ]
+  },
+  {
+    "id": 63,
+    "slug": "seated-hamstring-fold",
+    "category": "Cool-Down",
+    "model": "female",
+    "imgPath": "./moves/seated-hamstring-fold.webp",
+    "keys": [
+      "seated hamstring fold",
+      "seated forward fold",
+      "hamstring stretch",
+      "seated-hamstring-fold"
+    ],
+    "musclesEn": "Hamstrings, Calves",
+    "musclesTh": "ต้นขาด้านหลัง, น่อง",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Sit tall with legs extended forward and toes gently flexed upward.",
+      "Hinge forward from the hips with a long spine, reaching toward shins or feet.",
+      "Relax your shoulders and breathe slowly without forcing a rounded back."
+    ],
+    "th": [
+      "นั่งเหยียดขาตรงไปด้านหน้า กระดกปลายเท้าเข้าหาตัวเล็กน้อย",
+      "พับตัวจากข้อสะโพกโดยยืดแผ่นหลังยาว เอื้อมมือแตะหน้าแข้งหรือปลายเท้า",
+      "ผ่อนคลายหัวไหล่และหายใจช้าๆ โดยไม่ฝืนโก่งหลัง"
+    ]
+  },
+  {
+    "id": 64,
+    "slug": "supine-spinal-twist",
+    "category": "Cool-Down",
+    "model": "male",
+    "imgPath": "./moves/supine-spinal-twist.webp",
+    "keys": [
+      "supine spinal twist",
+      "lying twist",
+      "spinal twist",
+      "supine-spinal-twist"
+    ],
+    "musclesEn": "Obliques, Lumbar Spine",
+    "musclesTh": "ท้องด้านข้าง, หลังส่วนล่าง",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Lie on your back with arms opened wide in a T position.",
+      "Draw one knee across your body toward the opposite floor while keeping shoulders grounded.",
+      "Turn your gaze gently away from the knee and exhale into the twist."
+    ],
+    "th": [
+      "นอนหงาย กางแขนทั้งสองข้างออกเป็นรูปตัว T",
+      "พับเข่าข้างหนึ่งข้ามลำตัวลงหาพื้นฝั่งตรงข้ามโดยกดหัวไหล่ทั้งสองแนบพื้น",
+      "หันศีรษะมองสวนทางกับเข่าเบาๆ แล้วผ่อนลมหายใจคลายหลังล่าง"
+    ]
+  },
+  {
+    "id": 65,
+    "slug": "thread-the-needle",
+    "category": "Cool-Down",
+    "model": "female",
+    "imgPath": "./moves/thread-the-needle.webp",
+    "keys": [
+      "thread the needle",
+      "thoracic thread",
+      "thread-the-needle"
+    ],
+    "musclesEn": "Rear Delts, Thoracic Spine",
+    "musclesTh": "ไหล่หลัง, กระดูกสันหลังช่วงอก",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Start on hands and knees with hips stacked directly over knees.",
+      "Slide one arm underneath your torso, resting the shoulder and temple softly on the mat.",
+      "Breathe deeply into your upper back before switching smoothly to the other side."
+    ],
+    "th": [
+      "ตั้งท่าคลานสี่ขา จัดสะโพกให้อยู่ตรงเหนือหัวเข่า",
+      "สอดแขนข้างหนึ่งลอดใต้ลำตัว วางหัวไหล่และขมับลงบนเสื่อเบาๆ",
+      "หายใจลึกคลายแผ่นหลังส่วนบนและสะบัก ก่อนสลับทำอีกข้าง"
+    ]
+  },
+  {
+    "id": 66,
+    "slug": "calf-wall-stretch",
+    "category": "Cool-Down",
+    "model": "male",
+    "imgPath": "./moves/calf-wall-stretch.webp",
+    "keys": [
+      "calf wall stretch",
+      "wall calf stretch",
+      "calf stretch",
+      "calf-wall-stretch"
+    ],
+    "musclesEn": "Gastrocnemius, Soleus",
+    "musclesTh": "น่อง",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Place both hands against a wall and step one foot back with heel pressed flat.",
+      "Lean gently forward with the back leg straight to release the upper calf.",
+      "Slightly bend the back knee for the last breaths to target the lower soleus."
+    ],
+    "th": [
+      "วางมือทั้งสองยันกำแพงแล้วก้าวเท้าข้างหนึ่งไปด้านหลัง กดส้นเท้าแนบพื้น",
+      "เอนลำตัวเข้าหากำแพงเบาๆ โดยเหยียดขาหลังตรงเพื่อยืดน่องส่วนบน",
+      "งอเข่าหลังเล็กน้อยในช่วงท้ายเพื่อยืดน่องส่วนล่าง"
+    ]
+  },
+  {
+    "id": 67,
+    "slug": "happy-baby-decompress",
+    "category": "Cool-Down",
+    "model": "female",
+    "imgPath": "./moves/happy-baby-decompress.webp",
+    "keys": [
+      "happy baby decompress",
+      "happy baby",
+      "supine hip decompression",
+      "happy-baby-decompress"
+    ],
+    "musclesEn": "Adductors, Pelvis",
+    "musclesTh": "ต้นขาด้านใน, เชิงกราน",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Lie on your back and draw both knees wide toward your armpits.",
+      "Hold the outer edges of your feet or shins with ankles stacked over knees.",
+      "Keep your tailbone heavy on the mat and gently rock if comfortable."
+    ],
+    "th": [
+      "นอนหงายแล้วดึงเข่าทั้งสองข้างแยกกว้างเข้าหาข้างลำตัว",
+      "ใช้มือจับขอบเท้าด้านนอกหรือหน้าแข้งโดยให้ข้อเท้าตั้งตรงเหนือเข่า",
+      "กดแผ่นหลังล่างและก้นกบแนบเสื่อ ผ่อนคลายสะโพกและโยกตัวเบาๆ ได้"
+    ]
+  },
+  {
+    "id": 68,
+    "slug": "cobra-rib-breath",
+    "category": "Cool-Down",
+    "model": "male",
+    "imgPath": "./moves/cobra-rib-breath.webp",
+    "keys": [
+      "cobra rib breath",
+      "sphinx stretch",
+      "cobra breath",
+      "cobra-rib-breath"
+    ],
+    "musclesEn": "Abs, Hip Flexors",
+    "musclesTh": "หน้าท้อง, ข้อสะโพกด้านหน้า",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Lie face down and prop onto forearms or hands with shoulders pulled away from ears.",
+      "Press gently into the floor to lift your chest and lengthen the front of your torso.",
+      "Take slow, deep belly breaths without jamming your lower back."
+    ],
+    "th": [
+      "นอนคว่ำ วางแขนท่อนล่างหรือฝ่ามือดันตัวขึ้น กดหัวไหล่ห่างจากใบหู",
+      "ค่อยๆ เปิดหน้าอกขึ้นเพื่อยืดกล้ามเนื้อหน้าท้องและด้านหน้าลำตัว",
+      "หายใจเข้าออกลึกๆ ช้าๆ โดยไม่แอ่นกดหลังล่างเกินไป"
+    ]
+  },
+  {
+    "id": 69,
+    "slug": "neck-upper-trap-release",
+    "category": "Cool-Down",
+    "model": "female",
+    "imgPath": "./moves/neck-upper-trap-release.webp",
+    "keys": [
+      "neck upper trap release",
+      "upper trap stretch",
+      "neck stretch",
+      "neck-upper-trap-release"
+    ],
+    "musclesEn": "Upper Traps, Levator Scapulae",
+    "musclesTh": "บ่า, ต้นคอ",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Sit or stand tall and let one shoulder drop heavily toward the floor.",
+      "Gently tilt your opposite ear toward your shoulder with light fingertip guidance.",
+      "Hold with slow exhales, then switch sides without pulling forcefully."
+    ],
+    "th": [
+      "นั่งหรือยืนตัวตรง ปล่อยหัวไหล่ข้างหนึ่งทิ้งน้ำหนักลงต่ำ",
+      "เอียงศีรษะนำใบหูฝั่งตรงข้ามลงหาไหล่ ใช้ปลายนิ้วประคองเบาๆ",
+      "ค้างไว้พร้อมผ่อนลมหายใจช้าๆ แล้วสลับข้างโดยไม่ดึงแรง"
+    ]
+  },
+  {
+    "id": 70,
+    "slug": "box-breathing-reset",
+    "category": "Cool-Down",
+    "model": "male",
+    "imgPath": "./moves/box-breathing-reset.webp",
+    "keys": [
+      "box breathing reset",
+      "90/90 box breathing",
+      "box breathing",
+      "box-breathing-reset"
+    ],
+    "musclesEn": "Parasympathetic / Diaphragm",
+    "musclesTh": "ระบบประสาทผ่อนคลาย, กะบังลม",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Lazy",
+    "format": "Timed Hold",
+    "batch": 2,
+    "en": [
+      "Lie supine with calves resting on a bench or knees bent, one hand on belly and one on chest.",
+      "Inhale calmly for 4 seconds, hold 4 seconds, exhale 4 seconds, pause 4 seconds.",
+      "Let your jaw, shoulders, and lower back melt into the floor each cycle."
+    ],
+    "th": [
+      "นอนหงายพาดน่องบนม้านั่งหรือชันเข่า วางมือหนึ่งบนหน้าท้องและอีกมือบนหน้าอก",
+      "หายใจเข้า 4 วิ กลั้นไว้ 4 วิ ผ่อนลมออก 4 วิ และพัก 4 วิ เป็นจังหวะสม่ำเสมอ",
+      "ปล่อยขากรรไกร หัวไหล่ และแผ่นหลังผ่อนคลายจมลงบนพื้นในทุกรอบหายใจ"
+    ]
+  },
+  {
+    "id": 71,
+    "slug": "jumping-jacks-power",
+    "category": "Cardio & Free Weight",
+    "model": "female",
+    "imgPath": "./moves/jumping-jacks-power.webp",
+    "keys": [
+      "jumping jacks power",
+      "power jumping jacks",
+      "fast jumping jacks",
+      "jumping-jacks-power"
+    ],
+    "musclesEn": "Full Body, Calves, Shoulders",
+    "musclesTh": "ทั่วร่างกาย, น่อง, หัวไหล่",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "Tabata / AMRAP",
+    "batch": 2,
+    "en": [
+      "Start in a slight athletic crouch with feet together and fists tight at chest.",
+      "Explode feet wide into a crisp half-squat stance while punching arms overhead.",
+      "Snap back sharply with fast, rhythmic foot turnover."
+    ],
+    "th": [
+      "เริ่มในท่าย่อตัวเตรียมพร้อม เท้าชิด กำมือกระชับระดับอก",
+      "กระโดดแยกเท้ากว้างลงกึ่งสควอทอย่างมีพลังพร้อมชูแขนขึ้นเหนือศีรษะ",
+      "ดีดตัวกลับจังหวะเร็วและกระชับอย่างต่อเนื่อง"
+    ]
+  },
+  {
+    "id": 72,
+    "slug": "db-arnold-press",
+    "category": "Cardio & Free Weight",
+    "model": "male",
+    "imgPath": "./moves/db-arnold-press.webp",
+    "keys": [
+      "db arnold press",
+      "arnold press",
+      "dumbbell arnold press",
+      "db-arnold-press"
+    ],
+    "musclesEn": "Front & Side Delts, Triceps",
+    "musclesTh": "ไหล่หน้า, ไหล่ข้าง, หลังแขน",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "For Time / EMOM",
+    "batch": 2,
+    "en": [
+      "Hold dumbbells in front of shoulders with palms facing toward you and elbows tucked.",
+      "Rotate palms outward as you press both dumbbells smoothly overhead.",
+      "Reverse the rotation under control back to the chest-level start."
+    ],
+    "th": [
+      "ถือดัมเบลหน้าหัวไหล่ ฝ่ามือหันเข้าหาตัวและเก็บศอกด้านหน้า",
+      "บิดฝ่ามือเปิดออกด้านหน้าพร้อมดันดัมเบลทั้งสองขึ้นเหนือศีรษะ",
+      "หมุนข้อมือกลับอย่างควบคุมลงสู่ท่าเริ่มต้นระดับอก"
+    ]
+  },
+  {
+    "id": 73,
+    "slug": "db-hammer-curl",
+    "category": "Cardio & Free Weight",
+    "model": "female",
+    "imgPath": "./moves/db-hammer-curl.webp",
+    "keys": [
+      "db hammer curl",
+      "hammer curls",
+      "hammer curl",
+      "db-hammer-curl"
+    ],
+    "musclesEn": "Brachialis, Biceps, Forearms",
+    "musclesTh": "หน้าแขน, ปลายแขน",
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Neutral",
+    "format": "AMRAP / Circuit",
+    "batch": 2,
+    "en": [
+      "Stand tall holding dumbbells at your sides with palms facing inward (thumbs forward).",
+      "Curl both weights smoothly toward your shoulders while keeping elbows pinned at your ribs.",
+      "Lower slowly to full arm extension without swinging your torso."
+    ],
+    "th": [
+      "ยืนตรงถือดัมเบลข้างลำตัว ฝ่ามือหันเข้าหากันและหันนิ้วโป้งไปด้านหน้า",
+      "พับศอกยกดัมเบลขึ้นหาหัวไหล่โดยล็อกศอกแนบข้างลำตัว",
+      "ค่อยๆ ลดน้ำหนักลงจนแขนเหยียดสุดโดยไม่เหวี่ยงลำตัวช่วย"
+    ]
+  },
+  {
+    "id": 74,
+    "slug": "db-skullcrusher",
+    "category": "Cardio & Free Weight",
+    "model": "male",
+    "imgPath": "./moves/db-skullcrusher.webp",
+    "keys": [
+      "db skullcrusher",
+      "skullcrushers",
+      "lying tricep extension",
+      "db-skullcrusher"
+    ],
+    "musclesEn": "Triceps",
+    "musclesTh": "หลังแขน",
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Neutral",
+    "format": "For Time / Circuit",
+    "batch": 2,
+    "en": [
+      "Lie supine with knees bent and dumbbells pressed straight over your chest, palms facing in.",
+      "Keep upper arms vertical and bend elbows to lower weights beside your temples.",
+      "Extend elbows strongly back to lockout, squeezing the triceps."
+    ],
+    "th": [
+      "นอนหงายชันเข่า ชูดัมเบลตั้งฉากเหนือหน้าอก ฝ่ามือหันเข้าหากัน",
+      "ล็อกต้นแขนตั้งตรงแล้วงอศอกลดดัมเบลลงข้างขมับอย่างควบคุม",
+      "ออกแรงหลังแขนเหยียดศอกกลับขึ้นตรงจนสุด"
+    ]
+  },
+  {
+    "id": 75,
+    "slug": "db-farmer-carry",
+    "category": "Cardio & Free Weight",
+    "model": "female",
+    "imgPath": "./moves/db-farmer-carry.webp",
+    "keys": [
+      "db farmer carry",
+      "farmer carry",
+      "suitcase carry",
+      "db-farmer-carry"
+    ],
+    "musclesEn": "Grip, Traps, Obliques, Core",
+    "musclesTh": "แรงจับ, บ่า, ท้องด้านข้าง, แกนกลาง",
+    "beginnerFriendly": true,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "EMOM / For Time",
+    "batch": 2,
+    "en": [
+      "Hold heavy dumbbells at your sides with shoulders packed down and chest tall.",
+      "Walk with crisp, steady steps while bracing your core so your torso doesn't sway.",
+      "Keep grip firm and gaze straight ahead throughout the carry."
+    ],
+    "th": [
+      "ถือดัมเบลน้ำหนักเหมาะมือไว้ข้างลำตัว กดหัวไหล่ลงและอกผายตรง",
+      "ก้าวเดินอย่างมั่นคงและกระชับพร้อมเกร็งแกนกลางไม่ให้ลำตัวเอียงหรือส่าย",
+      "กำด้ามให้แน่นและมองตรงไปด้านหน้าตลอดระยะทาง"
+    ]
+  },
+  {
+    "id": 76,
+    "slug": "kb-goblet-curtsy-lunge",
+    "category": "Cardio & Free Weight",
+    "model": "male",
+    "imgPath": "./moves/kb-goblet-curtsy-lunge.webp",
+    "keys": [
+      "kb goblet curtsy lunge",
+      "curtsy lunge",
+      "goblet curtsy lunge",
+      "kb-goblet-curtsy-lunge"
+    ],
+    "musclesEn": "Glute Medius, Quads, Adductors",
+    "musclesTh": "ก้นด้านข้าง, ต้นขาด้านหน้า, ต้นขาด้านใน",
+    "beginnerFriendly": true,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "For Time / AMRAP",
+    "batch": 2,
+    "en": [
+      "Hold one kettlebell or dumbbell at chest height with elbows tucked.",
+      "Step one foot diagonally back behind the standing leg and lower both knees smoothly.",
+      "Drive through the front heel to return to standing, keeping hips square.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "ถือเคตเทิลเบลหรือดัมเบลระดับหน้าอก เก็บศอกแนบลำตัว",
+      "ก้าวเท้าข้างหนึ่งไขว้เฉียงไปด้านหลังขาหลักแล้วย่อตัวลงอย่างควบคุม",
+      "ออกแรงดันจากส้นเท้าหน้าเพื่อกลับมายืนตรงโดยคุมสะโพกหันตรงด้านหน้า",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ]
+  },
+  {
+    "id": 77,
+    "slug": "db-renegade-row-brace",
+    "category": "Cardio & Free Weight",
+    "model": "female",
+    "imgPath": "./moves/db-renegade-row-brace.webp",
+    "keys": [
+      "db renegade row brace",
+      "renegade row",
+      "db renegade row",
+      "db-renegade-row-brace"
+    ],
+    "musclesEn": "Lats, Core, Anti-Rotation",
+    "musclesTh": "หลังปีก, แกนกลาง, กันลำตัวบิด",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "EMOM / For Time",
+    "batch": 2,
+    "en": [
+      "Set a high plank gripping hex dumbbells with feet slightly wider than hip-width.",
+      "Press firmly into the supporting dumbbell and row the opposite elbow toward your hip.",
+      "Keep hips square to the floor without twisting as you alternate sides."
+    ],
+    "th": [
+      "ตั้งท่าแพลงก์แขนเหยียด มือจับดัมเบล แยกเท้ากว้างกว่าสะโพกเล็กน้อย",
+      "กดมือข้างที่ค้ำลงกับดัมเบลให้มั่นคงแล้วดึงศอกอีกข้างเข้าหาสะโพก",
+      "คุมสะโพกให้ขนานพื้นไม่บิดเอียงขณะสลับข้าง"
+    ]
+  },
+  {
+    "id": 78,
+    "slug": "kb-rack-walk",
+    "category": "Cardio & Free Weight",
+    "model": "male",
+    "imgPath": "./moves/kb-rack-walk.webp",
+    "keys": [
+      "kb rack walk",
+      "front rack kb carry",
+      "rack carry",
+      "kb-rack-walk"
+    ],
+    "musclesEn": "Core, Upper Back, Shoulders",
+    "musclesTh": "แกนกลาง, หลังบน, หัวไหล่",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "EMOM / For Time",
+    "batch": 2,
+    "en": [
+      "Clean one or two kettlebells into the front rack with wrists neutral and elbows tucked.",
+      "Brace abs tight to prevent leaning back as you march or walk steadily forward.",
+      "Keep ribs stacked over pelvis and breathe behind the brace."
+    ],
+    "th": [
+      "ยกเคตเทิลเบลขึ้นมาพักหน้าอกในท่าฟรอนต์แร็ก ข้อมือตรงและเก็บศอกชิดตัว",
+      "เกร็งหน้าท้องให้แน่นไม่แอ่นหลังขณะก้าวเดินหรือย่ำเท้าไปด้านหน้าอย่างมั่นคง",
+      "รักษาแนวซี่โครงตรงเหนือสะโพกและหายใจสม่ำเสมอ"
+    ]
+  },
+  {
+    "id": 79,
+    "slug": "db-step-back-clean",
+    "category": "Cardio & Free Weight",
+    "model": "female",
+    "imgPath": "./moves/db-step-back-clean.webp",
+    "keys": [
+      "db step back clean",
+      "db hang clean",
+      "dumbbell hang clean",
+      "db-step-back-clean"
+    ],
+    "musclesEn": "Posterior Chain, Traps, Quads",
+    "musclesTh": "ด้านหลังลำตัว, บ่า, ต้นขาด้านหน้า",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "EMOM / Tabata",
+    "batch": 2,
+    "en": [
+      "Hinge slightly at the hips with dumbbells hanging beside your mid-thighs.",
+      "Snap hips forward and shrug forcefully to pull weights close to your torso.",
+      "Drop slightly under the bells to catch them cleanly on your shoulders, then stand tall."
+    ],
+    "th": [
+      "พับสะโพกเล็กน้อยปล่อยดัมเบลห้อยอยู่ข้างกลางต้นขา แผ่นหลังตรง",
+      "ดีดสะโพกไปด้านหน้าพร้อมยักไหล่อย่างมีพลัง ดึงดัมเบลแนบชิดลำตัว",
+      "ย่อตัวรับเล็กน้อยเพื่อตวัดดัมเบลพักบนหัวไหล่อย่างมั่นคงแล้วยืนตรง"
+    ]
+  },
+  {
+    "id": 80,
+    "slug": "db-zottman-curl",
+    "category": "Cardio & Free Weight",
+    "model": "male",
+    "imgPath": "./moves/db-zottman-curl.webp",
+    "keys": [
+      "db zottman curl",
+      "zottman curls",
+      "zottman curl",
+      "db-zottman-curl"
+    ],
+    "musclesEn": "Biceps, Forearms",
+    "musclesTh": "หน้าแขน, ปลายแขน",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Neutral",
+    "format": "Circuit / AMRAP",
+    "batch": 2,
+    "en": [
+      "Curl dumbbells up with palms facing upward and elbows tucked at your sides.",
+      "At the top, rotate palms to face downward (pronated grip).",
+      "Lower slowly for 3 seconds with palms down, then rotate back to palms-up at the bottom."
+    ],
+    "th": [
+      "หงายฝ่ามือพับศอกยกดัมเบลขึ้นหาหัวไหล่โดยเก็บศอกแนบตัว",
+      "เมื่อถึงจุดสูงสุดให้หมุนคว่ำฝ่ามือลงด้านล่าง",
+      "ค่อยๆ ผ่อนลงช้าๆ 3 วินาทีในท่าคว่ำมือ แล้วหมุนหงายมือกลับเมื่อลงสุด"
+    ]
+  },
+  {
+    "id": 81,
+    "slug": "db-man-maker",
+    "category": "Advanced",
+    "model": "female",
+    "imgPath": "./moves/db-man-maker.webp",
+    "keys": [
+      "db man maker",
+      "man makers",
+      "man maker",
+      "db-man-maker"
+    ],
+    "musclesEn": "Full Body, Chest, Back, Quads",
+    "musclesTh": "ทั่วร่างกาย, อก, หลัง, ต้นขา",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "For Time / EMOM",
+    "batch": 2,
+    "en": [
+      "Drop to a plank on dumbbells, perform one push-up, then one renegade row per arm.",
+      "Jump feet outside hands into a low squat and clean dumbbells to shoulders.",
+      "Drive up smoothly into a full thruster pressing both weights overhead."
+    ],
+    "th": [
+      "วางมือจับดัมเบลลงท่าแพลงก์ วิดพื้น 1 ครั้ง แล้วดึงเรเนเกดโรว์สลับซ้าย-ขวาข้างละ 1 ครั้ง",
+      "กระโดดดึงเท้าเข้ามาด้านนอกมือแล้วตวัดดัมเบลขึ้นพักบนหัวไหล่",
+      "ลุกขึ้นสควอทพร้อมดันดัมเบลทั้งสองขึ้นเหนือศีรษะจนสุดแขน"
+    ]
+  },
+  {
+    "id": 82,
+    "slug": "db-devil-press",
+    "category": "Advanced",
+    "model": "male",
+    "imgPath": "./moves/db-devil-press.webp",
+    "keys": [
+      "db devil press",
+      "devil press",
+      "dumbbell devil press",
+      "db-devil-press"
+    ],
+    "musclesEn": "Chest, Shoulders, Conditioning",
+    "musclesTh": "อก, หัวไหล่, ความอึด",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "AMRAP / Tabata",
+    "batch": 2,
+    "en": [
+      "Drop chest to the floor between two dumbbells in a burpee position.",
+      "Snap feet wide outside the dumbbells with a flat back and swing them between your legs.",
+      "Use explosive hip drive to snatch both dumbbells straight overhead in one arc."
+    ],
+    "th": [
+      "ลดหน้าอกลงแตะพื้นระหว่างดัมเบลทั้งสองในท่าเบอร์พี",
+      "ดีดเท้ากว้างด้านนอกดัมเบลโดยรักษาหลังตรงแล้วเหวี่ยงดัมเบลลอดหว่างขา",
+      "ใช้แรงดีดสะโพกอย่างมีพลังตวัดดัมเบลทั้งสองขึ้นเหนือศีรษะในจังหวะเดียว"
+    ]
+  },
+  {
+    "id": 83,
+    "slug": "deficit-bulgarian-split",
+    "category": "Advanced",
+    "model": "female",
+    "imgPath": "./moves/deficit-bulgarian-split.webp",
+    "keys": [
+      "deficit bulgarian split",
+      "deficit bulgarian split squat",
+      "deficit split squat",
+      "deficit-bulgarian-split"
+    ],
+    "musclesEn": "Glutes, Quads, Hip Mobility",
+    "musclesTh": "ก้น, ต้นขาด้านหน้า, ความยืดหยุ่นสะโพก",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "For Time / EMOM",
+    "batch": 2,
+    "en": [
+      "Place your rear foot on a bench and elevate your front foot on a low sturdy riser/step.",
+      "Lower deep into the split squat so the back knee drops past front-foot level.",
+      "Drive powerfully through the front mid-foot and heel to stand tall."
+    ],
+    "th": [
+      "วางหลังเท้าข้างหนึ่งบนม้านั่งและวางเท้าหน้าบนแท่นเตี้ยที่มั่นคงเพื่อเพิ่มระยะลงลึก",
+      "ย่อตัวลงลึกจนเข่าหลังลดต่ำกว่าระดับเท้าหน้าโดยรักษาอกตั้งตรง",
+      "ออกแรงดันจากกลางเท้าและส้นเท้าหน้าเพื่อยืนกลับขึ้นตรงอย่างมั่นคง"
+    ]
+  },
+  {
+    "id": 84,
+    "slug": "tempo-eccentric-pushup",
+    "category": "Advanced",
+    "model": "male",
+    "imgPath": "./moves/tempo-eccentric-pushup.webp",
+    "keys": [
+      "tempo eccentric pushup",
+      "4s tempo pushup",
+      "deficit pushup",
+      "tempo-eccentric-pushup"
+    ],
+    "musclesEn": "Chest, Triceps, Core",
+    "musclesTh": "อก, หลังแขน, แกนกลางลำตัว",
+    "beginnerFriendly": false,
+    "zeroEquipment": true,
+    "energy": "Energetic",
+    "format": "EMOM / For Time",
+    "batch": 2,
+    "en": [
+      "Set hands on dumbbells or low blocks in a rigid high plank.",
+      "Lower your chest smoothly for a strict 4-second count until chest dips below hand level.",
+      "Press explosively back to full lockout while keeping hips level.",
+      "Modified version: Can be done with knees on the floor."
+    ],
+    "th": [
+      "วางมือบนดัมเบลหรือแท่นเตี้ยในท่าแพลงก์แขนเหยียดมั่นคง",
+      "ค่อยๆ ลดหน้าอกลงช้าๆ นับ 4 วินาทีจนหน้าอกต่ำกว่าระดับมือเล็กน้อย",
+      "ออกแรงดันตัวขึ้นอย่างมีพลังจนแขนเหยียดตรงโดยไม่ให้สะโพกหย่อน",
+      "เวอร์ชันปรับท่า: สามารถวางเข่าลงบนพื้นได้"
+    ]
+  },
+  {
+    "id": 85,
+    "slug": "single-leg-rdl-db",
+    "category": "Advanced",
+    "model": "female",
+    "imgPath": "./moves/single-leg-rdl-db.webp",
+    "keys": [
+      "single leg rdl db",
+      "single-leg rdl",
+      "single leg romanian deadlift",
+      "single-leg-rdl-db"
+    ],
+    "musclesEn": "Hamstrings, Glutes, Balance",
+    "musclesTh": "ต้นขาด้านหลัง, ก้น, การทรงตัว",
+    "beginnerFriendly": false,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "AMRAP / For Time",
+    "batch": 2,
+    "en": [
+      "Stand on one slightly softened leg holding a dumbbell in the opposite hand.",
+      "Hinge hips back as the free leg extends straight behind you in one long line.",
+      "Drive through the standing heel and squeeze the glute to return upright.",
+      "Modified version: Can be done with or without weight."
+    ],
+    "th": [
+      "ยืนบนขาข้างเดียว งอเข่าเล็กน้อย ถือดัมเบลในมือฝั่งตรงข้าม",
+      "พับสะโพกไปด้านหลังพร้อมเหยียดขาอีกข้างตรงไปด้านหลังเป็นเส้นตรงเดียวกับลำตัว",
+      "ออกแรงดันจากส้นเท้าหลักและบีบก้นเพื่อดึงลำตัวกลับขึ้นตรง",
+      "เวอร์ชันปรับท่า: ทำโดยใช้หรือไม่ใช้น้ำหนักก็ได้"
+    ]
+  },
+  {
+    "id": 86,
+    "slug": "kb-windmill",
+    "category": "Advanced",
+    "model": "male",
+    "imgPath": "./moves/kb-windmill.webp",
+    "keys": [
+      "kb windmill",
+      "kettlebell windmill",
+      "windmill",
+      "kb-windmill"
+    ],
+    "musclesEn": "Obliques, Shoulders, Hips",
+    "musclesTh": "ท้องด้านข้าง, หัวไหล่, สะโพก",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "EMOM / Flow",
+    "batch": 2,
+    "en": [
+      "Press a kettlebell overhead with one arm locked straight and turn feet ~45 degrees away.",
+      "Push your loaded hip out to the side while sliding your free hand down the front leg.",
+      "Keep your eyes locked on the overhead bell, then drive hips back to standing."
+    ],
+    "th": [
+      "ชูเคตเทิลเบลเหยียดแขนตรงเหนือศีรษะ หมุนปลายเท้าเฉียงออกราว 45 องศา",
+      "ดันสะโพกฝั่งที่ถือน้ำหนักออกไปด้านข้างพร้อมเลื่อนมืออีกข้างลงตามหน้าขา",
+      "มองตาจับจ้องที่เคตเทิลเบลด้านบนตลอดเวลา แล้วเกร็งแกนกลางดึงตัวกลับขึ้นตรง"
+    ]
+  },
+  {
+    "id": 87,
+    "slug": "burpee-box-step-over",
+    "category": "Advanced",
+    "model": "female",
+    "imgPath": "./moves/burpee-box-step-over.webp",
+    "keys": [
+      "burpee box step over",
+      "burpee bench step over",
+      "burpee step over",
+      "burpee-box-step-over"
+    ],
+    "musclesEn": "Full Body, VO2 Max, Quads",
+    "musclesTh": "ทั่วร่างกาย, คาร์ดิโอขั้นสูง, ต้นขา",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "AMRAP / Tabata",
+    "batch": 2,
+    "en": [
+      "Perform a crisp burpee facing the side of a sturdy bench or low box.",
+      "Pop up, step or hop cleanly up onto the bench, and step down on the far side.",
+      "Turn and drop smoothly into the next rep with steady breathing."
+    ],
+    "th": [
+      "ทำท่าเบอร์พีหันหน้าเข้าด้านข้างม้านั่งหรือกล่องที่มั่นคง",
+      "ลุกขึ้นแล้วก้าวขึ้นบนม้านั่งและก้าวลงอีกฝั่งอย่างคล่องแคล่ว",
+      "หันตัวกลับแล้วลงทำรอบถัดไปอย่างต่อเนื่องพร้อมคุมจังหวะหายใจ"
+    ]
+  },
+  {
+    "id": 88,
+    "slug": "hollow-body-rock-hold",
+    "category": "Advanced",
+    "model": "male",
+    "imgPath": "./moves/hollow-body-rock-hold.webp",
+    "keys": [
+      "hollow body rock hold",
+      "hollow body rock",
+      "hollow hold",
+      "hollow-body-rock-hold"
+    ],
+    "musclesEn": "Deep Abs, Hip Flexors",
+    "musclesTh": "หน้าท้องชั้นลึก, ข้อสะโพกด้านหน้า",
+    "beginnerFriendly": false,
+    "zeroEquipment": true,
+    "energy": "Active",
+    "format": "Tabata / EMOM",
+    "batch": 2,
+    "en": [
+      "Lie supine, press lower back firmly into the mat, and lift shoulders and straight legs slightly.",
+      "Extend arms overhead by your ears to form a tight banana-shaped hollow.",
+      "Rock smoothly back and forth using core tension without breaking lower-back contact."
+    ],
+    "th": [
+      "นอนหงายกดหลังล่างแนบพื้นแน่น ยกสะบักและขาที่เหยียดตรงลอยเหนือพื้นเล็กน้อย",
+      "เหยียดแขนตรงเหนือศีรษะข้างใบหู จัดลำตัวโค้งตึงเหมือนรูปกล้วย",
+      "โยกตัวไปมาอย่างนุ่มนวลด้วยแรงเกร็งหน้าท้องโดยไม่ปล่อยหลังล่างลอยจากพื้น"
+    ]
+  },
+  {
+    "id": 89,
+    "slug": "db-turkish-getup-half",
+    "category": "Advanced",
+    "model": "female",
+    "imgPath": "./moves/db-turkish-getup-half.webp",
+    "keys": [
+      "db turkish getup half",
+      "half turkish get up",
+      "half tgu",
+      "db-turkish-getup-half"
+    ],
+    "musclesEn": "Shoulders, Core, Stability",
+    "musclesTh": "หัวไหล่, แกนกลาง, ความมั่นคง",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "EMOM / Skill",
+    "batch": 2,
+    "en": [
+      "Lie supine with one dumbbell pressed straight overhead and same-side knee bent.",
+      "Roll onto the opposite elbow, then press onto that hand while keeping the bell vertical.",
+      "Drive hips high into a bridge, pause with eyes on the weight, then reverse slowly."
+    ],
+    "th": [
+      "นอนหงายชูดัมเบลตั้งฉากเหนือไหล่ข้างหนึ่ง ชันเข่าฝั่งเดียวกันขึ้น",
+      "ม้วนตัวขึ้นยันข้อศอกฝั่งตรงข้ามแล้วดันฝ่ามือขึ้นโดยรักษาก้านแขนชูดัมเบลตั้งตรง",
+      "ดันสะโพกยกขึ้นสูงเป็นสะพาน ค้างสั้นๆ โดยมองตามน้ำหนัก แล้วค่อยๆ ถอยกลับช้าๆ"
+    ]
+  },
+  {
+    "id": 90,
+    "slug": "heavy-kb-swing-tabata",
+    "category": "Advanced",
+    "model": "male",
+    "imgPath": "./moves/heavy-kb-swing-tabata.webp",
+    "keys": [
+      "heavy kb swing tabata",
+      "heavy russian kb swing",
+      "kb swing sprint",
+      "heavy-kb-swing-tabata"
+    ],
+    "musclesEn": "Glutes, Hamstrings, Power",
+    "musclesTh": "ก้น, ต้นขาด้านหลัง, พลังระเบิด",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "Tabata",
+    "batch": 2,
+    "en": [
+      "Hike a heavier kettlebell sharply high between your thighs with lats packed tight.",
+      "Snap hips forward aggressively to drive the bell crisply to chest height.",
+      "Keep every rep explosive and rhythmic for the full 20-second sprint interval."
+    ],
+    "th": [
+      "เหวี่ยงเคตเทิลเบลที่หนักขึ้นลอดสูงระหว่างต้นขาโดยเกร็งหลังปีกแน่น",
+      "กระแทกสะโพกไปด้านหน้าอย่างดุดันเพื่อส่งลูกตุ้มพุ่งขึ้นระดับอก",
+      "รักษาพลังระเบิดและจังหวะให้คมชัดตลอดช่วงสปรินต์ 20 วินาที"
+    ]
+  },
+  {
+    "id": 91,
+    "slug": "split-stance-row-to-high-row",
+    "category": "Pull & Shoulders",
+    "model": "female",
+    "imgPath": "./moves/split-stance-row-to-high-row.webp",
+    "keys": [
+      "split stance row to high row",
+      "split stance row",
+      "row to high row",
+      "split-stance-row-to-high-row"
+    ],
+    "musclesEn": "Lats, Rear Delts, Upper Back, Core",
+    "musclesTh": "หลังปีก, ไหล่หลัง, หลังส่วนบน, แกนกลางลำตัว",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Active",
+    "format": "EMOM / For Time / AMRAP",
+    "batch": 2,
+    "en": [
+      "Step into a staggered split stance, hinge forward with a flat back, and hold a DB or KB.",
+      "Row the weight back toward your hip (lat row), then lower and pull elbow high and wide (rear-delt high row).",
+      "Keep ribs braced and torso square without twisting between the two pulls."
+    ],
+    "th": [
+      "ยืนก้าวขาหน้า-หลังแบบสปลิทสแตนซ์ พับลำตัวไปด้านหน้าหลังตรง มือถือดัมเบลหรือเคตเทิลเบล",
+      "ดึงน้ำหนักชิดลำตัวเข้าหาสะโพก (เน้นหลังปีก) ผ่อนลง แล้วดึงกางศอกสูงระดับไหล่ (เน้นไหล่หลัง)",
+      "เกร็งแกนกลางลำตัวให้นิ่งไม่บิดเอียงสลับระหว่างการดึงทั้งสองจังหวะ"
+    ]
+  },
+  {
+    "id": 92,
+    "slug": "rotational-thruster",
+    "category": "Push & Power",
+    "model": "male",
+    "imgPath": "./moves/rotational-thruster.webp",
+    "keys": [
+      "rotational thruster",
+      "rotational db thruster",
+      "rotational kb thruster",
+      "rotational-thruster"
+    ],
+    "musclesEn": "Full Body, Quads, Glutes, Shoulders, Obliques",
+    "musclesTh": "ทั่วร่างกาย, ต้นขาด้านหน้า, ก้น, หัวไหล่, ท้องด้านข้าง",
+    "beginnerFriendly": false,
+    "zeroEquipment": false,
+    "energy": "Energetic",
+    "format": "For Time / AMRAP / EMOM",
+    "batch": 2,
+    "en": [
+      "Rack one kettlebell or dumbbell at shoulder height on one side, extending the opposite arm out for balance as you drop into a full squat.",
+      "Drive up powerfully from the bottom while pivoting your back foot and rotating your torso toward the loaded side.",
+      "Press the weight straight overhead into the rotation, then lower back to the rack position and repeat on one side before switching."
+    ],
+    "th": [
+      "พักเคตเทิลเบลหรือดัมเบลระดับหัวไหล่ข้างเดียว กางแขนอีกข้างออกเพื่อทรงตัวแล้วย่อตัวลงสควอทลึก",
+      "ดันตัวขึ้นจากก้นสควอทอย่างมีพลังพร้อมหมุนเปิดปลายเท้าหลังและบิดลำตัวไปทางฝั่งที่ถือน้ำหนัก",
+      "ดันน้ำหนักขึ้นตรงเหนือศีรษะตามจังหวะบิด แล้วลดกลับสู่ท่าพักไหล่ ทำซ้ำให้ครบข้างก่อนสลับข้าง"
+    ]
+  }
+]
