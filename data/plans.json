@@ -106,10 +106,10 @@
               "day": 1,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
-              "anchorRecipeId": "pour-200",
+              "anchorRecipeId": "pour-151",
               "finisherRecipeId": "pour-177",
               "recipeIds": [
-                "pour-200",
+                "pour-151",
                 "pour-177"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
@@ -117,8 +117,8 @@
               "estMins": 31,
               "overloadTarget": "AMRAP 15m • Log baseline rounds",
               "overloadTargetTh": "AMRAP 15 นาที • จดจำนวนรอบตั้งต้น",
-              "note": "Anchor: Copper Mule + Iron Abs oblique finisher.",
-              "noteTh": "เมนูหลัก Copper Mule + เสริมท้องข้าง Iron Abs"
+              "note": "Anchor: Prism Punch + Iron Abs oblique finisher.",
+              "noteTh": "เมนูหลัก Prism Punch + เสริมท้องข้าง Iron Abs"
             },
             {
               "day": 2,
@@ -186,10 +186,10 @@
               "day": 1,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
-              "anchorRecipeId": "pour-200",
+              "anchorRecipeId": "pour-151",
               "finisherRecipeId": "pour-177",
               "recipeIds": [
-                "pour-200",
+                "pour-151",
                 "pour-177"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
@@ -197,8 +197,8 @@
               "estMins": 31,
               "overloadTarget": "AMRAP 20m • Beat W1 pace",
               "overloadTargetTh": "AMRAP 20 นาที • คุมจังหวะให้เร็วกว่า W1",
-              "note": "Add 5 mins to Copper Mule; keep push-ups unbroken.",
-              "noteTh": "เพิ่มเวลา Copper Mule อีก 5 นาที คุมวิดพื้นต่อเนื่อง"
+              "note": "Add 5 mins to Prism Punch; keep push-ups unbroken.",
+              "noteTh": "เพิ่มเวลา Prism Punch อีก 5 นาที คุมวิดพื้นต่อเนื่อง"
             },
             {
               "day": 2,
@@ -267,10 +267,10 @@
               "day": 1,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
-              "anchorRecipeId": "pour-200",
+              "anchorRecipeId": "pour-151",
               "finisherRecipeId": "pour-171",
               "recipeIds": [
-                "pour-200",
+                "pour-151",
                 "pour-171"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
@@ -348,18 +348,18 @@
               "day": 1,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
-              "anchorRecipeId": "pour-200",
+              "anchorRecipeId": "pour-151",
               "finisherRecipeId": null,
               "recipeIds": [
-                "pour-200"
+                "pour-151"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
               "estMins": 16,
               "overloadTarget": "AMRAP 15m • Retest & beat W1",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำและทำลายสถิติ W1",
-              "note": "Drop finisher to retest Copper Mule fresh.",
-              "noteTh": "พักท่าเสริมเพื่อทดสอบสถิติ Copper Mule แบบเต็มแรง"
+              "note": "Drop finisher to retest Prism Punch fresh.",
+              "noteTh": "พักท่าเสริมเพื่อทดสอบสถิติ Prism Punch แบบเต็มแรง"
             },
             {
               "day": 2,
@@ -2945,10 +2945,10 @@
               "label": "Upper Push/Pull",
               "labelTh": "ช่วงบน ผลัก-ดึง",
               "anchorRecipeId": "pour-151",
-              "finisherRecipeId": "pour-204",
+              "finisherRecipeId": "pour-167",
               "recipeIds": [
                 "pour-151",
-                "pour-204"
+                "pour-167"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
@@ -2963,10 +2963,10 @@
               "label": "Lower Glutes & Quads",
               "labelTh": "ช่วงล่าง ก้นและต้นขา",
               "anchorRecipeId": "pour-143",
-              "finisherRecipeId": "pour-140",
+              "finisherRecipeId": "pour-175",
               "recipeIds": [
                 "pour-143",
-                "pour-140"
+                "pour-175"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",

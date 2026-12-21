@@ -1,0 +1,654 @@
+/* Boogie & Burn — css/layout.css
+ * Home/shell: disco sparkle, lounge hero, glass pill, bento cards, button base + retro-* utilities, view fade,
+ * the liquid-glass button system, the #welcome-view glass overrides, and the global fallbacks / reduced-motion rules.
+ * Rule ORDER inside this file is the original cascade order — do not reorder rules. */
+
+@keyframes discoTwinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.92) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
+}
+
+.disco-sparkle {
+  animation: discoTwinkle 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.disco-card-glow {
+  background: linear-gradient(160deg, #8E1137 0%, #750A0A 52%, #5D2806 100%);
+  box-shadow: 0 0 0 2px #F6EFE4, 6px 6px 0px #1A030D, 0 14px 34px rgba(218, 148, 19, 0.18);
+}
+
+.bb-lounge-hero {
+  background-color: #2C0616 !important;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(26, 3, 13, 0.42) 0%,
+      rgba(26, 3, 13, 0.14) 34%,
+      rgba(26, 3, 13, 0.38) 62%,
+      rgba(26, 3, 13, 0.86) 100%
+    ),
+    url('../assets/lounge-bg.gif') !important;
+  background-size: cover !important;
+  background-position: right top !important;
+  background-repeat: no-repeat !important;
+}
+
+.bb-glass-pill {
+  background: rgba(26, 3, 13, 0.52) !important;
+  border: 1.5px solid rgba(246, 239, 228, 0.45) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.bb-bento-card {
+  border: 1.5px solid rgba(246, 239, 228, 0.55) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 18px rgba(15, 2, 8, 0.38) !important;
+  transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
+}
+
+.bb-bento-card:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.bb-bento-primary {
+  background: rgba(218, 148, 19, 0.94) !important;
+  border-color: #F6EFE4 !important;
+}
+
+.bb-bento-burnt {
+  background: rgba(162, 42, 15, 0.82) !important;
+}
+
+.bb-bento-teal {
+  background: rgba(17, 95, 120, 0.80) !important;
+}
+
+.bb-bento-glass {
+  background: rgba(44, 6, 22, 0.75) !important;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button * {
+  pointer-events: none !important;
+}
+
+.retro-border {
+  border: 2px solid var(--cream);
+}
+
+.retro-border-soft {
+  border: 1.5px solid rgba(237, 229, 216, 0.34);
+}
+
+.retro-shadow {
+  box-shadow: 4px 4px 0px var(--abyss);
+}
+
+.retro-shadow-lg {
+  box-shadow: 6px 6px 0px var(--abyss);
+}
+
+.retro-shadow-sm {
+  box-shadow: 2.5px 2.5px 0px var(--abyss);
+}
+
+.retro-btn {
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.retro-btn:active {
+  transform: translate(2.5px, 2.5px);
+  box-shadow: 1px 1px 0px var(--abyss);
+}
+
+@keyframes viewFadeIn {
+  0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.view-enter {
+  animation: viewFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =====================================================================
+   LIQUID GLASS — buttons, pills, tabs, bento cards, links, swipe slider
+   Pure CSS layer: static and JS-rebuilt buttons inherit it automatically
+   through .retro-btn + the Tailwind colour class they already carry.
+   (Backgrounds use !important so Tailwind's hover:/state utilities and
+   late-injected CDN utilities can't flatten the glass.)
+   ===================================================================== */
+
+/* ---- Base: dark smoky plum glass (default for every .retro-btn) ---- */
+
+:is(button, a, label).retro-btn {
+  --lg-glow: rgba(246, 239, 228, 0.14);
+  --lg-glow-strong: rgba(246, 239, 228, 0.30);
+  isolation: isolate;
+  background: linear-gradient(160deg, rgba(71, 11, 36, 0.62) 0%, rgba(44, 6, 22, 0.48) 100%) !important;
+  border: 1px solid var(--lg-rim);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow:
+    var(--lg-spec-top),
+    var(--lg-spec-bottom),
+    0 6px 16px -4px rgba(15, 2, 8, 0.55),
+    0 0 14px var(--lg-glow);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.2s ease, border-color 0.15s ease;
+}
+
+/* Keep fixed / absolute / sticky buttons exactly where they are; everything else becomes a positioning context for the sheen. */
+
+:is(button, a, label).retro-btn:not(.absolute):not(.fixed):not(.sticky) {
+  position: relative;
+}
+
+/* Top-half curved glass sheen — sits above the glass body but behind text and icons. */
+
+:is(button, a, label).retro-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-sheen);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Default readable text per glass tint. :where() keeps specificity at zero, so explicit text-* classes still win. */
+
+:where(button, a, label).retro-btn { color: #F6EFE4; }
+
+/* ---- Primary / active: luminous warm gold glass ---- */
+
+:is(button, a, label).retro-btn.bg-mustard {
+  --lg-glow: rgba(218, 148, 19, 0.45);
+  --lg-glow-strong: rgba(245, 185, 58, 0.72);
+  background: linear-gradient(160deg, rgba(245, 185, 58, 0.88) 0%, rgba(218, 148, 19, 0.72) 100%) !important;
+  border-color: rgba(255, 238, 200, 0.62);
+}
+
+:where(button, a, label).retro-btn.bg-mustard { color: #1A030D; }
+
+/* ---- Dark smoky glass (unselected pills, secondary buttons) ---- */
+
+:is(button, a, label).retro-btn.bg-nocturnal,
+:is(button, a, label).retro-btn.bg-espresso,
+:is(button, a, label).retro-btn.bg-abyss {
+  background: linear-gradient(160deg, rgba(71, 11, 36, 0.62) 0%, rgba(44, 6, 22, 0.48) 100%) !important;
+}
+
+:is(button, a, label).retro-btn.bg-mahogany {
+  background: linear-gradient(160deg, rgba(104, 14, 30, 0.62) 0%, rgba(60, 8, 24, 0.52) 100%) !important;
+}
+
+/* ---- Burnt / crimson ruby glass ---- */
+
+:is(button, a, label).retro-btn.bg-burnt {
+  --lg-glow: rgba(205, 70, 30, 0.45);
+  --lg-glow-strong: rgba(225, 95, 45, 0.68);
+  background: linear-gradient(160deg, rgba(196, 58, 26, 0.78) 0%, rgba(162, 42, 15, 0.68) 100%) !important;
+  border-color: rgba(255, 224, 205, 0.5);
+}
+
+:is(button, a, label).retro-btn.bg-mahoganylight,
+:is(button, a, label).retro-btn.bg-crimson {
+  --lg-glow: rgba(190, 40, 85, 0.45);
+  --lg-glow-strong: rgba(214, 62, 108, 0.68);
+  background: linear-gradient(160deg, rgba(176, 34, 78, 0.76) 0%, rgba(142, 17, 55, 0.68) 100%) !important;
+  border-color: rgba(255, 215, 225, 0.5);
+}
+
+:is(button, a, label).retro-btn.bg-oxblood {
+  --lg-glow: rgba(160, 82, 24, 0.40);
+  --lg-glow-strong: rgba(190, 104, 34, 0.62);
+  background: linear-gradient(160deg, rgba(130, 64, 18, 0.74) 0%, rgba(93, 40, 6, 0.66) 100%) !important;
+}
+
+/* ---- Teal glass ---- */
+
+:is(button, a, label).retro-btn.bg-teal,
+:is(button, a, label).retro-btn.bg-deepteal {
+  --lg-glow: rgba(30, 150, 185, 0.45);
+  --lg-glow-strong: rgba(60, 185, 220, 0.70);
+  background: linear-gradient(160deg, rgba(38, 128, 156, 0.76) 0%, rgba(17, 95, 120, 0.68) 100%) !important;
+  border-color: rgba(214, 244, 252, 0.5);
+}
+
+:where(button, a, label).retro-btn.bg-teal,
+:where(button, a, label).retro-btn.bg-deepteal { color: #FFF9F0; }
+
+/* ---- Hover (hover-capable devices only): lift + stronger outer glow ---- */
+
+@media (hover: hover) {
+  :is(button, a, label).retro-btn:hover {
+    filter: brightness(1.08);
+    box-shadow:
+      var(--lg-spec-top),
+      var(--lg-spec-bottom),
+      0 8px 20px -4px rgba(15, 2, 8, 0.55),
+      0 0 24px var(--lg-glow-strong);
+  }
+}
+
+/* ---- Press: smooth glass squeeze with a brighter inner rim (replaces the hard 2.5px offset press) ---- */
+
+:is(button, a, label).retro-btn:active {
+  transform: scale(0.97);
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.30),
+    0 2px 8px -2px rgba(15, 2, 8, 0.5),
+    0 0 12px var(--lg-glow);
+}
+
+/* ---- Spotify: emerald glass ---- */
+
+#vinyl-spotify-link.retro-btn,
+:is(button, a, label).retro-btn[class~="bg-[#1DB954]"] {
+  --lg-glow: rgba(29, 185, 84, 0.48);
+  --lg-glow-strong: rgba(52, 220, 112, 0.72);
+  background: linear-gradient(160deg, rgba(64, 220, 114, 0.84) 0%, rgba(29, 185, 84, 0.70) 100%) !important;
+  border-color: rgba(220, 255, 232, 0.6);
+  color: #1A030D;
+}
+
+/* ---- Welcome bento cards (static buttons with .bb-bento-card) ---- */
+
+:is(button, a).bb-bento-card {
+  border: 1px solid var(--lg-rim) !important;
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow:
+    var(--lg-spec-top),
+    var(--lg-spec-bottom),
+    0 10px 24px -6px rgba(15, 2, 8, 0.6),
+    0 0 18px var(--lg-glow) !important;
+}
+
+:is(button, a).bb-bento-card.bb-bento-primary {
+  --lg-glow: rgba(218, 148, 19, 0.45);
+  --lg-glow-strong: rgba(245, 185, 58, 0.72);
+  background: linear-gradient(160deg, rgba(245, 185, 58, 0.88) 0%, rgba(218, 148, 19, 0.72) 100%) !important;
+  border-color: rgba(255, 238, 200, 0.62) !important;
+}
+
+:is(button, a).bb-bento-card.bb-bento-burnt {
+  --lg-glow: rgba(205, 70, 30, 0.45);
+  --lg-glow-strong: rgba(225, 95, 45, 0.68);
+  background: linear-gradient(160deg, rgba(196, 58, 26, 0.78) 0%, rgba(162, 42, 15, 0.68) 100%) !important;
+}
+
+:is(button, a).bb-bento-card.bb-bento-teal {
+  --lg-glow: rgba(30, 150, 185, 0.45);
+  --lg-glow-strong: rgba(60, 185, 220, 0.70);
+  background: linear-gradient(160deg, rgba(38, 128, 156, 0.76) 0%, rgba(17, 95, 120, 0.68) 100%) !important;
+}
+
+:is(button, a).bb-bento-card.bb-bento-glass {
+  background: linear-gradient(160deg, rgba(71, 11, 36, 0.62) 0%, rgba(44, 6, 22, 0.48) 100%) !important;
+}
+
+@media (hover: hover) {
+  :is(button, a).bb-bento-card:hover {
+    box-shadow:
+      var(--lg-spec-top),
+      var(--lg-spec-bottom),
+      0 12px 26px -6px rgba(15, 2, 8, 0.6),
+      0 0 26px var(--lg-glow-strong) !important;
+  }
+}
+
+:is(button, a).bb-bento-card:active {
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.30),
+    0 3px 10px -3px rgba(15, 2, 8, 0.5),
+    0 0 12px var(--lg-glow) !important;
+}
+
+/* ---- Dashboard glass pill in the welcome header ---- */
+
+.bb-glass-pill {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(160deg, rgba(71, 11, 36, 0.62) 0%, rgba(44, 6, 22, 0.48) 100%) !important;
+  border: 1px solid var(--lg-rim) !important;
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-spec-top), var(--lg-spec-bottom), 0 6px 16px -4px rgba(15, 2, 8, 0.55), 0 0 14px rgba(246, 239, 228, 0.14);
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.2s ease;
+}
+
+.bb-glass-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-sheen);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bb-glass-pill:active {
+  transform: scale(0.97);
+  filter: brightness(1.1);
+}
+
+/* =====================================================================
+   HOMESCREEN ONLY (#welcome-view): clear, see-through Liquid Glass.
+   Same frosted blur, specular rim, curved ::before sheen, colored glow,
+   hover lift and active squeeze, but the body is nearly transparent so
+   ./assets/lounge-bg.gif shows through. Inner screens and modals are
+   untouched because every rule is scoped to #welcome-view.
+   ===================================================================== */
+
+#welcome-view .bb-bento-card,
+#welcome-view .bb-glass-pill,
+#welcome-view .retro-btn {
+  --wv-tint: rgba(246, 239, 228, 0.05);
+  --lg-blur: blur(10px) saturate(160%);
+  --lg-rim: rgba(255, 249, 240, 0.45);
+  --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.07) 42%, rgba(255, 255, 255, 0) 60%);
+  background: linear-gradient(160deg, var(--wv-tint) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  border: 1px solid rgba(255, 249, 240, 0.45) !important;
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow:
+    var(--lg-spec-top),
+    var(--lg-spec-bottom),
+    0 8px 20px -8px rgba(15, 2, 8, 0.38),
+    0 0 18px var(--lg-glow) !important;
+}
+
+/* Role tints: a faint colored wash only, plus the role's outer glow. */
+
+#welcome-view .bb-bento-card.bb-bento-primary {
+  --wv-tint: rgba(218, 148, 19, 0.12);
+  --lg-glow: rgba(218, 148, 19, 0.45);
+  --lg-glow-strong: rgba(245, 185, 58, 0.72);
+}
+
+#welcome-view .bb-bento-card.bb-bento-burnt {
+  --wv-tint: rgba(205, 70, 30, 0.11);
+  --lg-glow: rgba(205, 70, 30, 0.45);
+  --lg-glow-strong: rgba(225, 95, 45, 0.68);
+}
+
+#welcome-view .bb-bento-card.bb-bento-teal {
+  --wv-tint: rgba(30, 150, 185, 0.11);
+  --lg-glow: rgba(30, 150, 185, 0.45);
+  --lg-glow-strong: rgba(60, 185, 220, 0.70);
+}
+
+#welcome-view .bb-bento-card.bb-bento-glass {
+  --wv-tint: rgba(255, 255, 255, 0.06);
+  --lg-glow: rgba(246, 239, 228, 0.16);
+  --lg-glow-strong: rgba(246, 239, 228, 0.32);
+}
+
+#welcome-view .bb-glass-pill {
+  --wv-tint: rgba(255, 255, 255, 0.08);
+  --lg-glow: rgba(246, 239, 228, 0.16);
+  --lg-glow-strong: rgba(246, 239, 228, 0.32);
+  box-shadow:
+    var(--lg-spec-top),
+    var(--lg-spec-bottom),
+    0 6px 16px -6px rgba(15, 2, 8, 0.38),
+    0 0 14px var(--lg-glow) !important;
+}
+
+/* Curved sheen stays behind text and icons and never blocks taps. */
+
+#welcome-view .bb-bento-card::before,
+#welcome-view .bb-glass-pill::before,
+#welcome-view .retro-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-sheen);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Hover lift with a stronger colored glow. */
+
+@media (hover: hover) {
+  #welcome-view .bb-bento-card:hover,
+  #welcome-view .bb-glass-pill:hover,
+  #welcome-view .retro-btn:hover {
+    filter: brightness(1.08);
+    box-shadow:
+      var(--lg-spec-top),
+      var(--lg-spec-bottom),
+      0 12px 26px -8px rgba(15, 2, 8, 0.42),
+      0 0 26px var(--lg-glow-strong) !important;
+  }
+}
+
+/* Active glass squeeze with a brighter inner rim. */
+
+#welcome-view .bb-bento-card:active,
+#welcome-view .bb-glass-pill:active,
+#welcome-view .retro-btn:active {
+  transform: scale(0.97);
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.30),
+    0 3px 10px -3px rgba(15, 2, 8, 0.4),
+    0 0 12px var(--lg-glow) !important;
+}
+
+/* Legibility over the photo/GIF: soft dark shadow behind all card text. */
+
+#welcome-view .bb-bento-card span,
+#welcome-view .bb-glass-pill > span {
+  text-shadow: 0 1px 3px rgba(26, 3, 13, 0.75), 0 0 10px rgba(26, 3, 13, 0.45);
+}
+
+/* Card Shuffle Lounge: light cream title, gold subtitle (was dark #1A030D). */
+
+#welcome-view .bb-bento-primary .text-nocturnal,
+#welcome-view .bb-bento-primary span.font-display {
+  color: #FFF9F0 !important;
+}
+
+#welcome-view .bb-bento-primary span[data-i18n="btn_shuffle_sub"] {
+  color: #DA9413 !important;
+  text-shadow: 0 1px 3px rgba(26, 3, 13, 0.9), 0 0 12px rgba(26, 3, 13, 0.6);
+}
+
+#welcome-view .bb-bento-primary svg.text-nocturnal\/70 {
+  color: #FFF9F0 !important;
+}
+
+/* The small count badge inside the pill is not a button: keep it solid, no text-shadow. */
+
+#welcome-view .bb-glass-pill #welcome-history-badge { text-shadow: none; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #welcome-view .bb-bento-card,
+  #welcome-view .bb-glass-pill,
+  #welcome-view .retro-btn {
+    background: linear-gradient(160deg, rgba(71, 11, 36, 0.55) 0%, rgba(44, 6, 22, 0.45) 100%) !important;
+  }
+}
+
+/* ---- Fallbacks / accessibility ---- */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(button, a, label).retro-btn,
+  .bb-glass-pill {
+    background: linear-gradient(160deg, rgba(71, 11, 36, 0.92) 0%, rgba(44, 6, 22, 0.88) 100%) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a, label).retro-btn,
+  .bb-glass-pill { transition: none; }
+  :is(button, a, label).retro-btn:active,
+  .bb-glass-pill:active { transform: none; }
+}
+
+/* =====================================================================
+   DASHBOARD GLASS (v2). Appended last; scoped to the dashboard.
+   Blur values are literal: older iOS Safari drops var() in -webkit-backdrop-filter.
+   ===================================================================== */
+/* The entry animation would stop child cards from blurring the backdrop. */
+#dashboard-view.view-enter { animation: none; }
+
+#dashboard-view > :is(#dashboard-homescreen-reminder, .disco-card-glow, .bg-mahogany),
+#dashboard-view > .bb-sheet {
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-line);
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(15, 2, 8, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+/* Monthly report: no outer pane, so its cards can blur the photo themselves. */
+#dashboard-view > .disco-card-glow {
+  background: none; border: 0; box-shadow: none; padding: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.disco-card-glow > :first-child {
+  padding: 14px 18px; border: 1px solid var(--glass-line); border-radius: 22px;
+  background: var(--glass-surface);
+}
+#dashboard-view .bb-glass {
+  min-width: 0; padding: 14px; border-radius: 24px;
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+.bb-dash-bar { display: flex; justify-content: space-between; }
+#dashboard-view .bb-circle {
+  width: 44px; height: 44px; flex: none; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--cream);
+  background: var(--glass-surface) !important;
+  border: 1px solid rgba(246, 239, 228, 0.3);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+#dashboard-view .bb-circle-sm { width: 36px; height: 36px; }
+#dashboard-view .bb-circle:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+.bb-kpi { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 10px; }
+#dashboard-view .bb-kpi-hero { padding: 20px; }
+.bb-kpi-side { align-self: end; }
+.bb-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.bb-tile { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+#dashboard-view .bb-recess {
+  max-width: 100%; padding: 4px 10px; border-radius: 999px;
+  font: 700 10px 'Space Mono', 'Noto Sans Thai', monospace;
+  color: var(--cream);
+  background: var(--glass-inset);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+.bb-tile-foot { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 10px; }
+
+/* Bottom sheet: daily log + history as one container. */
+.bb-sheet { overflow: hidden; }
+#dashboard-view .bb-sheet > * {
+  margin: 0; background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+#dashboard-view .bb-sheet > * + * { border-top: 1px solid var(--glass-line); }
+#daily-log-history-list > * { border-width: 0 0 1px; border-color: var(--glass-line); }
+
+/* Script-built badge and stat tiles */
+#ach-badges-grid > *, #ach-period-stats > * { border-color: var(--glass-line); border-radius: 18px; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #dashboard-view { --glass-surface: rgba(44, 6, 22, 0.92); }
+}
+
+/* ---- Dashboard glass override (final). Keep last in this file. ---- */
+/* Outer report card: the solid gradient from .disco-card-glow goes. */
+#dashboard-view .disco-card-glow {
+  background:
+    linear-gradient(rgba(44, 6, 22, 0.35), rgba(44, 6, 22, 0.35)),
+    url('../assets/bg-disco-cocktail.jpeg') center / cover no-repeat !important;
+  border: 1px solid rgba(218, 148, 19, 0.25) !important;
+  border-radius: 24px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+  padding: 12px !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* Title block and the four cards, found by ID so old and new markup both match. */
+#dashboard-view .disco-card-glow > div:has(> div > #dash-month-kicker),
+#dashboard-view div:has(> #dash-month-sessions),
+#dashboard-view div:has(> #dash-month-kcal),
+#dashboard-view div:has(> #dash-theme-title),
+#dashboard-view div:has(> #dash-activity-summary-chips) {
+  background: rgba(44, 6, 22, 0.44) !important;
+  border: 1px solid rgba(218, 148, 19, 0.25) !important;
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+#dashboard-view .disco-card-glow > div:has(> div > #dash-month-kicker) { padding: 14px 18px; }
+
+/* ---- Inner views glass (v7). Lounge (#welcome-view) is deliberately not listed. ---- */
+:is(#deck-back-view, #card-front-view, #menu-view, #bartender-view, #persona-view, #plans-view) {
+  background:
+    linear-gradient(rgba(44, 6, 22, 0.35), rgba(44, 6, 22, 0.35)),
+    url('../assets/bg-disco-cocktail.jpeg') center / cover no-repeat !important;
+  border: 1px solid rgba(218, 148, 19, 0.25) !important;
+  border-radius: 24px !important;
+  box-shadow: none !important;
+  padding: 12px !important;
+}
+/* The entry animation can stop the cards from blurring the artwork. */
+:is(#menu-view, #bartender-view, #persona-view, #plans-view).view-enter { animation: none; }
+
+:is(#deck-back-view, #card-front-view, #menu-view, #bartender-view, #persona-view, #plans-view)
+  :is(.disco-card-glow, div[class*="bg-nocturnal"], div[class*="bg-mahogany"]),
+#plans-root > div {
+  background: rgba(44, 6, 22, 0.46) !important;
+  border: 1px solid rgba(218, 148, 19, 0.25) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+/* ---- 4-Week Plan readability (v8) ---- */
+#plans-view #plans-root > :first-child {
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: rgba(44, 6, 22, 0.68) !important;
+  border: 1px solid rgba(218, 148, 19, 0.25) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+/* Unselected pills carry the dark Tailwind classes; the active gold one is untouched. */
+#plans-view #plans-root button:is([class*="bg-nocturnal"], [class*="bg-mahogany"], [class*="bg-espresso"]) {
+  background: rgba(28, 4, 14, 0.76) !important;
+}
+
+/* ---- Frosted recipe-name backing (v9) ---- */
+#card-title, #story-title-label, #bartender-top-title, .bb-name {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(44, 6, 22, 0.58);
+  border: 1px solid rgba(218, 148, 19, 0.25);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.bb-day-return { outline: 2px solid var(--mustard); outline-offset: 2px; }

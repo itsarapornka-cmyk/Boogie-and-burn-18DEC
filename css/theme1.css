@@ -1,0 +1,49 @@
+/* Boogie & Burn — css/theme.css
+ * :root colour variables (incl. the liquid-glass --lg-* variables), box-sizing reset, html/body base + background. */
+
+:root {
+  --espresso: #470B24;
+  --nocturnal: #2C0616;
+  --abyss: #1A030D;
+  --mahogany: #750A0A;
+  --claret: #8E1137;
+  --cream: #F6EFE4;
+  --mustard: #DA9413;
+  --crimson: #8E1137;
+  --burnt: #A22A0F;
+  --olive: #808000;
+  --teal: #115F78;
+  --caramel: #5D2806;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--espresso);
+  color: var(--cream);
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(218, 148, 19, 0.24) 0%, rgba(71, 11, 36, 0) 44%),
+    radial-gradient(circle at 84% 16%, rgba(17, 95, 120, 0.32) 0%, rgba(71, 11, 36, 0) 46%),
+    radial-gradient(circle at 50% 55%, rgba(162, 42, 15, 0.28) 0%, rgba(71, 11, 36, 0) 62%),
+    linear-gradient(135deg, rgba(142, 17, 55, 0.22) 25%, transparent 25%, transparent 50%, rgba(142, 17, 55, 0.22) 50%, rgba(142, 17, 55, 0.22) 75%, transparent 75%, transparent),
+    radial-gradient(rgba(218, 148, 19, 0.14) 1.5px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 28px 28px;
+}
+
+/* ---- Liquid-glass variables (moved up from the glass section; they are only ever set on :root) ---- */
+:root {
+  --lg-blur: blur(14px) saturate(165%);
+  --lg-rim: rgba(255, 249, 240, 0.38);
+  --lg-spec-top: inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+  --lg-spec-bottom: inset 0 -2px 6px rgba(255, 255, 255, 0.22);
+  --lg-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0) 60%);
+}

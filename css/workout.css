@@ -1,0 +1,181 @@
+/* Boogie & Burn — css/workout.css
+ * Card deal-in, shuffle animation + deck stage, swipe-to-finish slider (base rules first, glass override after). */
+
+@keyframes cardDealIn {
+  0% { opacity: 0; transform: translateY(24px) scale(0.95) rotate(-1deg); }
+  72% { opacity: 1; transform: translateY(-2px) scale(1.005) rotate(0.25deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+.card-deal-in {
+  animation: cardDealIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shuffleRiffleLeft {
+  0%   { transform: translate(0px, 0px) rotate(-2deg); }
+  24%  { transform: translate(-22px, -5px) rotate(-7.5deg); }
+  50%  { transform: translate(-10px, 3px) rotate(-3.5deg); }
+  76%  { transform: translate(-18px, -4px) rotate(-6deg); }
+  100% { transform: translate(0px, 0px) rotate(-2deg); }
+}
+
+@keyframes shuffleRiffleRight {
+  0%   { transform: translate(0px, 0px) rotate(1deg); }
+  24%  { transform: translate(22px, -4px) rotate(7deg); }
+  50%  { transform: translate(10px, 3px) rotate(3.2deg); }
+  76%  { transform: translate(18px, -3px) rotate(5.8deg); }
+  100% { transform: translate(0px, 0px) rotate(1deg); }
+}
+
+@keyframes shuffleCutTop {
+  0%   { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+  22%  { transform: translate(9px, -9px) rotate(2.2deg) scale(1.014); }
+  48%  { transform: translate(-11px, -5px) rotate(-2.2deg) scale(1.014); }
+  74%  { transform: translate(5px, -11px) rotate(1.4deg) scale(1.018); }
+  90%  { transform: translate(0px, 2px) rotate(0deg) scale(0.994); }
+  100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+}
+
+#deck-stage.is-shuffling #deck-layer-back {
+  animation: shuffleRiffleLeft 0.74s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+#deck-stage.is-shuffling #deck-layer-mid {
+  animation: shuffleRiffleRight 0.74s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+#deck-stage.is-shuffling #deck-back-card {
+  animation: shuffleCutTop 0.74s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+#swipe-finish-track {
+  position: relative;
+  height: 54px;
+  border-radius: 16px;
+  background-color: var(--nocturnal);
+  border: 2px solid var(--cream);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 3px 3px 0px var(--abyss);
+}
+
+#swipe-finish-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0px;
+  background: linear-gradient(90deg, #5D2806 0%, #A22A0F 58%, #DA9413 100%);
+  pointer-events: none;
+}
+
+#swipe-finish-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 44px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+#swipe-finish-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 44px;
+  height: 42px;
+  border-radius: 11px;
+  background-color: var(--mustard);
+  border: 2px solid var(--cream);
+  color: var(--nocturnal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 10;
+  box-shadow: 2px 2px 0px var(--abyss);
+}
+
+#swipe-finish-thumb:active {
+  cursor: grabbing;
+}
+
+/* ---- Swipe-to-finish: glossy liquid-glass capsule slider ---- */
+
+#swipe-finish-track {
+  height: 54px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(71, 11, 36, 0.55) 0%, rgba(26, 3, 13, 0.70) 100%);
+  border: 1px solid var(--lg-rim);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.45),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.20),
+    0 8px 22px -6px rgba(15, 2, 8, 0.6),
+    0 0 16px rgba(218, 148, 19, 0.14);
+}
+
+#swipe-finish-track::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-sheen);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#swipe-finish-fill {
+  z-index: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(93, 40, 6, 0.88) 0%, rgba(162, 42, 15, 0.92) 55%, rgba(245, 185, 58, 0.96) 100%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    0 0 18px rgba(218, 148, 19, 0.55);
+}
+
+#swipe-finish-label {
+  z-index: 2;
+  color: #F6EFE4;
+  text-shadow: 0 1px 2px rgba(15, 2, 8, 0.55);
+}
+
+#swipe-finish-thumb {
+  top: 3px;
+  left: 3px;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 226, 150, 0.98) 0%, rgba(232, 164, 30, 0.95) 52%, rgba(190, 118, 10, 0.96) 100%);
+  border: 1px solid rgba(255, 249, 240, 0.78);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(120, 60, 0, 0.35),
+    0 4px 12px rgba(218, 148, 19, 0.55),
+    0 2px 4px rgba(15, 2, 8, 0.5);
+  z-index: 10;
+}
+
+#swipe-finish-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.10) 48%, rgba(255, 255, 255, 0) 62%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+#swipe-finish-thumb:active { filter: brightness(1.08); }

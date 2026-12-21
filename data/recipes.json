@@ -708,7 +708,7 @@
       "moves": [
         "12 Bodyweight Good Mornings",
         "12 Glute Bridges",
-        "10 Band Pull-Aparts or Y-T-W Raises",
+        "10 Band Pull-Aparts or Single-Arm DB Rows",
         "10 Dead Bugs (5/side)"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
@@ -1379,7 +1379,7 @@
       "id": "pour-25",
       "name": "Clover Club",
       "mode": "FOR TIME",
-      "energy": "Lazy",
+      "energy": "Neutral",
       "minTime": 25,
       "beginnerFriendly": true,
       "zeroEquipment": false,
@@ -2172,7 +2172,7 @@
       "id": "pour-41",
       "name": "Singapore Sling",
       "mode": "FOR TIME",
-      "energy": "Lazy",
+      "energy": "Neutral",
       "minTime": 25,
       "beginnerFriendly": false,
       "zeroEquipment": false,
@@ -2964,7 +2964,7 @@
       "id": "pour-57",
       "name": "Hanky Panky",
       "mode": "FOR TIME",
-      "energy": "Lazy",
+      "energy": "Neutral",
       "minTime": 25,
       "beginnerFriendly": true,
       "zeroEquipment": true,
@@ -3759,7 +3759,7 @@
       "id": "pour-73",
       "name": "Lynchburg Lemonade",
       "mode": "FOR TIME",
-      "energy": "Lazy",
+      "energy": "Neutral",
       "minTime": 25,
       "beginnerFriendly": true,
       "zeroEquipment": false,
@@ -4552,7 +4552,7 @@
       "id": "pour-89",
       "name": "Espresso Tonic",
       "mode": "FOR TIME",
-      "energy": "Lazy",
+      "energy": "Neutral",
       "minTime": 25,
       "beginnerFriendly": false,
       "zeroEquipment": false,
@@ -5344,7 +5344,7 @@
       "id": "pour-105",
       "name": "Blood Orange Sour",
       "mode": "FOR TIME",
-      "energy": "Lazy",
+      "energy": "Neutral",
       "minTime": 25,
       "beginnerFriendly": true,
       "zeroEquipment": true,
@@ -6759,7 +6759,7 @@
       "focusBucket": "Medium Full Body",
       "moves": [
         "12 Fast Air Squats",
-        "12 Inchworm Walkouts",
+        "12 Push-ups",
         "20 Plank Shoulder Taps",
         "12 Dead Bugs"
       ],
@@ -6907,7 +6907,7 @@
       "moves": [
         "15 DB Thrusters",
         "15 Bulgarian Split Squats (L&R)",
-        "24 Skater Hops",
+        "24 Power Jumping Jacks",
         "15 Hip Thrusts"
       ],
       "optional": "High-output pour. Swap jumps for fast low-impact reps or scale down DB/KB load to hold clean mechanics.",
@@ -7162,7 +7162,7 @@
       "moves": [
         "Min 1: 14 Jump Squats",
         "Min 2: 14 Reverse Lunges (L&R)",
-        "Min 3: 30 Skater Hops",
+        "Min 3: Power Jumping Jacks",
         "Min 4: 14 Glute Bridges"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
@@ -7364,9 +7364,9 @@
       "focusBucket": "Medium Lower Body",
       "moves": [
         "10 Glute Bridges",
-        "10 Ankle Rockers / Cossack Shift",
         "10 Reverse Lunges (L&R)",
-        "30s Figure-4 Stretch (L&R)"
+        "12 Standing Hip Abductions (L&R)",
+        "12 Dead Bugs"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
       "optionalTh": "ทำได้โดยไม่ใช้อุปกรณ์ หากต้องการเพิ่มความท้าทายสามารถถือดัมเบล/เคตเทิลเบลเบาๆ หรือทำจังหวะช้า 3 วินาทีได้",
@@ -7421,7 +7421,7 @@
       "moves": [
         "Station 1: Fast Air Squats (20s work / 10s rest)",
         "Station 2: Standing Hip Abductions (L&R) (20s work / 10s rest)",
-        "Station 3: Butt Kicks (20s work / 10s rest)",
+        "Station 3: High Knees (20s work / 10s rest)",
         "Station 4: Glute Bridges (20s work / 10s rest)"
       ],
       "optional": "Beginner-friendly. Drop the weight to bodyweight or cut 2–3 reps per move whenever form starts to slip.",
@@ -7677,7 +7677,7 @@
         "Min 1: 12 Floor Presses",
         "Min 2: 12 Single-Arm DB Rows (L&R)",
         "Min 3: 12 Band Pull-Aparts",
-        "Min 4: 12 Y-T-W Raises"
+        "Min 4: 12 Lateral Raises"
       ],
       "optional": "Beginner-friendly. Drop the weight to bodyweight or cut 2–3 reps per move whenever form starts to slip.",
       "optionalTh": "เหมาะสำหรับมือใหม่ สามารถลดเป็นบอดี้เวตหรือลดจำนวนครั้งลง 2–3 ครั้งต่อท่าได้หากเริ่มคุมฟอร์มยาก",
@@ -7765,9 +7765,9 @@
       "focusBucket": "Medium Upper Body",
       "moves": [
         "10 Band Pull-Aparts",
-        "10 Y-T-W Raises",
-        "10 KB Halos (L&R)",
-        "30s Doorway Pec Opener"
+        "10 Single-Arm DB Rows (L&R)",
+        "10 Floor Presses",
+        "12 Glute Bridges"
       ],
       "optional": "Beginner-friendly. Drop the weight to bodyweight or cut 2–3 reps per move whenever form starts to slip.",
       "optionalTh": "เหมาะสำหรับมือใหม่ สามารถลดเป็นบอดี้เวตหรือลดจำนวนครั้งลง 2–3 ครั้งต่อท่าได้หากเริ่มคุมฟอร์มยาก",
@@ -7822,7 +7822,7 @@
       "moves": [
         "Station 1: Push-ups (20s work / 10s rest)",
         "Station 2: Plank Shoulder Taps (20s work / 10s rest)",
-        "Station 3: Scapular Pushups (20s work / 10s rest)",
+        "Station 3: Mountain Climbers (20s work / 10s rest)",
         "Station 4: Air Punches (20s work / 10s rest)"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
@@ -7940,7 +7940,7 @@
         "15 KB Swings",
         "15 Alternating DB Snatches",
         "10 Burpee Box Step Overs",
-        "24 Skater Hops"
+        "24 Power Jumping Jacks"
       ],
       "optional": "High-output pour. Swap jumps for fast low-impact reps or scale down DB/KB load to hold clean mechanics.",
       "optionalTh": "โปรแกรมความเข้มข้นสูง สามารถปรับท่ากระโดดเป็นแบบไร้แรงกระแทก หรือลดน้ำหนักดัมเบล/เคตเทิลเบลเพื่อรักษาฟอร์มได้",
@@ -7993,9 +7993,9 @@
       "batch": 2,
       "focusBucket": "Cardio Dominant",
       "moves": [
-        "Min 1: 30 Jumping Jacks",
-        "Min 2: 30 Butt Kicks",
-        "Min 3: 30 High Knees",
+        "Min 1: 30 Power Jumping Jacks",
+        "Min 2: 30 High Knees",
+        "Min 3: 30 Mountain Climbers",
         "Min 4: 30 Air Punches"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
@@ -8084,9 +8084,9 @@
       "batch": 2,
       "focusBucket": "Cardio Dominant",
       "moves": [
-        "Station 1: Jumping Jacks (20s work / 10s rest)",
+        "Station 1: Power Jumping Jacks (20s work / 10s rest)",
         "Station 2: Air Punches (20s work / 10s rest)",
-        "Station 3: Inchworm Walkouts (20s work / 10s rest)",
+        "Station 3: Mountain Climbers (20s work / 10s rest)",
         "Station 4: High Knees (20s work / 10s rest)"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
@@ -8195,8 +8195,8 @@
       "focusBucket": "Cardio Dominant",
       "moves": [
         "Min 1: 14 Alternating DB Snatches",
-        "Min 2: 30 Skater Hops",
-        "Min 3: 30 Butt Kicks",
+        "Min 2: Power Jumping Jacks",
+        "Min 3: High Knees",
         "Min 4: 30 Plank Shoulder Taps"
       ],
       "optional": "High-output pour. Swap jumps for fast low-impact reps or scale down DB/KB load to hold clean mechanics.",
@@ -8250,10 +8250,10 @@
       "batch": 2,
       "focusBucket": "Mobility & Core",
       "moves": [
-        "10 World's Greatest Stretch (L&R)",
-        "10 Hip CARs Circles (L&R)",
+        "10 Reverse Lunges (L&R)",
+        "10 Standing Hip Abductions (L&R)",
         "10 Dead Bugs",
-        "10 Cat-Cow Thoracic"
+        "10 Glute Bridges"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
       "optionalTh": "ทำได้โดยไม่ใช้อุปกรณ์ หากต้องการเพิ่มความท้าทายสามารถถือดัมเบล/เคตเทิลเบลเบาๆ หรือทำจังหวะช้า 3 วินาทีได้",
@@ -8306,7 +8306,7 @@
         "Min 1: 6 KB Windmills (L&R)",
         "Min 2: 6 Half Turkish Get-Ups (L&R)",
         "Min 3: 30s Forearm Plank",
-        "Min 4: 30s Thread the Needle (L&R)"
+        "Min 4: Band Pull-Aparts"
       ],
       "optional": "Aim for 15–20s rest each minute. Trim 2 reps per round if you're working past the 45-second mark.",
       "optionalTh": "ตั้งเป้าให้เหลือเวลาพัก 15–20 วินาทีต่อนาที หากทำเกิน 45 วินาทีให้ลดจำนวนครั้งลง 2 ครั้งต่อรอบ",
@@ -8359,9 +8359,9 @@
       "batch": 2,
       "focusBucket": "Mobility & Core",
       "moves": [
-        "Min 1: 12 Bootstrappers Squat",
-        "Min 2: 12 Ankle Rockers / Cossack Shift",
-        "Min 3: 35s Supine Spinal Twist (L&R)",
+        "Min 1: Good Mornings",
+        "Min 2: Reverse Lunges (L&R)",
+        "Min 3: Dead Bugs",
         "Min 4: 12 Glute Bridges"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
@@ -8415,7 +8415,7 @@
         "8 Half Turkish Get-Ups (L&R)",
         "10 Side Plank Hip Lifts (L&R)",
         "10 Leg Drop + Hip Raises",
-        "30s Cobra Rib Breath"
+        "30s Forearm Plank"
       ],
       "optional": "Pace for steady rounds rather than an early sprint. Use lighter weights or bodyweight swaps to keep moving.",
       "optionalTh": "คุมจังหวะให้ทำได้ต่อเนื่องสม่ำเสมอแทนการเร่งช่วงแรก สามารถลดน้ำหนักหรือใช้บอดี้เวตสลับได้",
@@ -8469,9 +8469,9 @@
       "focusBucket": "Mobility & Core",
       "moves": [
         "Min 1: 10 Scapular Pushups",
-        "Min 2: 30s Child's Pose Side Reach (L&R)",
+        "Min 2: Side Plank Hip Lifts (L&R)",
         "Min 3: 10 Dead Bugs",
-        "Min 4: 30s Box Breathing Reset"
+        "Min 4: Forearm Plank"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
       "optionalTh": "ทำได้โดยไม่ใช้อุปกรณ์ หากต้องการเพิ่มความท้าทายสามารถถือดัมเบล/เคตเทิลเบลเบาๆ หรือทำจังหวะช้า 3 วินาทีได้",
@@ -8523,9 +8523,9 @@
       "batch": 2,
       "focusBucket": "Mobility & Core",
       "moves": [
-        "Min 1: 12 KB Halos (L&R)",
-        "Min 2: 35s Couch Hip Flexor Stretch (L&R)",
-        "Min 3: 35s Figure-4 Stretch (L&R)",
+        "Min 1: Single-Arm DB Rows (L&R)",
+        "Min 2: Reverse Lunges (L&R)",
+        "12 Glute Bridges",
         "Min 4: 35s Forearm Plank"
       ],
       "optional": "Beginner-friendly. Drop the weight to bodyweight or cut 2–3 reps per move whenever form starts to slip.",
@@ -8880,7 +8880,7 @@
         "Min 1: 10 Dead Bugs",
         "Min 2: 30s Forearm Plank",
         "Min 3: 10 Glute Bridges",
-        "Min 4: 30s Cobra Rib Breath"
+        "Min 4: 10 Side Plank Hip Lifts (L&R)"
       ],
       "optional": "Zero-equipment friendly. Add light dumbbells or a kettlebell if you want extra resistance, or slow the tempo to 3s.",
       "optionalTh": "ทำได้โดยไม่ใช้อุปกรณ์ หากต้องการเพิ่มความท้าทายสามารถถือดัมเบล/เคตเทิลเบลเบาๆ หรือทำจังหวะช้า 3 วินาทีได้",
@@ -9690,9 +9690,9 @@
       "focusBucket": "Medium Upper Body",
       "moves": [
         "12 Split Stance Row to High Row (L&R)",
-        "12 Y-T-W Raises",
-        "35s Thread the Needle (L&R)",
-        "35s Box Breathing Reset"
+        "12 Bent-Over DB Rows",
+        "35s Band Pull-Aparts",
+        "35s Forearm Plank"
       ],
       "optional": "Beginner-friendly. Drop the weight to bodyweight or cut 2–3 reps per move whenever form starts to slip.",
       "optionalTh": "เหมาะสำหรับมือใหม่ สามารถลดเป็นบอดี้เวตหรือลดจำนวนครั้งลง 2–3 ครั้งต่อท่าได้หากเริ่มคุมฟอร์มยาก",
@@ -9745,7 +9745,7 @@
         "Min 1: 8 Rotational Thrusters (L&R)",
         "Min 2: 14 Split Stance Row to High Row (L&R)",
         "Min 3: 14 Burpees",
-        "Min 4: 30 Skater Hops"
+        "Min 4: Power Jumping Jacks"
       ],
       "optional": "High-output pour. Swap jumps for fast low-impact reps or scale down DB/KB load to hold clean mechanics.",
       "optionalTh": "โปรแกรมความเข้มข้นสูง สามารถปรับท่ากระโดดเป็นแบบไร้แรงกระแทก หรือลดน้ำหนักดัมเบล/เคตเทิลเบลเพื่อรักษาฟอร์มได้",
@@ -9801,7 +9801,7 @@
       "moves": [
         "20 Air Punches",
         "15 Fast Air Squats",
-        "20 Butt Kicks",
+        "20 High Knees",
         "12 Mountain Climbers"
       ],
       "optional": "Zero-equipment friendly. Step back on mountain climbers to keep impact low and breathing steady.",
@@ -9855,9 +9855,9 @@
       "batch": 2,
       "focusBucket": "Cardio Dominant",
       "moves": [
-        "Min 1: 30s Jumping Jacks",
+        "Min 1: Power Jumping Jacks",
         "Min 2: 30s Air Punches",
-        "Min 3: 10 Inchworm Walkouts",
+        "Min 3: Push-ups",
         "Min 4: 30s High Knees"
       ],
       "optional": "Step-out jacks and brisk air punches keep this 100% condo-friendly with built-in 30s recovery.",
@@ -9911,8 +9911,8 @@
       "focusBucket": "Cardio Dominant",
       "moves": [
         "Station 1: Fast Air Squats (20s work / 10s rest)",
-        "Station 2: Skater Hops (20s work / 10s rest)",
-        "Station 3: Butt Kicks (20s work / 10s rest)",
+        "Station 2: High Knees (20s work / 10s rest)",
+        "Station 3: Mountain Climbers (20s work / 10s rest)",
         "Station 4: Plank Shoulder Taps (20s work / 10s rest)"
       ],
       "optional": "Swap skater hops for side-to-side curtsy steps whenever you want a quieter, zero-jump tempo.",
@@ -9971,7 +9971,7 @@
       "moves": [
         "20 KB Swings",
         "20 Alternating Reverse Lunges",
-        "30 Jumping Jacks",
+        "30 Power Jumping Jacks",
         "20 Mountain Climbers"
       ],
       "optional": "3 rounds for time. Swap KB Swings with DB Swings or Glute Bridges to match your gear.",
@@ -10008,8 +10008,8 @@
       "focusBucket": "Cardio Dominant",
       "moves": [
         "20 Air Punches",
-        "10 Bootstrappers Squat",
-        "20 Butt Kicks",
+        "10 Good Mornings",
+        "20 High Knees",
         "10 Dead Bugs"
       ],
       "optional": "Zero-jump recovery cardio. Move at a conversational pace so you finish energized, not drained.",
@@ -10062,7 +10062,7 @@
       "batch": 2,
       "focusBucket": "Cardio Dominant",
       "moves": [
-        "30 Jumping Jacks",
+        "30 Power Jumping Jacks",
         "15 Goblet Squats",
         "15 Bent-Over DB Rows",
         "30 High Knees"
@@ -10100,10 +10100,10 @@
       "batch": 2,
       "focusBucket": "Medium Upper Body",
       "moves": [
-        "10 Push-ups",
-        "12 Y-T-W Raises",
+        "12 Push-ups",
+        "15 Goblet Squats",
         "16 Plank Shoulder Taps",
-        "10 Scapular Pushups"
+        "12 Glute Bridges"
       ],
       "optional": "100% bodyweight upper-body pour. Drop knees on push-ups whenever form starts to dip.",
       "optionalTh": "โปรแกรมช่วงบนบอดี้เวต 100% สามารถวางเข่าขณะวิดพื้นได้ทันทีหากเริ่มคุมฟอร์มยาก",
@@ -10159,7 +10159,7 @@
         "Station 1: Push-ups (20s work / 10s rest)",
         "Station 2: Air Punches (20s work / 10s rest)",
         "Station 3: Plank Shoulder Taps (20s work / 10s rest)",
-        "Station 4: Y-T-W Raises (20s work / 10s rest)"
+        "Station 4: Mountain Climbers (20s work / 10s rest)"
       ],
       "optional": "Zero-equipment upper-body Tabata. Use incline push-ups on a bench or couch to scale easily.",
       "optionalTh": "ทาบาตะช่วงบนแบบไม่ใช้อุปกรณ์ สามารถวางมือบนโซฟาหรือม้านั่งเพื่อปรับระดับความง่ายได้",
@@ -10216,10 +10216,10 @@
       "batch": 2,
       "focusBucket": "Medium Upper Body",
       "moves": [
-        "Min 1: 10 Scapular Pushups",
-        "Min 2: 12 Y-T-W Raises",
-        "Min 3: 8 Inchworm Walkouts",
-        "Min 4: 30s Forearm Plank"
+        "Min 1: 10 Push-ups",
+        "Min 2: 30s Forearm Plank",
+        "Min 3: 12 Dead Bugs",
+        "Min 4: 10 Glute Bridges"
       ],
       "optional": "Gentle desk-relief upper body. Move slowly and squeeze your shoulder blades on every rep.",
       "optionalTh": "คลายเมื่อยช่วงบนจากการนั่งทำงาน ขยับช้าๆ และเน้นบีบสะบักในทุกครั้ง",
@@ -10367,7 +10367,7 @@
       "moves": [
         "Min 1: 10 4s Tempo Pushups",
         "Min 2: 20 Plank Shoulder Taps",
-        "Min 3: 10 Inchworm Walkouts"
+        "Min 3: 12 Mountain Climbers"
       ],
       "optional": "Zero-equipment strength EMOM. Drop knees on tempo push-ups if you can't hold the full 4-second lower.",
       "optionalTh": "EMOM ช่วงบนไม่ใช้อุปกรณ์ วางเข่าขณะวิดพื้นจังหวะช้าได้หากคุมเวลาลง 4 วินาทีไม่ไหว",
@@ -10569,10 +10569,10 @@
       "batch": 2,
       "focusBucket": "Medium Lower Body",
       "moves": [
-        "Min 1: 10 Bootstrappers Squat",
+        "Min 1: Good Mornings",
         "Min 2: 12 Glute Bridges",
-        "Min 3: 10 Hip CARs Circles (L&R)",
-        "Min 4: 10 Ankle Rockers / Cossack Shift"
+        "10 Standing Hip Abductions (L&R)",
+        "Min 4: Reverse Lunges (L&R)"
       ],
       "optional": "Zero-equipment & beginner friendly. Move slowly through full range of motion to unlock tight hips and ankles.",
       "optionalTh": "เหมาะสำหรับมือใหม่และไม่ใช้อุปกรณ์ ขยับช้าๆ เต็มช่วงการเคลื่อนไหวเพื่อคลายสะโพกและข้อเท้าที่ตึง",
@@ -10628,7 +10628,7 @@
         "Station 1: Jump Squats (20s work / 10s rest)",
         "Station 2: Reverse Lunges (L&R) (20s work / 10s rest)",
         "Station 3: Fast Air Squats (20s work / 10s rest)",
-        "Station 4: Butt Kicks (20s work / 10s rest)"
+        "Station 4: High Knees (20s work / 10s rest)"
       ],
       "optional": "Zero-equipment friendly. Swap jump squats to fast air squats anytime if knees feel fatigued.",
       "optionalTh": "ทำได้โดยไม่ใช้อุปกรณ์ สามารถเปลี่ยนสควอทกระโดดเป็นสควอทเร็วได้ทุกเมื่อหากเริ่มล้าเข่า",
@@ -10739,7 +10739,7 @@
       "moves": [
         "14 RDL-to-Drop-Squats",
         "12 Single-Leg RDLs (L&R)",
-        "16 Skater Hops",
+        "16 Jump Squats",
         "14 Bulgarian Split Squats (L&R)"
       ],
       "optional": "Zero-equipment capable athletic leg pour. Add dumbbells on RDLs and split squats for an extra challenge.",
