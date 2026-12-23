@@ -9,6 +9,7 @@ function getItemTags(item) {
 
 function getRecipeTargetAreas(w) {
   if (!w) return ['full'];
+  if (Array.isArray(w.targetAreas) && w.targetAreas.length) return w.targetAreas;
   var fb = String(w.focusBucket || '').toLowerCase();
   var m = String(w.muscles || '').toLowerCase();
   var sig = fb + '|' + m;
@@ -469,6 +470,11 @@ function isSessionClockActive() {
   return (state.timerRunning && !state.timerPaused) || state.prepRemaining > 0;
 }
 
+// The screen also stays awake while "Ready for Main Pour" is waiting, capped so an abandoned phone can sleep.
+function shouldHoldWakeLock() {
+  return isSessionClockActive() || (!!state.mainReady && Date.now() < state.mainReady.holdUntil);
+}
+
 function isKeepAwakeActive() {
   return !!state.wakeLockSentinel || !!(wakeVideoEl && !wakeVideoEl.paused);
 }
@@ -588,7 +594,7 @@ function requestScreenWakeLock() {
       wakeLockPending = true;
       navigator.wakeLock.request('screen').then(function (sentinel) {
         wakeLockPending = false;
-        if (!state.wakeLockWanted || !isSessionClockActive()) {
+        if (!state.wakeLockWanted || !shouldHoldWakeLock()) {
           try { sentinel.release().catch(function () {}); } catch (e) {}
           return;
         }
@@ -600,10 +606,10 @@ function requestScreenWakeLock() {
             if (state.wakeLockSentinel === sentinel) {
               state.wakeLockSentinel = null;
             }
-            if (state.wakeLockWanted && isSessionClockActive()) {
+            if (state.wakeLockWanted && shouldHoldWakeLock()) {
               if (document.visibilityState === 'visible') {
                 setTimeout(function () {
-                  if (state.wakeLockWanted && isSessionClockActive()) {
+                  if (state.wakeLockWanted && shouldHoldWakeLock()) {
                     requestScreenWakeLock();
                   }
                 }, 150);
@@ -615,7 +621,7 @@ function requestScreenWakeLock() {
         }
       }).catch(function () {
         wakeLockPending = false;
-        if (state.wakeLockWanted && isSessionClockActive()) {
+        if (state.wakeLockWanted && shouldHoldWakeLock()) {
           startSilentWakeVideo();
         } else {
           updateWakeLockBadgeUI(false);
@@ -700,18 +706,71 @@ function getCheckedMap(workoutId) {
   return state.checkedMap[workoutId];
 }
 
-function getSelectedOpt(w) {
-  if (!w.formatOptions || !w.formatOptions.length) return null;
+function getSelectedOptIndex(w) {
+  if (w && w.mode === 'TABATA' && !w.isPhase) {
+    var t = state.selectedFormatOpt[w.id];
+    return (typeof t === 'number' && t >= 0 && t < 4) ? t : (w.custom ? w.blocks - 1 : 1); // default: 2 Blocks
+  }
+  if (!w || !w.formatOptions || !w.formatOptions.length) return -1;
   var idx = state.selectedFormatOpt[w.id];
-  if (typeof idx !== 'number' || !w.formatOptions[idx]) idx = 1;
-  return w.formatOptions[idx] || w.formatOptions[0];
+  if (typeof idx === 'number' && w.formatOptions[idx]) return idx;
+  var targetMins = w.defaultTargetMins || w.minTime;
+  for (var i = 0; i < w.formatOptions.length; i++) {
+    if (w.formatOptions[i].mins === targetMins) return i;
+  }
+  return w.formatOptions[1] ? 1 : 0;
+}
+
+function getSelectedOpt(w) {
+  var idx = getSelectedOptIndex(w);
+  if (w && w.mode === 'TABATA' && !w.isPhase) return { rounds: idx + 1, brackets: (idx + 1) * 8 };
+  return idx >= 0 ? w.formatOptions[idx] : null;
 }
 
 function getTargetDurationSeconds(w) {
   if (w && w.isPhase) return w.totalSeconds;
+  if (w.mode === 'TABATA') return getTabataTotalSeconds(w, getSelectedOptIndex(w) + 1);
+  if (w.mode === 'EMOM') return getEmomTotalSeconds(w, getSelectedOpt(w));
   var opt = getSelectedOpt(w);
   if (opt && opt.mins) return opt.mins * 60;
   return (w.defaultTargetMins || w.minTime || 20) * 60;
+}
+
+function getTabataSettings(w) {
+  if (w && w.custom) return window.bbTabata(w);
+  return {
+    workSec: Number(state.tabataWorkSec || w.workSec) || 20,
+    restSec: Number(state.tabataRestSec || w.restSec) || 10,
+    blockRestSec: Number(state.tabataBlockRestSec || w.restBetweenRoundsSec) || 60,
+    perBlock: Number(w.bracketsPerRound) || 8
+  };
+}
+
+function getTabataTotalSeconds(w, blocks) {
+  var c = getTabataSettings(w);
+  return blocks * c.perBlock * (c.workSec + c.restSec) + Math.max(0, blocks - 1) * c.blockRestSec;
+}
+
+function getEmomSettings(w) {
+  var n = w.moves.length;
+  return {
+    workMins: Number(w.roundWorkMins) || (n === 2 ? 8 : (n === 3 ? 6 : Math.max(1, n))),
+    restSec: w.custom ? w.restBetweenRoundsSec : (Number(w.restBetweenRoundsSec) || 60)
+  };
+}
+
+function getEmomRounds(w, opt) {
+  var c = getEmomSettings(w);
+  if (opt && opt.rounds) return opt.rounds;
+  if (opt && opt.workMins) return Math.max(1, Math.round(opt.workMins / c.workMins));
+  var mins = (opt && opt.mins) || w.defaultTargetMins || w.minTime || 20;
+  return Math.max(1, Math.round((mins * 60 + c.restSec) / (c.workMins * 60 + c.restSec)));
+}
+
+function getEmomTotalSeconds(w, opt) {
+  var c = getEmomSettings(w);
+  var r = getEmomRounds(w, opt);
+  return r * c.workMins * 60 + (r - 1) * c.restSec;
 }
 
 // =====================================================================
@@ -796,6 +855,8 @@ function getPhaseRecKey(w) {
 }
 
 function getBestPhaseBlockId(type, w) {
+  var planPhaseId = (typeof getPlanDayPhaseId === 'function') ? getPlanDayPhaseId(type) : '';
+  if (planPhaseId) return planPhaseId;
   var recs = PHASE_DATA && PHASE_DATA.smartRecommendations;
   var rec = recs && recs[getPhaseRecKey(w)];
   return rec && rec[type] ? rec[type] : '';
@@ -805,8 +866,94 @@ function isPhaseActive() {
   return state.sessionPhase !== 'main' && !!state.phaseWorkout;
 }
 
+// =====================================================================
+// MANUAL START GATE: warm-up done -> "Ready for Main Pour" -> user starts the clock.
+// state.mainReady is runtime-only (never written to localStorage or backups).
+// =====================================================================
+Object.assign(I18N.en, {
+  ready_main_kicker: 'Warm-Up Complete',
+  ready_main_title: 'Ready for Main Pour',
+  ready_main_hint: 'Review your moves. The clock starts when you tap.',
+  ready_main_toast: 'Warm-up done. Start the main pour when you are ready.',
+  start_main_pour: 'Start Main Pour',
+  phase_skip_main: 'Skip Warm-Up → Review Main Pour'
+});
+Object.assign(I18N.th, {
+  ready_main_kicker: 'วอร์มอัพเสร็จแล้ว',
+  ready_main_title: 'พร้อมสำหรับเมนูหลัก',
+  ready_main_hint: 'ทบทวนท่าก่อน นาฬิกาจะเริ่มเมื่อคุณกดปุ่ม',
+  ready_main_toast: 'วอร์มอัพเสร็จแล้ว พร้อมเมื่อไหร่ค่อยเริ่มเมนูหลัก',
+  start_main_pour: 'เริ่มเมนูหลัก',
+  phase_skip_main: 'ข้ามวอร์มอัพ → ดูเมนูหลัก'
+});
+
+var READY_WAKE_HOLD_MS = 5 * 60 * 1000;
+var readyWakeTimer = null;
+
+function armMainReady(workoutId) {
+  clearMainReady();
+  state.mainReady = { id: workoutId, holdUntil: Date.now() + READY_WAKE_HOLD_MS };
+  readyWakeTimer = setTimeout(function () {
+    readyWakeTimer = null;
+    if (!isSessionClockActive()) releaseScreenWakeLock();
+  }, READY_WAKE_HOLD_MS);
+}
+
+function clearMainReady() {
+  if (readyWakeTimer) {
+    clearTimeout(readyWakeTimer);
+    readyWakeTimer = null;
+  }
+  if (!state.mainReady) return;
+  state.mainReady = null;
+  if (!isSessionClockActive()) releaseScreenWakeLock();
+  updateMainReadyUI();
+}
+
+// Panel + bottom START label. Safe to call on any re-render (language, format pick, restart).
+function updateMainReadyUI() {
+  var panel = document.getElementById('main-ready-panel');
+  if (!panel) return;
+  var w = getActiveWorkout();
+  // A different recipe is on screen: the gate no longer applies.
+  if (state.mainReady && w && !w.isPhase && w.id !== state.mainReady.id) {
+    clearMainReady();
+    return;
+  }
+  var ready = !!(state.mainReady && w && !w.isPhase);
+  var dict = I18N[state.lang] || I18N.en;
+
+  // Swap the data-i18n key (not just the text) so applyStaticTranslations() keeps the right label.
+  var label = document.querySelector('#btn-start-main span[data-i18n]');
+  if (label) {
+    var key = ready ? 'start_main_pour' : 'start_short';
+    label.setAttribute('data-i18n', key);
+    label.textContent = dict[key];
+  }
+  updatePhaseButtonsUI();
+  panel.style.display = ready ? 'block' : 'none';
+  if (!ready) return;
+
+  var mins = state.lang === 'th' ? ' นาที' : ' min';
+  var length = w.mode === 'FOR TIME'
+    ? (state.lang === 'th' ? 'ขั้นต่ำ ' : 'Min ') + w.minTime + mins
+    : formatMMSS(getTargetDurationSeconds(w));
+  document.getElementById('main-ready-summary').textContent = w.mode + ' • ' + length;
+  document.getElementById('main-ready-format').textContent = document.getElementById('checklist-banner').textContent;
+
+  var list = document.getElementById('main-ready-moves');
+  list.innerHTML = '';
+  for (var i = 0; i < w.moves.length; i++) {
+    var li = document.createElement('li');
+    li.textContent = trDynamicText(w.moves[i]);
+    list.appendChild(li);
+  }
+  if (shouldHoldWakeLock()) requestScreenWakeLock();
+}
+
 // Leaves any warm-up / cool-down screen (stops its clock) and goes back to normal recipe mode.
 function clearPhaseState() {
+  clearMainReady();
   var wasPhase = isPhaseActive();
   if (wasPhase && (state.timerRunning || state.prepRemaining > 0)) stopAllTimers();
   state.sessionPhase = 'main';
@@ -909,7 +1056,8 @@ function updatePhaseButtonsUI() {
   var st = document.getElementById('btn-start-main');
   if (!wu || !st) return;
   var w = getActiveWorkout();
-  var show = !!PHASE_DATA && !(w && w.isPhase);
+  // Already warmed up: hide the warm-up button while the main pour is waiting.
+  var show = !!PHASE_DATA && !(w && w.isPhase) && !state.mainReady;
   wu.style.display = show ? '' : 'none';
   if (show) st.classList.remove('col-span-2'); else st.classList.add('col-span-2');
 }
@@ -917,6 +1065,7 @@ function updatePhaseButtonsUI() {
 function enterPhase(block, opts) {
   opts = opts || {};
   if (!block) return;
+  clearMainReady();
   stopAllTimers();
   var pw = buildPhaseWorkout(block);
   state.phaseWorkout = pw;
@@ -943,10 +1092,17 @@ function completePhase() {
   if (phase === 'warmup') {
     var idx = pending ? resolveWorkoutIndex(pending.id, pending.idx) : -1;
     if (idx >= 0) {
+      // Manual start gate: show the main pour and wait. No clock starts here.
       state.activeIndex = idx;
+      armMainReady(WORKOUTS[idx].id);
       renderActiveWorkoutCard(false);
-      showToast(dict.phase_wu_done);
-      startSessionWithPrep();
+      showToast(dict.ready_main_toast);
+      var panel = document.getElementById('main-ready-panel');
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Delayed: the re-render just suspended audio, and a tone scheduled now would freeze with it.
+      setTimeout(function () {
+        if (state.mainReady) playCelebrationChime();
+      }, 200);
     } else {
       renderActiveWorkoutCard(false);
       showToast(dict.phase_wu_done);
@@ -995,14 +1151,30 @@ function renderPhasePicker() {
   if (!kicker || !title || !sub || !body) return;
 
   if (mode === 'cooldown-prompt') {
+    var nextFin = (typeof getPendingPlanFinisher === 'function') ? getPendingPlanFinisher() : null;
+    var hasCd = !!(PHASE_DATA && getPhaseBlocks('cooldown').length);
     kicker.textContent = dict.cd_prompt_kicker;
-    title.textContent = dict.cd_prompt_title;
-    sub.textContent = dict.cd_prompt_sub;
-    body.innerHTML =
-      '<button type="button" onclick="window.bbAction(\'cooldown-yes\', this)" data-action="cooldown-yes" class="w-full py-3.5 px-4 rounded-2xl bg-mustard retro-border text-nocturnal font-display font-black text-base tracking-wide retro-shadow-sm retro-btn">' +
-        mgEsc(dict.cd_btn) + '</button>' +
-      '<button type="button" onclick="window.bbAction(\'cooldown-skip\', this)" data-action="cooldown-skip" class="w-full py-3 px-4 rounded-2xl bg-nocturnal retro-border text-cream font-display font-black text-sm tracking-wide retro-shadow-sm retro-btn hover:border-mustard hover:text-mustard">' +
-        mgEsc(dict.cd_skip_btn) + '</button>';
+    if (nextFin) {
+      title.textContent = dict.plans_finisher_prompt_title;
+      sub.textContent = dict.plans_finisher_prompt_sub.replace('{name}', nextFin.recipe.name);
+      body.innerHTML =
+        '<button type="button" onclick="window.bbAction(\'plan-proceed-finisher\', this)" data-action="plan-proceed-finisher" class="w-full py-3.5 px-4 rounded-2xl bg-mustard retro-border text-nocturnal font-display font-black text-base tracking-wide retro-shadow-sm retro-btn">⚡ ' +
+          mgEsc(dict.plans_proceed_finisher.replace('{name}', nextFin.recipe.name)) + '</button>' +
+        (hasCd
+          ? '<button type="button" onclick="window.bbAction(\'cooldown-yes\', this)" data-action="cooldown-yes" class="w-full py-3 px-4 rounded-2xl bg-mahogany retro-border text-cream font-display font-black text-sm tracking-wide retro-shadow-sm retro-btn hover:border-mustard hover:text-mustard">' +
+              mgEsc(dict.cd_btn) + '</button>'
+          : '') +
+        '<button type="button" onclick="window.bbAction(\'cooldown-skip\', this)" data-action="cooldown-skip" class="w-full py-3 px-4 rounded-2xl bg-nocturnal retro-border text-cream font-display font-black text-sm tracking-wide retro-shadow-sm retro-btn hover:border-mustard hover:text-mustard">' +
+          mgEsc(dict.cd_skip_btn) + '</button>';
+    } else {
+      title.textContent = dict.cd_prompt_title;
+      sub.textContent = dict.cd_prompt_sub;
+      body.innerHTML =
+        '<button type="button" onclick="window.bbAction(\'cooldown-yes\', this)" data-action="cooldown-yes" class="w-full py-3.5 px-4 rounded-2xl bg-mustard retro-border text-nocturnal font-display font-black text-base tracking-wide retro-shadow-sm retro-btn">' +
+          mgEsc(dict.cd_btn) + '</button>' +
+        '<button type="button" onclick="window.bbAction(\'cooldown-skip\', this)" data-action="cooldown-skip" class="w-full py-3 px-4 rounded-2xl bg-nocturnal retro-border text-cream font-display font-black text-sm tracking-wide retro-shadow-sm retro-btn hover:border-mustard hover:text-mustard">' +
+          mgEsc(dict.cd_skip_btn) + '</button>';
+    }
     return;
   }
 
@@ -1078,7 +1250,7 @@ function renderChecklist(w) {
     if (isDone) doneCount++;
 
     var cleanEnglishKeyword = rawMove
-      .replace(/^\d+(-\d+)*\s+/, '')
+      .replace(/^(\d+s|\d+(-\d+)*)\s+/, '')
       .replace(/^(Station \d+|Odd Min|Even Min|Min \d+):\s*/i, '')
       .replace(/\(.*?\)/g, '')
       .split(' or ')[0]
@@ -1127,6 +1299,107 @@ function renderChecklist(w) {
       : (doneCount + ' / ' + w.moves.length + ' done');
 }
 
+function getTabataTickState(w, elapsed) {
+  var cfg = getTabataSettings(w);
+  var workSec = cfg.workSec;
+  var bracketLen = workSec + cfg.restSec;
+  var bracketsPerRound = cfg.perBlock;
+  var totalRounds = getSelectedOptIndex(w) + 1;
+  var totalBrackets = totalRounds * bracketsPerRound;
+  var roundRestSec = cfg.blockRestSec;
+  var workRoundSec = bracketsPerRound * bracketLen;
+  var cycleSec = workRoundSec + roundRestSec;
+
+  var roundIdx = roundRestSec > 0
+    ? Math.min(totalRounds - 1, Math.floor(elapsed / cycleSec))
+    : Math.min(totalRounds - 1, Math.floor(elapsed / workRoundSec));
+  var secInCycle = roundRestSec > 0 ? (elapsed - roundIdx * cycleSec) : (elapsed - roundIdx * workRoundSec);
+
+  if (roundRestSec > 0 && roundIdx < totalRounds - 1 && secInCycle >= workRoundSec) {
+    return {
+      phase: 'round-rest',
+      roundNum: roundIdx + 1,
+      nextRoundNum: roundIdx + 2,
+      totalRounds: totalRounds,
+      secInRoundRest: secInCycle - workRoundSec,
+      rem: cycleSec - secInCycle,
+      roundRestSec: roundRestSec,
+      workSec: workSec,
+      bracketLen: bracketLen,
+      totalBrackets: totalBrackets,
+      completedBrackets: (roundIdx + 1) * bracketsPerRound
+    };
+  }
+
+  var clampedWork = Math.min(workRoundSec - 1, Math.max(0, secInCycle));
+  var bracketInRound = Math.floor(clampedWork / bracketLen);
+  var secInBracket = clampedWork % bracketLen;
+  var isWork = secInBracket < workSec;
+  return {
+    phase: isWork ? 'work' : 'rest',
+    roundNum: roundIdx + 1,
+    totalRounds: totalRounds,
+    bracketInRound: bracketInRound + 1,
+    bracketsPerRound: bracketsPerRound,
+    globalBracket: Math.min(totalBrackets, roundIdx * bracketsPerRound + bracketInRound + 1),
+    totalBrackets: totalBrackets,
+    secInBracket: secInBracket,
+    rem: isWork ? (workSec - secInBracket) : (bracketLen - secInBracket),
+    stationIdx: bracketInRound % Math.max(1, w.moves.length),
+    workSec: workSec,
+    bracketLen: bracketLen,
+    completedBrackets: roundIdx * bracketsPerRound + bracketInRound + (secInBracket >= workSec ? 1 : 0)
+  };
+}
+
+function getEmomTickState(w, elapsed) {
+  var opt = getSelectedOpt(w);
+  var cfg = getEmomSettings(w);
+  var roundWorkMins = cfg.workMins;
+  var roundRestSec = cfg.restSec;
+  var workRoundSec = roundWorkMins * 60;
+  var cycleSec = workRoundSec + roundRestSec;
+  var totalRounds = getEmomRounds(w, opt);
+  var totalWorkMins = totalRounds * roundWorkMins;
+
+  var roundIdx = roundRestSec > 0
+    ? Math.min(totalRounds - 1, Math.floor(elapsed / cycleSec))
+    : Math.min(totalRounds - 1, Math.floor(elapsed / workRoundSec));
+  var secInCycle = roundRestSec > 0 ? (elapsed - roundIdx * cycleSec) : (elapsed - roundIdx * workRoundSec);
+
+  if (roundRestSec > 0 && roundIdx < totalRounds - 1 && secInCycle >= workRoundSec) {
+    return {
+      phase: 'round-rest',
+      roundNum: roundIdx + 1,
+      nextRoundNum: roundIdx + 2,
+      totalRounds: totalRounds,
+      secInRoundRest: secInCycle - workRoundSec,
+      rem: cycleSec - secInCycle,
+      roundRestSec: roundRestSec,
+      totalWorkMins: totalWorkMins,
+      completedWorkMins: (roundIdx + 1) * roundWorkMins
+    };
+  }
+
+  var clampedWork = Math.min(workRoundSec - 1, Math.max(0, secInCycle));
+  var minInRound = Math.floor(clampedWork / 60);
+  var secInMin = clampedWork % 60;
+  var globalWorkMin = Math.min(totalWorkMins, roundIdx * roundWorkMins + minInRound + 1);
+  return {
+    phase: 'work',
+    roundNum: roundIdx + 1,
+    totalRounds: totalRounds,
+    minInRound: minInRound + 1,
+    roundWorkMins: roundWorkMins,
+    globalWorkMin: globalWorkMin,
+    totalWorkMins: totalWorkMins,
+    secInMin: secInMin,
+    rem: 60 - secInMin,
+    stationIdx: minInRound % Math.max(1, w.moves.length),
+    completedWorkMins: roundIdx * roundWorkMins + minInRound + (secInMin > 0 ? 1 : 0)
+  };
+}
+
 function updateLiveIntervalCue(w) {
   var bar = document.getElementById('live-interval-bar');
   var lbl = document.getElementById('live-interval-label');
@@ -1153,35 +1426,101 @@ function updateLiveIntervalCue(w) {
 
   if (w.mode === 'EMOM') {
     bar.style.display = 'flex';
-    var totalMins = Math.max(1, Math.round(getTargetDurationSeconds(w) / 60));
-    var curMin = Math.min(totalMins, Math.floor(state.elapsedSeconds / 60) + 1);
-    var secInMin = state.elapsedSeconds % 60;
-    var stationMove = trDynamicText(w.moves[(curMin - 1) % w.moves.length]);
-    lbl.textContent = state.lang === 'th'
-      ? ('นาทีที่ ' + curMin + ' จาก ' + totalMins + ' • เหลือ ' + (60 - secInMin) + ' วิ')
-      : ('Minute ' + curMin + ' of ' + totalMins + ' • ' + (60 - secInMin) + 's left');
-    val.textContent = stationMove;
+    var em = getEmomTickState(w, state.elapsedSeconds);
+    var isBlock = w.moves.length === 2;
+    if (em.phase === 'round-rest') {
+      lbl.textContent = state.lang === 'th'
+        ? ('พักระหว่าง' + (isBlock ? 'บล็อก' : 'รอบ') + ' • เหลือ ' + em.rem + ' วิ')
+        : ((isBlock ? 'BLOCK REST' : 'ROUND REST') + ' • ' + em.rem + 's left');
+      val.textContent = state.lang === 'th'
+        ? ('พัก ' + em.roundRestSec + ' วิ ก่อนเริ่ม' + (isBlock ? 'บล็อกที่ ' : 'รอบที่ ') + em.nextRoundNum + '/' + em.totalRounds)
+        : ('Rest ' + em.roundRestSec + 's before ' + (isBlock ? 'Block ' : 'Round ') + em.nextRoundNum + '/' + em.totalRounds);
+    } else {
+      lbl.textContent = state.lang === 'th'
+        ? ((isBlock ? 'บล็อก ' : 'รอบ ') + em.roundNum + '/' + em.totalRounds + ' • นาที ' + em.minInRound + '/' + em.roundWorkMins + ' • เหลือ ' + em.rem + ' วิ')
+        : ((isBlock ? 'Block ' : 'Round ') + em.roundNum + '/' + em.totalRounds + ' • Min ' + em.minInRound + '/' + em.roundWorkMins + ' • ' + em.rem + 's left');
+      val.textContent = trDynamicText(w.moves[em.stationIdx]);
+    }
     return;
   }
 
   if (w.mode === 'TABATA') {
     bar.style.display = 'flex';
-    var opt = getSelectedOpt(w);
-    var totalBrackets = (opt && opt.brackets) ? opt.brackets : 16;
-    var bracketLen = 45;
-    var curBracket = Math.min(totalBrackets, Math.floor(state.elapsedSeconds / bracketLen) + 1);
-    var secInBracket = state.elapsedSeconds % bracketLen;
-    var isWork = secInBracket < 30;
-    var phaseRem = isWork ? (30 - secInBracket) : (45 - secInBracket);
-    var stationIdx = (curBracket - 1) % w.moves.length;
-    lbl.textContent = state.lang === 'th'
-      ? ('ช่วงที่ ' + curBracket + '/' + totalBrackets + ' • ' + (isWork ? 'ลุย! ' : 'พัก! ') + phaseRem + ' วิ')
-      : ('Bracket ' + curBracket + '/' + totalBrackets + ' • ' + (isWork ? 'WORK ' : 'REST ') + phaseRem + 's');
-    val.textContent = trDynamicText(w.moves[stationIdx]);
+    var tb = getTabataTickState(w, state.elapsedSeconds);
+    if (tb.phase === 'round-rest') {
+      lbl.textContent = state.lang === 'th'
+        ? ('พักระหว่างบล็อก • เหลือ ' + tb.rem + ' วิ')
+        : ('BLOCK REST • ' + tb.rem + 's left');
+      val.textContent = state.lang === 'th'
+        ? ('พัก ' + tb.roundRestSec + ' วิ ก่อนเริ่มบล็อกที่ ' + tb.nextRoundNum + '/' + tb.totalRounds)
+        : ('Rest ' + tb.roundRestSec + 's before Block ' + tb.nextRoundNum + '/' + tb.totalRounds);
+    } else {
+      var isWork = tb.phase === 'work';
+      lbl.textContent = state.lang === 'th'
+        ? ('บล็อก ' + tb.roundNum + '/' + tb.totalRounds + ' • ช่วง ' + tb.bracketInRound + '/' + tb.bracketsPerRound + ' • ' + (isWork ? 'ลุย! ' : 'พัก! ') + tb.rem + ' วิ')
+        : ('BLOCK ' + tb.roundNum + '/' + tb.totalRounds + ' • INTERVAL ' + tb.bracketInRound + '/' + tb.bracketsPerRound + ' • ' + (isWork ? 'WORK ' : 'REST ') + tb.rem + 's');
+      val.textContent = trDynamicText(w.moves[tb.stationIdx]);
+    }
     return;
   }
 
   bar.style.display = 'none';
+}
+
+function buildTabataRow(title, action, cols, items) {
+  var row = document.createElement('div');
+  row.innerHTML = '<div class="font-mono text-[10px] font-bold uppercase tracking-wider text-peach mb-1.5">' + title + '</div>';
+  var grid = document.createElement('div');
+  grid.className = 'grid gap-1.5 ' + cols;
+  items.forEach(function (it) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-action', action);
+    for (var k in it.data) b.setAttribute('data-' + k, String(it.data[k]));
+    b.setAttribute('aria-pressed', String(it.on));
+    b.setAttribute('onclick', "window.bbAction('" + action + "', this)");
+    b.className = 'py-1.5 px-1 rounded-xl font-mono text-[10px] font-bold retro-btn ' +
+      (it.on ? 'bg-mustard border border-cream text-nocturnal' : 'bg-mahogany border border-cream/35 text-cream');
+    b.textContent = it.text;
+    grid.appendChild(b);
+  });
+  row.appendChild(grid);
+  return row;
+}
+
+function updateChecklistBanner(w) {
+  var el = document.getElementById('checklist-banner');
+  var th = state.lang === 'th';
+  if (w.mode === 'EMOM' && !w.isPhase && !w.custom) {
+    var e = getEmomSettings(w);
+    var r = getEmomRounds(w, getSelectedOpt(w));
+    var alt = w.moves.length < 4;
+    var unit = th ? (alt ? 'บล็อก' : 'รอบ') : (alt ? 'Block' : 'Round');
+    var restText = r < 2 ? '' : (th
+      ? ' (พักระหว่าง' + unit + ' ' + e.restSec + ' วิ)'
+      : ' (' + e.restSec + 's Rest Between ' + unit + 's)');
+    el.textContent = (alt
+      ? (th ? r + ' บล็อก × Alt EMOM ' + e.workMins + ' นาที' : r + ' × ' + e.workMins + '-Min Alt EMOM')
+      : (th ? r + ' รอบ × EMOM ' + w.moves.length + ' สถานี' : r + (r > 1 ? ' Rounds × ' : ' Round × ') + w.moves.length + '-Station EMOM'))
+      + restText + ':';
+    return;
+  }
+  if (w.mode !== 'TABATA' || w.isPhase) {
+    el.textContent = (th && w.bannerTh) ? w.bannerTh : trDynamicText(w.banner);
+    return;
+  }
+  var c = getTabataSettings(w);
+  var opt = getSelectedOpt(w);
+  var n = (opt && opt.rounds) || 2;
+  var mins = c.perBlock * (c.workSec + c.restSec) / 60;
+  el.textContent = state.lang === 'th'
+    ? 'Tabata ' + n + ' บล็อก × ' + mins + ' นาที (ลุย ' + c.workSec + ' วิ / พัก ' + c.restSec + ' วิ' + (n > 1 && c.blockRestSec ? ' • พักระหว่างบล็อก ' + c.blockRestSec + ' วิ' : '') + '):'
+    : n + ' × ' + mins + '-Min Tabata (' + c.workSec + 's Work / ' + c.restSec + 's Rest' + (n > 1 && c.blockRestSec ? ' • ' + c.blockRestSec + 's Rest Between Blocks' : '') + '):';
+  // card subtitles carry a hardcoded ratio, so keep them in step with the selector
+  var sub = document.getElementById('card-subtitle');
+  sub.textContent = ((state.lang === 'th' && w.subtitleTh) ? w.subtitleTh : trDynamicText(w.subtitle))
+    .replace(/\d+s Work \/ \d+s Rest/i, c.workSec + 's Work / ' + c.restSec + 's Rest')
+    .replace(/\d+ วิ \/ พัก \d+ วิ/, c.workSec + ' วิ / พัก ' + c.restSec + ' วิ');
 }
 
 function renderFormatSelector(w) {
@@ -1190,25 +1529,54 @@ function renderFormatSelector(w) {
   var summary = document.getElementById('format-selector-summary');
   var label = document.getElementById('format-selector-label');
 
-  if (!w.formatOptions || !w.formatOptions.length) {
+  var isTabata = w.mode === 'TABATA' && !w.isPhase;
+  var extra = document.getElementById('tabata-extra-controls');
+  if (!extra) {
+    extra = document.createElement('div');
+    extra.id = 'tabata-extra-controls';
+    extra.className = 'mt-2.5 pt-2.5 border-t border-cream/20 space-y-2';
+    box.appendChild(extra);
+  }
+  extra.innerHTML = '';
+  extra.style.display = isTabata ? 'block' : 'none';
+  pills.className = isTabata ? 'grid grid-cols-2 sm:grid-cols-4 gap-1.5' : 'grid grid-cols-4 gap-1.5';
+  updateChecklistBanner(w);
+  if (!isTabata && (!w.formatOptions || !w.formatOptions.length)) {
     box.style.display = 'none';
     return;
   }
 
   box.style.display = 'block';
-  var selectedIdx = state.selectedFormatOpt[w.id];
-  if (typeof selectedIdx !== 'number' || !w.formatOptions[selectedIdx]) selectedIdx = 1;
-  var activeOpt = w.formatOptions[selectedIdx] || w.formatOptions[0];
+  var selectedIdx = getSelectedOptIndex(w);
+  var opts = isTabata ? [0, 1, 2, 3] : w.formatOptions;
 
   label.textContent = w.mode === 'TABATA'
-    ? (state.lang === 'th' ? 'เลือกจำนวนช่วง Tabata' : 'Select Tabata Brackets')
-    : (state.lang === 'th' ? 'เลือกระยะเวลาฝึก' : 'Select Duration');
-  summary.textContent = activeOpt.mins + ':00';
+    ? (state.lang === 'th' ? 'เลือกจำนวนบล็อก Tabata' : 'SELECT TABATA BLOCKS')
+    : (w.mode === 'EMOM'
+      ? (state.lang === 'th' ? 'เลือกรอบ / บล็อก EMOM' : 'Select EMOM Rounds')
+      : (state.lang === 'th' ? 'เลือกระยะเวลาฝึก' : 'Select Duration'));
+  var isEmom = w.mode === 'EMOM';
+  summary.textContent = (isTabata || isEmom) ? formatMMSS(getTargetDurationSeconds(w)).replace(/^0/, '') : (opts[selectedIdx] || opts[0]).mins + ':00';
 
   pills.innerHTML = '';
-  for (var i = 0; i < w.formatOptions.length; i++) {
-    var opt = w.formatOptions[i];
+  var shownRounds = {};
+  var selRounds = isEmom ? getEmomRounds(w, opts[selectedIdx]) : 0;
+  for (var i = 0; i < opts.length; i++) {
+    var opt = opts[i];
     var isSel = i === selectedIdx;
+    var text = '';
+    if (isTabata) {
+      text = (i + 1) + (state.lang === 'th' ? ' บล็อก' : (i ? ' Blocks' : ' Block')) + ' • ' + formatMMSS(getTabataTotalSeconds(w, i + 1)).replace(/^0/, '');
+    } else if (isEmom) {
+      var r = getEmomRounds(w, opt);
+      if (shownRounds[r]) continue; // two presets can resolve to the same length
+      shownRounds[r] = true;
+      isSel = r === selRounds;
+      var alt = w.moves.length < 4;
+      text = r + (state.lang === 'th' ? (alt ? ' บล็อก' : ' รอบ') : (alt ? ' Blocks' : ' Rounds')) + ' • ' + formatMMSS(getEmomTotalSeconds(w, opt)).replace(/^0/, '');
+    } else {
+      text = trFormatOptionLabel(opt.label);
+    }
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('data-action', 'select-format-opt');
@@ -1216,8 +1584,24 @@ function renderFormatSelector(w) {
     b.setAttribute('onclick', "window.bbAction('select-format-opt', this)");
     b.className = 'py-1.5 px-1 rounded-xl font-mono text-[10px] font-bold retro-btn ' +
       (isSel ? 'bg-mustard border border-cream text-nocturnal' : 'bg-mahogany border border-cream/35 text-cream');
-    b.innerHTML = '<span>' + trFormatOptionLabel(opt.label) + '</span>';
+    b.innerHTML = '<span>' + text + '</span>';
     pills.appendChild(b);
+  }
+
+  if (isTabata) {
+    var th = state.lang === 'th';
+    var c = getTabataSettings(w);
+    var cur = c.workSec + ':' + c.restSec;
+    var rests = [60, 90];
+    if (w.custom && rests.indexOf(w.restBetweenRoundsSec) < 0) rests.push(w.restBetweenRoundsSec);
+    extra.appendChild(buildTabataRow(th ? 'รูปแบบช่วงเวลา (ลุย:พัก)' : 'Interval Format (Work:Rest)', 'select-tabata-ratio', 'grid-cols-4',
+      [[20, 10], [30, 15], [40, 20], [30, 30]].map(function (p) {
+        return { data: { work: p[0], rest: p[1] }, text: p[0] + 's:' + p[1] + 's', on: p[0] + ':' + p[1] === cur };
+      })));
+    extra.appendChild(buildTabataRow(th ? 'พักระหว่างบล็อก' : 'Rest Between Blocks', 'select-tabata-block-rest', rests.length > 2 ? 'grid-cols-3' : 'grid-cols-2',
+      rests.map(function (v) {
+        return { data: { 'rest-sec': v }, text: v + 's', on: v === c.blockRestSec };
+      })));
   }
 
   updateLiveIntervalCue(w);
@@ -1230,6 +1614,8 @@ function syncClockControlsForMode(w) {
   var badge = document.getElementById('clock-mode-badge');
   var dict = I18N[state.lang] || I18N.en;
 
+  btnUp.style.display = (!w.isPhase && (w.mode === 'TABATA' || w.mode === 'EMOM')) ? 'none' : 'inline-block';
+
   if (w.mode === 'AMRAP') {
     btnDown.style.display = 'inline-block';
     presetsRow.style.display = 'flex';
@@ -1239,7 +1625,9 @@ function syncClockControlsForMode(w) {
     presetsRow.style.display = 'none';
   }
 
-  if (state.clockMode === 'countdown' && w.mode === 'AMRAP') {
+  if (w.mode === 'TABATA' && !w.isPhase) {
+    badge.textContent = state.lang === 'th' ? 'จับช่วงเวลา' : 'INTERVAL';
+  } else if (state.clockMode === 'countdown' && w.mode === 'AMRAP') {
     badge.textContent = dict.countdown.toUpperCase();
     btnUp.className = 'px-2 py-1 rounded-lg border border-cream/45 font-mono text-[10px] font-bold bg-nocturnal text-cream retro-btn';
     btnDown.className = 'px-2 py-1 rounded-lg border border-cream font-mono text-[10px] font-bold bg-mustard text-nocturnal retro-btn';
@@ -1281,6 +1669,10 @@ function updateClockDisplay() {
 
   if (!state.timerRunning && state.elapsedSeconds === 0) {
     status.textContent = dict.ready_pour;
+    if (w.mode === 'TABATA' && !w.isPhase) {
+      digits.textContent = formatMMSS(getTabataSettings(w).workSec);
+      return;
+    }
     if (w.isPhase) {
       digits.textContent = formatMMSS(state.targetSeconds || w.totalSeconds);
       return;
@@ -1294,6 +1686,24 @@ function updateClockDisplay() {
   }
 
   status.textContent = state.timerPaused ? dict.session_paused : dict.in_progress;
+
+  if (w.mode === 'TABATA' && !w.isPhase) {
+    var tb = getTabataTickState(w, state.elapsedSeconds);
+    var th = state.lang === 'th';
+    var color = 'text-mustard';
+    if (tb.phase === 'work') {
+      if (!state.timerPaused) status.textContent = th ? 'ลุย!' : 'WORK';
+    } else if (tb.phase === 'rest') {
+      if (!state.timerPaused) status.textContent = th ? 'พักสั้น' : 'REST';
+      color = 'text-peach';
+    } else {
+      if (!state.timerPaused) status.textContent = th ? 'พักระหว่างบล็อก' : 'BLOCK REST';
+      color = 'text-cream';
+    }
+    digits.textContent = formatMMSS(tb.rem);
+    digits.className = 'font-mono text-4xl sm:text-5xl font-bold ' + color + ' tracking-tight leading-none';
+    return;
+  }
 
   if (w.isPhase) {
     digits.textContent = formatMMSS(Math.max(0, (state.targetSeconds || w.totalSeconds) - state.elapsedSeconds));
@@ -1347,6 +1757,7 @@ function resetSessionTimer() {
   resetSwipeTrack();
   updateClockDisplay();
   updateLiveIntervalCue(w);
+  updateMainReadyUI();
 }
 
 function handleVoiceCoachingTick(w) {
@@ -1360,25 +1771,47 @@ function handleVoiceCoachingTick(w) {
   }
 
   if (w.mode === 'TABATA') {
-    var secInBracket = elapsed % 45;
-    if (secInBracket === 0 && elapsed < target) {
+    if (elapsed >= target) return;
+    var tbv = getTabataTickState(w, elapsed);
+    if (tbv.phase === 'round-rest') {
+      if (tbv.secInRoundRest === 0) {
+        playTone(420, 0.14, 'sine', 0.055, 0);
+        speakVoiceCue('Rest');
+      } else if (tbv.rem === 10) {
+        speakVoiceCue('10 seconds left');
+      } else if (tbv.rem === 5) {
+        speakVoiceCue('5 seconds left');
+      }
+      return;
+    }
+    if (tbv.secInBracket === 0) {
       playTone(660, 0.11, 'triangle', 0.055, 0);
       speakVoiceCue('Start');
-    } else if (secInBracket === 30 && elapsed < target) {
+    } else if (tbv.secInBracket === tbv.workSec) {
       playTone(420, 0.11, 'sine', 0.05, 0);
       speakVoiceCue('Rest');
-    } else if (secInBracket === 25 || secInBracket === 40) {
+    } else if (tbv.rem === 5) {
       speakVoiceCue('5 seconds left');
     }
     return;
   }
 
   if (w.mode === 'EMOM') {
-    var secInMin = elapsed % 60;
-    if (secInMin === 0 && elapsed < target) {
+    if (elapsed >= target) return;
+    var emv = getEmomTickState(w, elapsed);
+    if (emv.phase === 'round-rest') {
+      if (emv.secInRoundRest === 0) {
+        playTone(420, 0.14, 'sine', 0.055, 0);
+        speakVoiceCue('Rest');
+      } else if (emv.rem === 10) {
+        speakVoiceCue('10 seconds left');
+      }
+      return;
+    }
+    if (emv.secInMin === 0) {
       playTone(620, 0.11, 'triangle', 0.055, 0);
       speakVoiceCue('Start');
-    } else if (secInMin === 50) {
+    } else if (emv.secInMin === 50) {
       speakVoiceCue('10 seconds left');
     }
     return;
@@ -1482,6 +1915,7 @@ function beginMainClockLoop(skipInitialStartCue) {
 }
 
 function startSessionWithPrep() {
+  clearMainReady();
   stopAllTimers(true);
   unlockSpeechSynthesis(true);
   var w = getActiveWorkout();
@@ -1579,7 +2013,7 @@ function renderActiveWorkoutCard(animateDeal) {
     state.lang === 'th' ? ('พลังงานระดับ: ' + trEnergy(w.energy)) : (w.energy + ' Energy');
   document.getElementById('card-rec-vibe').textContent = (state.lang === 'th' && (w.vibeTh || w.recommendedForTh)) ? (w.vibeTh || w.recommendedForTh) : trDynamicText(w.vibe);
 
-  document.getElementById('checklist-banner').textContent = (state.lang === 'th' && w.bannerTh) ? w.bannerTh : trDynamicText(w.banner);
+  updateChecklistBanner(w);
   renderChecklist(w);
   renderFormatSelector(w);
   syncClockControlsForMode(w);
@@ -1587,18 +2021,20 @@ function renderActiveWorkoutCard(animateDeal) {
   updatePrepButtonsUI();
   resetSessionTimer();
   renderSoundtrack(w);
+  updatePlanBackUI();
 }
 
 function drawRandomCard() {
   if (state.isShuffling) return;
 
   var poolInfo = getShufflePool();
+  if (poolInfo.noFavorites && state.shuffleMineOnly) { showToast((I18N[state.lang] || I18N.en).menu_mine_empty); return; }
   if (poolInfo.noFavorites) {
     showToast((I18N[state.lang] || I18N.en).fav_empty);
     return;
   }
   clearPhaseState();
-  state.planContext = null;
+  clearPlanContext();
   state.isShuffling = true;
   playShuffleSound();
 
@@ -1639,25 +2075,30 @@ function calculateCaloriesBurned(w, elapsedSec) {
   var energyMult = w.energy === 'Energetic' ? 1.25 : (w.energy === 'Active' ? 1.08 : (w.energy === 'Neutral' ? 0.95 : 0.8));
 
   if (w.mode === 'TABATA') {
-    var bracketsDone = Math.max(1, Math.floor(elapsedSec / 45));
-    var activeMins = (bracketsDone * 30) / 60;
-    return Math.max(25, Math.round(activeMins * 11.5 * energyMult));
+    var tbDone = getTabataTickState(w, Math.max(0, elapsedSec - 1));
+    var bracketsDone = Math.max(1, tbDone.completedBrackets);
+    var activeMins = (bracketsDone * tbDone.workSec) / 60;
+    return Math.max(25, Math.round(activeMins * 13.5 * energyMult));
   }
 
   if (w.mode === 'EMOM') {
-    var minsDone = Math.max(1, Math.floor(elapsedSec / 60));
-    var repsPerMin = 0;
+    var emDone = getEmomTickState(w, Math.max(0, elapsedSec - 1));
+    var minsDone = Math.max(1, emDone.completedWorkMins);
+    var repsTotal = 0;
     for (var i = 0; i < w.moves.length; i++) {
-      var m = w.moves[i].match(/\b(\d+)\b/g);
+      var lineEm = w.moves[i].replace(/^(Min \d+|Odd Min|Even Min):\s*/i, '');
+      var lrEm = /\(L&R\)/i.test(lineEm) ? 2 : 1;
+      var m = lineEm.match(/\b(\d+)(?!s\b)\b/g);
       if (m) {
         for (var j = 0; j < m.length; j++) {
           var n = parseInt(m[j], 10);
-          if (n > 1 && n <= 40) repsPerMin += n;
+          if (n > 1 && n <= 40) repsTotal += n * lrEm;
         }
+      } else if (/\b\d+s\b/i.test(lineEm)) {
+        repsTotal += 14;
       }
     }
-    if (repsPerMin === 0) repsPerMin = 14;
-    var avgRepsPerMin = repsPerMin / Math.max(1, w.moves.length > 2 ? 1 : w.moves.length);
+    var avgRepsPerMin = repsTotal > 0 ? (repsTotal / Math.max(1, w.moves.length)) : 14;
     var totalEmomReps = Math.round(minsDone * avgRepsPerMin);
     return Math.max(30, Math.round(totalEmomReps * 0.58 * energyMult));
   }
@@ -1666,10 +2107,11 @@ function calculateCaloriesBurned(w, elapsedSec) {
     var rounds = Math.max(1, state.amrapRounds || Math.floor(elapsedSec / 180) || 1);
     var repsPerRound = 0;
     for (var k = 0; k < w.moves.length; k++) {
+      var lrAm = /\(L&R\)/i.test(w.moves[k]) ? 2 : 1;
       var rm = w.moves[k].match(/^(\d+)/);
-      if (rm) repsPerRound += parseInt(rm[1], 10);
+      if (rm) repsPerRound += parseInt(rm[1], 10) * lrAm;
     }
-    if (repsPerRound === 0) repsPerRound = 48;
+    if (repsPerRound === 0) repsPerRound = 46;
     var kcalPerRound = repsPerRound * 0.52 * energyMult;
     return Math.max(35, Math.round(rounds * kcalPerRound));
   }
@@ -1677,16 +2119,24 @@ function calculateCaloriesBurned(w, elapsedSec) {
   var totalProgramReps = 0;
   for (var p = 0; p < w.moves.length; p++) {
     var line = w.moves[p];
-    if (line.indexOf('21-15-9') !== -1) {
-      totalProgramReps += 45;
+    var lrFt = /\(L&R\)/i.test(line) ? 2 : 1;
+    var lad = line.match(/^(\d+)-(\d+)-(\d+)/);
+    if (lad) {
+      totalProgramReps += (parseInt(lad[1], 10) + parseInt(lad[2], 10) + parseInt(lad[3], 10)) * lrFt;
+    } else if (/^(\d+)s\b/i.test(line)) {
+      totalProgramReps += 15 * lrFt;
     } else {
       var lead = line.match(/^(\d+)/);
-      if (lead) totalProgramReps += parseInt(lead[1], 10);
+      if (lead) totalProgramReps += parseInt(lead[1], 10) * lrFt;
     }
   }
-  if (w.banner && w.banner.indexOf('5 Rounds') !== -1) totalProgramReps *= 5;
-  if (w.banner && w.banner.indexOf('4 Rounds') !== -1) totalProgramReps *= 4;
-  if (totalProgramReps === 0) totalProgramReps = 220;
+  var mult = Number(w.rounds) || 1;
+  if (mult === 1 && w.banner) {
+    var rmFt = w.banner.match(/(\d+)\s+Rounds?/i);
+    if (rmFt) mult = parseInt(rmFt[1], 10) || 1;
+  }
+  totalProgramReps *= mult;
+  if (totalProgramReps === 0) totalProgramReps = 200;
   return Math.max(60, Math.round(totalProgramReps * 0.62 * energyMult));
 }
 
@@ -1694,7 +2144,7 @@ function getBriefMovements(w) {
   var names = [];
   for (var i = 0; i < w.moves.length; i++) {
     var clean = w.moves[i]
-      .replace(/^\d+(-\d+)*\s+/, '')
+      .replace(/^(\d+s|\d+(-\d+)*)\s+/, '')
       .replace(/^(Station \d+|Odd Min|Even Min|Min \d+):\s*/i, '')
       .replace(/\(.*?\)/g, '')
       .split(' or ')[0]
@@ -1731,9 +2181,9 @@ function finishSessionAndOpenReceipt() {
     var r = state.amrapRounds || Math.max(1, Math.floor(elapsed / 180));
     blocksStr = r + (r === 1 ? ' Round' : ' Rounds');
   } else if (w.mode === 'EMOM') {
-    blocksStr = Math.max(1, Math.floor(elapsed / 60)) + ' Mins';
+    blocksStr = Math.max(1, getEmomTickState(w, Math.max(0, elapsed - 1)).completedWorkMins) + ' Work Mins';
   } else if (w.mode === 'TABATA') {
-    blocksStr = Math.max(1, Math.floor(elapsed / 45)) + ' Brackets';
+    blocksStr = Math.max(1, getTabataTickState(w, Math.max(0, elapsed - 1)).completedBrackets) + ' Brackets';
   }
 
   var now = new Date();
@@ -1760,8 +2210,9 @@ function finishSessionAndOpenReceipt() {
   recordWorkoutCompletion(w, elapsed, timeStr, kcal, kcalStr, stationsStr, blocksStr, compliment, dateStr, now.toISOString());
   markPlanDayDoneForWorkout(w);
 
-  // Optional cool-down before the receipt (main workout stats are already logged and never change).
-  if (PHASE_DATA && getPhaseBlocks('cooldown').length) {
+  // Offer plan finisher and/or optional cool-down before the receipt (main workout stats are already logged).
+  var hasPendingFin = (typeof getPendingPlanFinisher === 'function') && !!getPendingPlanFinisher();
+  if ((PHASE_DATA && getPhaseBlocks('cooldown').length) || hasPendingFin) {
     state.pendingReceipt = { w: w, summaryData: summaryData };
     openPhasePicker('cooldown-prompt');
   } else {
@@ -1926,7 +2377,7 @@ function findMoveMatches(lineText) {
 
 function mgCleanLine(rawMove) {
   return String(rawMove || '')
-    .replace(/^[\d\-]+\s+/, '')
+    .replace(/^(\d+s|[\d\-]+)\s+/, '')
     .replace(/^(Station \d+|Odd Min|Even Min|Min \d+):\s*/i, '')
     .replace(/\(.*?\)/g, '')
     .split(' or ')[0]

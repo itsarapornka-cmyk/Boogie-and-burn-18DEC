@@ -54,3 +54,8 @@ html, body {
   --glass-inset: rgba(26, 3, 13, 0.55);
   --glass-line: rgba(218, 148, 19, 0.25);
 }
+
+/* ---- Workout card scrim (v7). Raise the alpha for a darker card, lower it to show more artwork. ---- */
+:root {
+  --card-scrim: rgba(26, 3, 13, 0.78);
+}

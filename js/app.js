@@ -11,6 +11,29 @@ function updateShuffleFiltersPanelUI() {
   if (chev) chev.style.transform = state.filterPanelOpen ? 'rotate(180deg)' : 'rotate(0deg)';
 }
 
+function updateMenuFiltersPanelUI() {
+  var body = document.getElementById('menu-filters-body');
+  if (body) body.style.display = state.menuFilterOpen ? '' : 'none';
+  var toggle = document.getElementById('menu-filters-toggle');
+  if (toggle) toggle.setAttribute('aria-expanded', state.menuFilterOpen ? 'true' : 'false');
+  var chev = document.getElementById('menu-filters-chevron');
+  if (chev) chev.style.transform = state.menuFilterOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+function menuFilterSummary(dict) {
+  var parts = inCanonicalOrder(state.menuModes, ['FOR TIME', 'AMRAP', 'EMOM', 'TABATA']);
+  var moods = inCanonicalOrder(state.menuEnergies, ENERGY_ORDER);
+  if (moods.length && moods.length <= 2) parts.push(moods.map(function (m) { return trEnergy(m); }).join(' + '));
+  else if (moods.length) parts.push(dict.n_moods_sel.replace('{n}', String(moods.length)));
+  var areas = inCanonicalOrder(state.menuAreas, TARGET_AREA_IDS);
+  if (areas.length === 1) parts.push(trArea(areas[0]));
+  else if (areas.length > 1) parts.push(dict.n_areas_sel.replace('{n}', String(areas.length)));
+  var icons = (state.menuBeginnerOnly ? '🌱' : '') + (state.menuZeroEquipOnly ? '🙌' : '') + (state.menuFavOnly ? '♥' : '');
+  if (icons) parts.push(icons);
+  if (state.menuMineOnly) parts.push(dict.menu_mine);
+  return parts.length ? parts.join(' • ') : dict.menu_all;
+}
+
 function updateTopMenusUI() {
   var drawers = document.querySelectorAll('.top-menu-drawer');
   for (var i = 0; i < drawers.length; i++) {
@@ -75,7 +98,15 @@ function trDynamicText(str) {
     .replace(/\(Even Min\)/g, '(นาทีคู่)')
     .replace(/^Min (\d+):/g, 'นาทีที่ $1:')
     .replace(/\((\d+)s work \/ (\d+)s rest\)/gi, '(ลุย $1 วิ / พัก $2 วิ)')
-    .replace(/\(L&R\)/g, '(ซ้ายและขวา)')
+    .replace(/60–90s Rest Between Rounds/gi, 'พักระหว่างรอบ 60–90 วิ')
+    .replace(/60–90s Rest Between Blocks/gi, 'พักระหว่างบล็อก 60–90 วิ')
+    .replace(/(\d+)\s*min cap/gi, 'จำกัดเวลา $1 นาที')
+    .replace(/total reps/gi, 'ครั้งรวม')
+    .replace(/reps\/rd/gi, 'ครั้ง/รอบ')
+    .replace(/\(L&R\)/g, '(ซ้ายและขวา • ต่อข้าง)')
+    .replace(/\(alt\)/gi, '(สลับข้าง)')
+    .replace(/\((\d+)s lower\)/gi, '(ลดตัวช้า $1 วิ)')
+    .replace(/\((\d+)s pause\)/gi, '(ค้าง $1 วิ)')
     .replace(/\((\d+)s tempo\)/gi, '(จังหวะช้า $1 วิ)')
     .replace(/\+ (\d+)s Top Squeeze/gi, '+ เกร็งค้างด้านบน $1 วิ')
     .replace(/\((\d+)\/side\)/gi, '(ข้างละ $1 ครั้ง)')
@@ -95,6 +126,9 @@ function trEnergy(energy) {
 function trFormatOptionLabel(label) {
   if (state.lang !== 'th' || !label) return label;
   return String(label)
+    .replace(/\bRounds?\b/gi, 'รอบ')
+    .replace(/\bBlocks?\b/gi, 'บล็อก')
+    .replace(/(\d+)m\b/gi, '$1 นาที')
     .replace(/Min$/i, 'นาที')
     .replace(/Brackets$/i, 'ช่วง');
 }
@@ -112,399 +146,7 @@ function showToast(msg) {
 
 function showView(viewName) { switchView(viewName); }
 
-// ---------- rendering ----------
-function planTagList(p) {
-  var tags = [];
-  if (p.strictZeroEquipment) tags.push('zero-equipment');
-  if (p.strictBeginner) tags.push('beginner-friendly');
-  return tags;
-}
-
-function planTxt(o, key) {
-  return (state.lang === 'th' && o[key + 'Th']) ? o[key + 'Th'] : (o[key] || '');
-}
-
-function presetCardHTML(p, opts) {
-  opts = opts || {};
-  var dict = I18N[state.lang] || I18N.en;
-  var open = !!opts.forceOpen || state.plansUI.expanded === p.id;
-  var fitt = p.fitt || {};
-  var tags = planTagList(p);
-  var days = p.match && p.match.daysPerWeek;
-  var html = '<div class="rounded-2xl bg-nocturnal/85 border border-cream/25 p-3.5 space-y-2.5">';
-  html += '<div>' +
-    '<div class="font-display font-black text-lg text-cream leading-tight">' + mgEsc(planTxt(p, 'name')) + '</div>' +
-    '<p class="text-[12px] font-medium text-peach/90 leading-snug mt-1">' + mgEsc(planTxt(p, 'tagline')) + '</p>' +
-  '</div>';
-  html += '<div class="flex flex-wrap items-center gap-1.5">' +
-    (days ? '<span class="px-2 py-0.5 rounded bg-oxblood font-mono text-[10px] font-bold text-mustard">' + mgEsc(dict.plans_days_wk.replace('{n}', String(days))) + '</span>' : '') +
-    (tags.length ? renderTagChipsHTML(tags, 'text-[10px]', true) : '') +
-  '</div>';
-  html += '<div class="grid grid-cols-2 gap-1.5">' +
-    '<div class="p-2 rounded-xl bg-abyss/40"><span class="font-mono text-[9px] font-bold uppercase tracking-wider text-mustard block">' + mgEsc(dict.plans_f_frequency) + '</span><span class="text-[11px] font-semibold text-cream leading-snug block">' + mgEsc(planTxt(fitt, 'frequency')) + '</span></div>' +
-    '<div class="p-2 rounded-xl bg-abyss/40"><span class="font-mono text-[9px] font-bold uppercase tracking-wider text-mustard block">' + mgEsc(dict.plans_f_time) + '</span><span class="text-[11px] font-semibold text-cream leading-snug block">' + mgEsc(planTxt(fitt, 'time')) + '</span></div>' +
-  '</div>';
-
-  if (open) {
-    html += '<div class="grid grid-cols-1 gap-1.5">' +
-      '<div class="p-2 rounded-xl bg-abyss/40"><span class="font-mono text-[9px] font-bold uppercase tracking-wider text-mustard block">' + mgEsc(dict.plans_f_intensity) + '</span><span class="text-[11px] font-semibold text-cream leading-snug block">' + mgEsc(planTxt(fitt, 'intensity')) + '</span></div>' +
-      '<div class="p-2 rounded-xl bg-abyss/40"><span class="font-mono text-[9px] font-bold uppercase tracking-wider text-mustard block">' + mgEsc(dict.plans_f_type) + '</span><span class="text-[11px] font-semibold text-cream leading-snug block">' + mgEsc(planTxt(fitt, 'type')) + '</span></div>' +
-    '</div>';
-    var pr = (state.lang === 'th' && p.principlesTh && p.principlesTh.length) ? p.principlesTh : (p.principles || []);
-    if (pr.length) {
-      html += '<div><span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mustard block mb-1">' + mgEsc(dict.plans_principles) + '</span><ul class="space-y-1.5">';
-      for (var i = 0; i < pr.length; i++) {
-        html += '<li class="flex items-start gap-2 text-[12px] text-cream leading-snug"><span class="text-mustard shrink-0">◆</span><span>' + mgEsc(pr[i]) + '</span></li>';
-      }
-      html += '</ul></div>';
-    }
-    var wk1 = p.weeks && p.weeks[0] && p.weeks[0].days;
-    if (wk1 && wk1.length) {
-      html += '<div><span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mustard block mb-1">' + mgEsc(dict.plans_week1_preview) + '</span><div class="flex flex-wrap gap-1.5">';
-      for (var d = 0; d < wk1.length; d++) {
-        html += '<span class="px-2 py-1 rounded-lg bg-mahogany border border-cream/30 text-[11px] font-semibold text-cream">' +
-          mgEsc(dict.plans_day_n.replace('{n}', String(wk1[d].day)) + ' · ' + planTxt(wk1[d], 'label')) + '</span>';
-      }
-      html += '</div></div>';
-    }
-  }
-
-  html += '<div class="flex items-center gap-2 pt-0.5">';
-  if (!opts.forceOpen) {
-    html += '<button type="button" onclick="window.bbAction(\'plan-expand\', this)" data-action="plan-expand" data-id="' + mgEsc(p.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" class="px-3 py-2 rounded-xl bg-nocturnal border border-cream/50 font-mono text-[10px] font-bold uppercase tracking-wider text-cream retro-btn hover:border-mustard">' +
-      mgEsc(open ? dict.plans_hide : dict.plans_details) + '</button>';
-  }
-  html += '<button type="button" onclick="window.bbAction(\'plan-activate\', this)" data-action="plan-activate" data-id="' + mgEsc(p.id) + '" class="flex-1 py-2 px-3 rounded-xl bg-mustard retro-border text-nocturnal font-display font-black text-sm retro-shadow-sm retro-btn">' +
-    mgEsc(dict.plans_activate) + '</button></div>';
-  html += '</div>';
-  return html;
-}
-
-function plansOptionBtn(q, opt, selected) {
-  return '<button type="button" onclick="window.bbAction(\'plan-wizard-pick\', this)" data-action="plan-wizard-pick" data-q="' + q + '" data-value="' + mgEsc(String(opt.value)) + '" ' +
-    'class="w-full text-left px-3.5 py-3 rounded-2xl border-2 font-semibold text-sm retro-btn ' +
-    (selected ? 'bg-mustard border-cream text-nocturnal' : 'bg-nocturnal border-cream/45 text-cream hover:border-mustard') + '">' +
-    mgEsc(planTxt(opt, 'label')) + '</button>';
-}
-
-function renderPlanPicker(dict) {
-  var ui = state.plansUI;
-  var wiz = PLANS_DATA.wizard || {};
-  var html = '';
-  html += '<div class="grid grid-cols-2 gap-2">' +
-    '<button type="button" onclick="window.bbAction(\'plan-tab\', this)" data-action="plan-tab" data-tab="quick" class="py-2.5 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider retro-btn ' + (ui.tab === 'quick' ? 'bg-mustard retro-border text-nocturnal' : 'bg-nocturnal retro-border-soft text-cream') + '">' + mgEsc(dict.plans_tab_quick) + '</button>' +
-    '<button type="button" onclick="window.bbAction(\'plan-tab\', this)" data-action="plan-tab" data-tab="browse" class="py-2.5 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider retro-btn ' + (ui.tab === 'browse' ? 'bg-mustard retro-border text-nocturnal' : 'bg-nocturnal retro-border-soft text-cream') + '">' + mgEsc(dict.plans_tab_browse.replace('{n}', String(PLANS_DATA.presets.length))) + '</button>' +
-  '</div>';
-
-  if (ui.tab === 'browse') {
-    html += '<div class="space-y-2.5">';
-    for (var i = 0; i < PLANS_DATA.presets.length; i++) html += presetCardHTML(PLANS_DATA.presets[i], {});
-    html += '</div>';
-    return html;
-  }
-
-  // Quick Match wizard: 3 steps then result
-  var a = ui.answers || {};
-  var steps = [
-    { q: 'freq', title: dict.plans_q_freq, opts: wiz.frequencyOptions || [] },
-    { q: 'goal', title: dict.plans_q_goal, opts: wiz.goalOptions || [] },
-    { q: 'equip', title: dict.plans_q_equip, opts: wiz.equipmentOptions || [] }
-  ];
-  if (ui.step < 3) {
-    var st = steps[ui.step];
-    html += '<div class="rounded-2xl bg-nocturnal/85 p-3.5 space-y-2.5">' +
-      '<div class="flex items-center justify-between gap-2">' +
-        '<span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mustard">' + mgEsc(dict.plans_step.replace('{i}', String(ui.step + 1))) + '</span>' +
-        '<div class="flex items-center gap-1" aria-hidden="true">' +
-          [0, 1, 2].map(function (n) { return '<span class="w-6 h-1.5 rounded-full ' + (n <= ui.step ? 'bg-mustard' : 'bg-cream/25') + '"></span>'; }).join('') +
-        '</div>' +
-      '</div>' +
-      '<h3 class="font-display font-black text-lg text-cream leading-tight">' + mgEsc(st.title) + '</h3>' +
-      '<div class="space-y-2">';
-    for (var o = 0; o < st.opts.length; o++) {
-      html += plansOptionBtn(st.q, st.opts[o], String(a[st.q]) === String(st.opts[o].value));
-    }
-    html += '</div>';
-    if (ui.step > 0) {
-      html += '<button type="button" onclick="window.bbAction(\'plan-wizard-back\', this)" data-action="plan-wizard-back" class="px-3 py-2 rounded-xl bg-nocturnal border border-cream/50 font-mono text-[10px] font-bold uppercase tracking-wider text-cream retro-btn hover:border-mustard">← ' + mgEsc(dict.plans_back) + '</button>';
-    }
-    html += '</div>';
-    return html;
-  }
-
-  var res = matchPlanPreset(a);
-  html += '<div class="space-y-2.5">' +
-    '<div class="flex items-center justify-between gap-2 px-1">' +
-      '<span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mustard">' + mgEsc(res.exact ? dict.plans_your_match : dict.plans_closest_match) + '</span>' +
-      '<button type="button" onclick="window.bbAction(\'plan-wizard-restart\', this)" data-action="plan-wizard-restart" class="px-2.5 py-1 rounded-lg bg-nocturnal border border-cream/50 font-mono text-[10px] font-bold uppercase tracking-wider text-cream retro-btn hover:border-mustard">' + mgEsc(dict.plans_restart) + '</button>' +
-    '</div>' +
-    (res.exact ? '' : '<p class="px-1 text-[11px] font-medium text-peach/90 leading-snug">' + mgEsc(dict.plans_closest_note) + '</p>') +
-    presetCardHTML(res.preset, { forceOpen: true }) +
-  '</div>';
-  return html;
-}
-
-function planBtnHTML(enabled, action, attrs, icon, roleLabel, name) {
-  var inner = '<span class="font-mono text-[9px] font-bold uppercase tracking-wider text-mustard block">' + icon + ' ' + mgEsc(roleLabel) + '</span>' +
-    '<span class="text-[11px] font-semibold text-cream leading-tight block mt-0.5 break-words">' + mgEsc(name) + '</span>';
-  if (!enabled) {
-    return '<div class="text-left px-2.5 py-2 rounded-xl bg-nocturnal/50 border border-cream/15 opacity-55 min-w-0" aria-disabled="true">' + inner + '</div>';
-  }
-  return '<button type="button" onclick="window.bbAction(\'' + action + '\', this)" data-action="' + action + '" ' + attrs +
-    ' class="text-left px-2.5 py-2 rounded-xl bg-mahogany border border-cream/45 hover:border-mustard retro-btn min-w-0">' + inner + '</button>';
-}
-
-function recipeNameById(id) {
-  var idx = resolveWorkoutIndex(id, -1);
-  return idx >= 0 ? WORKOUTS[idx].name : '';
-}
-
-function renderPlanTracker(dict, preset) {
-  var ap = state.activePlan;
-  var ui = state.plansUI;
-  var isTh = state.lang === 'th';
-  var totals = getPlanTotals(preset, ap);
-  var pct = totals.total ? Math.round((totals.done / totals.total) * 100) : 0;
-  var weekIdx = Math.max(0, Math.min(preset.weeks.length - 1, (ui.week || 1) - 1));
-  var wk = preset.weeks[weekIdx];
-  var tags = planTagList(preset);
-  var confirming = state.pendingDeleteKey === 'plan_reset';
-  var html = '';
-
-  html += '<div class="rounded-2xl bg-nocturnal/85 p-3.5 space-y-2.5">' +
-    '<div class="flex items-start justify-between gap-2">' +
-      '<div class="min-w-0">' +
-        '<span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mustard block">' + mgEsc(dict.plans_active_kicker) + '</span>' +
-        '<div class="font-display font-black text-lg text-cream leading-tight">' + mgEsc(planTxt(preset, 'name')) + '</div>' +
-        '<p class="text-[12px] font-medium text-peach/90 leading-snug mt-0.5">' + mgEsc(planTxt(preset, 'tagline')) + '</p>' +
-      '</div>' +
-    '</div>' +
-    (tags.length ? '<div class="flex flex-wrap gap-1.5">' + renderTagChipsHTML(tags, 'text-[10px]', true) + '</div>' : '') +
-    '<div>' +
-      '<div class="flex items-center justify-between mb-1"><span class="font-mono text-[10px] font-bold uppercase tracking-wider text-peach">' + mgEsc(dict.plans_overall) + '</span>' +
-      '<span class="font-mono text-[11px] font-bold text-mustard">' + mgEsc(dict.plans_progress.replace('{done}', String(totals.done)).replace('{total}', String(totals.total))) + '</span></div>' +
-      '<div class="h-2.5 rounded-full bg-abyss/70 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><div class="h-full bg-mustard" style="width:' + pct + '%"></div></div>' +
-    '</div>' +
-  '</div>';
-
-  // Week tabs
-  html += '<div class="grid grid-cols-4 gap-1.5">';
-  for (var i = 0; i < preset.weeks.length; i++) {
-    var c = getPlanWeekCounts(preset, ap, i);
-    var on = i === weekIdx;
-    var complete = c.total > 0 && c.done === c.total;
-    html += '<button type="button" onclick="window.bbAction(\'plan-week\', this)" data-action="plan-week" data-week="' + (i + 1) + '" aria-pressed="' + (on ? 'true' : 'false') + '" class="py-2 px-1 rounded-xl font-mono text-[11px] font-bold retro-btn leading-tight ' + (on ? 'bg-mustard retro-border text-nocturnal' : 'bg-nocturnal retro-border-soft text-cream') + '">' +
-      mgEsc(dict.plans_week_n.replace('{n}', String(i + 1))) +
-      '<span class="block text-[9px] font-semibold opacity-80">' + (complete ? '✓ ' : '') + c.done + '/' + c.total + '</span></button>';
-  }
-  html += '</div>';
-
-  html += '<div class="px-1">' +
-    '<div class="font-display font-black text-base text-cream leading-tight">' + mgEsc(planTxt(wk, 'phase')) + '</div>' +
-    '<p class="text-[11px] font-medium text-peach/90 leading-snug mt-0.5">' + mgEsc(planTxt(wk, 'overloadCue')) + '</p></div>';
-
-  // Day cards
-  html += '<div class="space-y-2.5">';
-  for (var d = 0; d < wk.days.length; d++) {
-    var day = wk.days[d];
-    var key = planDayKey(wk.week, day.day);
-    var isDone = !!ap.done[key];
-    var wuBlock = getPhaseBlockById(day.warmupId);
-    var cdBlock = getPhaseBlockById(day.cooldownId);
-    var anchorName = recipeNameById(day.anchorRecipeId);
-    var finisherName = day.finisherRecipeId ? recipeNameById(day.finisherRecipeId) : '';
-    var base = 'data-week="' + wk.week + '" data-day="' + day.day + '" ';
-
-    html += '<div class="rounded-2xl p-3 space-y-2 border ' + (isDone ? 'bg-nocturnal/50 border-mustard/60' : 'bg-nocturnal/85 border-cream/25') + '">' +
-      '<div class="flex items-start justify-between gap-2">' +
-        '<div class="min-w-0">' +
-          '<span class="font-mono text-[10px] font-bold uppercase tracking-wider text-mustard block">' + mgEsc(dict.plans_day_n.replace('{n}', String(day.day))) + '</span>' +
-          '<div class="font-display font-black text-base text-cream leading-tight">' + mgEsc(planTxt(day, 'label')) + '</div>' +
-        '</div>' +
-        '<span class="shrink-0 px-2 py-0.5 rounded bg-oxblood font-mono text-[10px] font-bold text-mustard">' + mgEsc(dict.plans_est.replace('{n}', String(day.estMins))) + '</span>' +
-      '</div>' +
-      '<div class="p-2 rounded-xl bg-abyss/40"><span class="font-mono text-[9px] font-bold uppercase tracking-wider text-mustard block">' + mgEsc(dict.plans_target) + '</span><span class="text-[11px] font-semibold text-cream leading-snug block">' + mgEsc(planTxt(day, 'overloadTarget')) + '</span></div>' +
-      (day.note ? '<p class="text-[11px] italic text-peach/90 leading-snug"><span class="not-italic font-bold text-mustard">' + mgEsc(dict.plans_coach) + ':</span> ' + mgEsc(planTxt(day, 'note')) + '</p>' : '') +
-      '<div class="grid grid-cols-2 gap-1.5">' +
-        planBtnHTML(!!wuBlock, 'plan-open-phase', base + 'data-kind="warmup" data-block-id="' + mgEsc(day.warmupId) + '"', '🔥', dict.plans_btn_warmup, wuBlock ? (isTh ? (wuBlock.nameTh || wuBlock.name) : wuBlock.name) : '—') +
-        planBtnHTML(!!anchorName, 'plan-open-pour', base + 'data-role="anchor" data-recipe-id="' + mgEsc(day.anchorRecipeId) + '"', '🍸', dict.plans_btn_main, anchorName || dict.plans_missing_pour) +
-        (day.finisherRecipeId ? planBtnHTML(!!finisherName, 'plan-open-pour', base + 'data-role="finisher" data-recipe-id="' + mgEsc(day.finisherRecipeId) + '"', '⚡', dict.plans_btn_finisher, finisherName || dict.plans_missing_pour) : '') +
-        planBtnHTML(!!cdBlock, 'plan-open-phase', base + 'data-kind="cooldown" data-block-id="' + mgEsc(day.cooldownId) + '"', '🧊', dict.plans_btn_cooldown, cdBlock ? (isTh ? (cdBlock.nameTh || cdBlock.name) : cdBlock.name) : '—') +
-      '</div>' +
-      '<button type="button" onclick="window.bbAction(\'plan-toggle-day\', this)" data-action="plan-toggle-day" ' + base + 'aria-pressed="' + (isDone ? 'true' : 'false') + '" class="w-full py-2.5 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider retro-btn flex items-center justify-center gap-2 ' +
-        (isDone ? 'bg-mustard retro-border text-nocturnal' : 'bg-nocturnal border border-cream/55 text-cream hover:border-mustard') + '">' +
-        '<span aria-hidden="true">' + (isDone ? '☑' : '☐') + '</span><span>' + mgEsc(isDone ? dict.plans_day_done : dict.plans_mark_done) + '</span></button>' +
-    '</div>';
-  }
-  html += '</div>';
-
-  html += '<button type="button" onclick="window.bbAction(\'plan-reset\', this)" data-action="plan-reset" class="w-full py-3 rounded-2xl font-mono text-[11px] font-bold uppercase tracking-wider retro-btn ' +
-    (confirming ? 'bg-burnt retro-border text-creamlight' : 'bg-nocturnal border border-cream/55 text-peach hover:border-mustard') + '">' +
-    mgEsc(confirming ? dict.plans_switch_confirm : dict.plans_switch) + '</button>';
-  return html;
-}
-
-function renderPlansView() {
-  var root = document.getElementById('plans-root');
-  if (!root) return;
-  var dict = I18N[state.lang] || I18N.en;
-  var html = '<header class="px-1">' +
-    '<h2 class="font-display font-black text-2xl text-cream leading-tight">' + mgEsc(dict.plans_title) + '</h2>' +
-    '<p class="text-[12px] font-medium text-peach/90 leading-snug mt-0.5">' + mgEsc(dict.plans_sub) + '</p></header>';
-
-  if (!PLANS_DATA) {
-    html += '<div class="rounded-2xl bg-nocturnal/85 p-4 text-center space-y-3">' +
-      '<p class="text-xs text-cream/90 leading-relaxed">' + mgEsc(dict.plans_loading_fail) + '</p>' +
-      '<button type="button" onclick="window.bbAction(\'plan-retry\', this)" data-action="plan-retry" class="px-4 py-2 rounded-xl bg-mustard retro-border text-nocturnal font-mono text-[11px] font-bold uppercase retro-btn">' + mgEsc(dict.plans_retry) + '</button></div>';
-    root.innerHTML = html;
-    return;
-  }
-
-  var preset = state.activePlan ? getPlanPreset(state.activePlan.presetId) : null;
-  html += preset ? renderPlanTracker(dict, preset) : renderPlanPicker(dict);
-  root.innerHTML = html;
-}
-
-function loadPlansData(force) {
-  return fetchJSONNoStore('./data/plans.json').then(function (d) {
-    if (d && Array.isArray(d.presets) && d.presets.length) {
-      PLANS_DATA = d;
-      if (state.currentView === 'plans') renderPlansView();
-    }
-  }).catch(function () { /* offline: plans screen shows a retry card */ });
-}
-
-// ---------- plan actions (called from handleAction) ----------
-function handlePlanAction(action, el) {
-  var dict = I18N[state.lang] || I18N.en;
-  var ui = state.plansUI;
-
-  if (action === 'open-plans') {
-    playSoftClick();
-    switchView('plans');
-    return true;
-  }
-  if (action === 'plan-retry') {
-    playSoftClick();
-    loadPlansData(true);
-    return true;
-  }
-  if (action === 'plan-tab') {
-    playSoftClick();
-    ui.tab = el.getAttribute('data-tab') === 'browse' ? 'browse' : 'quick';
-    renderPlansView();
-    return true;
-  }
-  if (action === 'plan-wizard-pick') {
-    playSoftClick();
-    var q = el.getAttribute('data-q');
-    var v = el.getAttribute('data-value');
-    if (q === 'freq') ui.answers.freq = parseInt(v, 10);
-    else if (q === 'goal') ui.answers.goal = v;
-    else if (q === 'equip') ui.answers.equip = v;
-    if (ui.step < 3) ui.step++;
-    renderPlansView();
-    return true;
-  }
-  if (action === 'plan-wizard-back') {
-    playSoftClick();
-    if (ui.step > 0) ui.step--;
-    renderPlansView();
-    return true;
-  }
-  if (action === 'plan-wizard-restart') {
-    playSoftClick();
-    ui.step = 0;
-    ui.answers = {};
-    renderPlansView();
-    return true;
-  }
-  if (action === 'plan-expand') {
-    playSoftClick();
-    var pid = el.getAttribute('data-id') || '';
-    ui.expanded = ui.expanded === pid ? '' : pid;
-    renderPlansView();
-    return true;
-  }
-  if (action === 'plan-activate') {
-    playSoftClick();
-    var presetId = el.getAttribute('data-id') || '';
-    if (getPlanPreset(presetId)) activatePlan(presetId);
-    return true;
-  }
-  if (action === 'plan-week') {
-    playSoftClick();
-    ui.week = parseInt(el.getAttribute('data-week') || '1', 10) || 1;
-    renderPlansView();
-    return true;
-  }
-  if (action === 'plan-toggle-day') {
-    playSoftClick();
-    if (!state.activePlan) return true;
-    var key = planDayKey(el.getAttribute('data-week'), el.getAttribute('data-day'));
-    if (state.activePlan.done[key]) delete state.activePlan.done[key];
-    else state.activePlan.done[key] = true;
-    saveActivePlan();
-    renderPlansView();
-    return true;
-  }
-  if (action === 'plan-reset') {
-    playSoftClick();
-    if (state.pendingDeleteKey !== 'plan_reset') {
-      state.pendingDeleteKey = 'plan_reset';
-    } else {
-      state.pendingDeleteKey = '';
-      state.activePlan = null;
-      saveActivePlan();
-      ui.tab = 'quick';
-      ui.step = 0;
-      ui.answers = {};
-      ui.week = 1;
-      showToast(dict.plans_reset_done);
-    }
-    renderPlansView();
-    return true;
-  }
-  if (action === 'plan-open-pour') {
-    playSoftClick();
-    var rid = el.getAttribute('data-recipe-id') || '';
-    var ridx = resolveWorkoutIndex(rid, -1);
-    if (ridx < 0) { showToast(dict.plans_pour_missing_toast); return true; }
-    clearPhaseState();
-    state.planContext = el.getAttribute('data-role') === 'anchor'
-      ? { week: parseInt(el.getAttribute('data-week'), 10), day: parseInt(el.getAttribute('data-day'), 10), anchorId: rid }
-      : null;
-    state.activeIndex = ridx;
-    switchView('lounge');
-    renderActiveWorkoutCard(true);
-    return true;
-  }
-  if (action === 'plan-open-phase') {
-    playSoftClick();
-    var block = getPhaseBlockById(el.getAttribute('data-block-id') || '');
-    if (!block) { showToast(dict.phase_unavailable); return true; }
-    clearPhaseState();
-    var wkN = parseInt(el.getAttribute('data-week'), 10);
-    var dayN = parseInt(el.getAttribute('data-day'), 10);
-    var pr = state.activePlan ? getPlanPreset(state.activePlan.presetId) : null;
-    var dayObj = null;
-    if (pr && pr.weeks[wkN - 1]) {
-      for (var i = 0; i < pr.weeks[wkN - 1].days.length; i++) {
-        if (pr.weeks[wkN - 1].days[i].day === dayN) dayObj = pr.weeks[wkN - 1].days[i];
-      }
-    }
-    if (block.type === 'warmup' && dayObj) {
-      var aIdx = resolveWorkoutIndex(dayObj.anchorRecipeId, -1);
-      state.planContext = { week: wkN, day: dayN, anchorId: dayObj.anchorRecipeId };
-      if (aIdx >= 0) state.pendingMainWorkout = { idx: aIdx, id: dayObj.anchorRecipeId };
-    } else {
-      state.planContext = null;
-    }
-    enterPhase(block, { autoStart: false });
-    return true;
-  }
-  return false;
-}
+// 4-week plan views and actions live in js/plans.js (renderPlansView, handlePlanAction, ...).
 
 function applyStaticTranslations() {
   var dict = I18N[state.lang] || I18N.en;
@@ -545,10 +187,12 @@ function applyStaticTranslations() {
 
 function switchView(viewName) {
   if (viewName !== 'lounge' && state.sessionPhase !== 'main') clearPhaseState();
+  if (viewName !== 'lounge') clearMainReady();
   state.currentView = viewName;
   state.topMenuOpen = false;
   updateTopMenusUI();
   updateNavActiveUI();
+  updatePlanBackUI();
   var views = ['welcome', 'lounge', 'menu', 'bartender', 'persona', 'dashboard', 'plans'];
   for (var i = 0; i < views.length; i++) {
     var v = views[i];
@@ -572,7 +216,7 @@ function shuffleTagsActive() {
 }
 
 function anyShuffleFilterActive() {
-  return state.moodFilters.length > 0 || state.shuffleAreas.length > 0 || shuffleTagsActive() || state.shuffleFavOnly;
+  return state.moodFilters.length > 0 || state.shuffleAreas.length > 0 || shuffleTagsActive() || state.shuffleFavOnly || !!state.shuffleMineOnly;
 }
 
 function getFavoriteWorkoutIndices() {
@@ -596,6 +240,7 @@ function shuffleFilterSummary(dict) {
 
   var tagIcons = (state.shuffleBeginnerOnly ? '🌱' : '') + (state.shuffleZeroEquipOnly ? '🙌' : '') + (state.shuffleFavOnly ? '♥' : '');
   if (tagIcons) parts.push(tagIcons);
+  if (state.shuffleMineOnly) parts.push(dict.menu_mine);
   return parts.join(' • ');
 }
 
@@ -631,7 +276,8 @@ function updateMoodPillsUI() {
   var shuffleToggles = [
     { id: 'shuffle-tag-beginner', on: state.shuffleBeginnerOnly },
     { id: 'shuffle-tag-zero', on: state.shuffleZeroEquipOnly },
-    { id: 'shuffle-tag-fav', on: state.shuffleFavOnly }
+    { id: 'shuffle-tag-fav', on: state.shuffleFavOnly },
+    { id: 'shuffle-tag-mine', on: !!state.shuffleMineOnly }
   ];
   for (var st = 0; st < shuffleToggles.length; st++) {
     var sb = document.getElementById(shuffleToggles[st].id);
@@ -647,6 +293,8 @@ function updateMoodPillsUI() {
   if (countEl) {
     if (exactPool.length) {
       countEl.textContent = dict.shuffle_count.replace('{n}', String(exactPool.length));
+    } else if (state.shuffleMineOnly && !WORKOUTS.some(function (w) { return w.custom; })) {
+      countEl.textContent = dict.menu_mine_empty;
     } else if (state.shuffleFavOnly && !state.favorites.length) {
       countEl.textContent = dict.fav_empty;
     } else {
@@ -683,6 +331,7 @@ function shufflePoolWith(skipMood, skipArea, skipTags) {
     if (!skipArea && !shuffleAreaMatch(w)) continue;
     if (!skipTags && !shuffleTagMatch(w)) continue;
     if (state.shuffleFavOnly && !isFavorite(w.id)) continue;
+    if (state.shuffleMineOnly && !w.custom) continue;
     out.push(i);
   }
   return out;
@@ -701,7 +350,8 @@ function getShufflePool() {
   if (exact.length) return { pool: exact, dropped: [] };
 
   // Favorites stays strict: with nothing saved yet there is nothing to draw.
-  var favPool = state.shuffleFavOnly ? getFavoriteWorkoutIndices() : null;
+  var favPool = (state.shuffleFavOnly || state.shuffleMineOnly) ? WORKOUTS.map(function (w, i) { return i; }).filter(function (i) {
+    return (!state.shuffleFavOnly || isFavorite(WORKOUTS[i].id)) && (!state.shuffleMineOnly || !!WORKOUTS[i].custom); }) : null;
   if (favPool && !favPool.length) return { pool: [], dropped: [], noFavorites: true };
 
   var active = { mood: state.moodFilters.length > 0, area: state.shuffleAreas.length > 0, tags: shuffleTagsActive() };
@@ -745,7 +395,7 @@ function maybeRedrawShuffleCard() {
 
 function anyMenuFilterActive() {
   return state.menuModes.length > 0 || state.menuEnergies.length > 0 || state.menuAreas.length > 0 ||
-    state.menuBeginnerOnly || state.menuZeroEquipOnly || state.menuFavOnly;
+    state.menuBeginnerOnly || state.menuZeroEquipOnly || state.menuFavOnly || !!state.menuMineOnly;
 }
 
 function paintMenuGroup(prefix, ids, selected, extraClass) {
@@ -767,7 +417,8 @@ function renderMenuList() {
   var tagToggles = [
     { id: 'menu-tag-beginner', on: state.menuBeginnerOnly },
     { id: 'menu-tag-zero', on: state.menuZeroEquipOnly },
-    { id: 'menu-tag-fav', on: state.menuFavOnly }
+    { id: 'menu-tag-fav', on: state.menuFavOnly },
+    { id: 'menu-tag-mine', on: !!state.menuMineOnly }
   ];
   for (var tt = 0; tt < tagToggles.length; tt++) {
     var tb = document.getElementById(tagToggles[tt].id);
@@ -783,6 +434,9 @@ function renderMenuList() {
   if (menuTapHint) menuTapHint.style.display = menuFiltersOn ? 'none' : 'inline';
 
   var mDict = I18N[state.lang] || I18N.en;
+  var filterPill = document.getElementById('menu-filter-pill');
+  if (filterPill) filterPill.textContent = menuFilterSummary(mDict);
+  updateMenuFiltersPanelUI();
   var list = document.getElementById('menu-list-items');
   list.innerHTML = '';
   var count = 0;
@@ -793,6 +447,7 @@ function renderMenuList() {
     if (state.menuEnergies.length && state.menuEnergies.indexOf(w.energy) === -1) continue;
     if (!recipeMatchesAreas(w, state.menuAreas)) continue;
     if (state.menuFavOnly && !isFavorite(w.id)) continue;
+    if (state.menuMineOnly && !w.custom) continue;
     var wTags = getItemTags(w);
     if (state.menuBeginnerOnly && wTags.indexOf('beginner-friendly') === -1) continue;
     if (state.menuZeroEquipOnly && wTags.indexOf('zero-equipment') === -1) continue;
@@ -804,7 +459,7 @@ function renderMenuList() {
     card.setAttribute('data-action', 'select-card');
     card.setAttribute('data-idx', String(k));
     card.setAttribute('onclick', "window.bbAction('select-card', this)");
-    card.className = 'w-full text-left p-3 rounded-2xl bg-nocturnal border border-cream/35 hover:border-mustard retro-shadow-sm retro-btn flex items-center justify-between gap-3';
+    card.className = 'w-full text-left flex items-center justify-between gap-3';
 
     card.innerHTML =
       '<div class="flex items-center gap-3 min-w-0">' +
@@ -816,20 +471,30 @@ function renderMenuList() {
             (isFavorite(w.id) ? '<span class="text-mustard text-sm leading-none shrink-0" role="img" aria-label="' + mDict.fav_badge_label + '" title="' + mDict.fav_badge_label + '">♥</span>' : '') +
           '</div>' +
           '<div class="font-mono text-[10px] text-peach/90 mt-0.5">' + w.mode + ' • ' + trEnergy(w.energy) + ' • ' + w.minTime + (state.lang === 'th' ? ' นาที' : 'm') + '</div>' +
-          '<div class="text-[11px] text-cream/80 mt-0.5 truncate">' + trDynamicText(w.muscles) + '</div>' +
+          '<div class="text-[11px] text-cream/80 mt-0.5 truncate">' + ((state.lang === 'th' && w.musclesTh) ? w.musclesTh : trDynamicText(w.muscles)) + '</div>' +
           (chipsHtml ? '<div class="flex flex-wrap gap-1 mt-1">' + chipsHtml + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<svg class="w-4 h-4 text-mustard shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
 
-    list.appendChild(card);
+    // The row is a wrapper so "open" and "Preview" stay separate buttons; the drawer is the My Plan one.
+    var item = document.createElement('div');
+    item.className = 'p-3 rounded-2xl bg-nocturnal border border-cream/35 hover:border-mustard retro-shadow-sm space-y-2';
+    item.appendChild(card);
+    if (window.bbUI) {
+      var pv = window.bbUI.preview(w);
+      pv.button.className += ' w-full';
+      item.append(pv.button, pv.drawer);
+    }
+    list.appendChild(item);
   }
 
   if (!count) {
     var empty = document.createElement('div');
     empty.className = 'p-4 rounded-2xl bg-nocturnal/55 text-center text-xs text-peach/85 space-y-2.5';
     var emptyMsg = document.createElement('p');
-    emptyMsg.textContent = state.menuFavOnly ? mDict.fav_empty : mDict.menu_empty;
+    emptyMsg.textContent = (state.menuMineOnly && !WORKOUTS.some(function (x) { return x.custom; }))
+      ? mDict.menu_mine_empty : (state.menuFavOnly ? mDict.fav_empty : mDict.menu_empty);
     empty.appendChild(emptyMsg);
     if (menuFiltersOn) {
       var emptyBtn = document.createElement('button');
@@ -1215,6 +880,20 @@ function handleAction(action, el) {
     return;
   }
 
+  if (action === 'toggle-menu-filters') {
+    playSoftClick();
+    state.menuFilterOpen = !state.menuFilterOpen;
+    updateMenuFiltersPanelUI();
+    return;
+  }
+
+  if (action === 'menu-mine-toggle') {
+    playSoftClick();
+    state.menuMineOnly = !state.menuMineOnly;
+    renderMenuList();
+    return;
+  }
+
   if (action === 'toggle-workout-details') {
     playSoftClick();
     state.workoutDetailsOpen = !state.workoutDetailsOpen;
@@ -1225,6 +904,8 @@ function handleAction(action, el) {
   if (action === 'open-welcome') {
     playSoftClick();
     stopAllTimers();
+    clearPhaseState();
+    clearPlanContext();
     switchView('welcome');
     return;
   }
@@ -1232,11 +913,17 @@ function handleAction(action, el) {
   if (action === 'open-shuffle') {
     playSoftClick();
     clearPhaseState();
-    state.planContext = null;
+    clearPlanContext();
     switchView('lounge');
     document.getElementById('deck-back-view').style.display = 'block';
     document.getElementById('card-front-view').style.display = 'none';
     updateMoodPillsUI();
+    return;
+  }
+
+  if (action === 'create-recipe') {
+    playSoftClick();
+    openRecipeBuilder();
     return;
   }
 
@@ -1280,6 +967,7 @@ function handleAction(action, el) {
     playSoftClick();
     applyStaticTranslations();
     updateMoodPillsUI();
+    updateChecklistBanner(getActiveWorkout());
     if (state.currentView === 'lounge' && document.getElementById('card-front-view').style.display !== 'none') {
       renderActiveWorkoutCard(false);
     }
@@ -1351,6 +1039,14 @@ function handleAction(action, el) {
     return;
   }
 
+  if (action === 'shuffle-mine-toggle') {
+    playSoftClick();
+    state.shuffleMineOnly = !state.shuffleMineOnly;
+    updateMoodPillsUI();
+    maybeRedrawShuffleCard();
+    return;
+  }
+
   if (action === 'menu-fav-toggle') {
     playSoftClick();
     state.menuFavOnly = !state.menuFavOnly;
@@ -1386,6 +1082,7 @@ function handleAction(action, el) {
     state.shuffleBeginnerOnly = false;
     state.shuffleZeroEquipOnly = false;
     state.shuffleFavOnly = false;
+    state.shuffleMineOnly = false;
     updateMoodPillsUI();
     return;
   }
@@ -1399,7 +1096,7 @@ function handleAction(action, el) {
     playSoftClick();
     stopAllTimers();
     clearPhaseState();
-    state.planContext = null;
+    clearPlanContext();
     document.getElementById('card-front-view').style.display = 'none';
     document.getElementById('deck-back-view').style.display = 'block';
     return;
@@ -1432,9 +1129,27 @@ function handleAction(action, el) {
     var idx = parseInt(el.getAttribute('data-idx') || '0', 10);
     if (!isNaN(idx) && WORKOUTS[idx]) state.activeIndex = idx;
     clearPhaseState();
-    state.planContext = null;
+    clearPlanContext();
     switchView('lounge');
     renderActiveWorkoutCard(true);
+    return;
+  }
+
+  if (action === 'select-tabata-ratio' || action === 'select-tabata-block-rest') {
+    playSoftClick();
+    var patch = action === 'select-tabata-ratio'
+      ? { work: Number(el.getAttribute('data-work')), rest: Number(el.getAttribute('data-rest')) }
+      : { blockRest: Number(el.getAttribute('data-rest-sec')) };
+    var cw = getActiveWorkout();
+    if (cw.custom) window.bbPickTabata(cw, patch);
+    else {
+      if (patch.work) { state.tabataWorkSec = patch.work; state.tabataRestSec = patch.rest; }
+      else state.tabataBlockRestSec = patch.blockRest;
+    }
+    var tw = getActiveWorkout();
+    renderFormatSelector(tw);
+    updateChecklistBanner(tw);
+    resetSessionTimer();
     return;
   }
 
@@ -1444,6 +1159,7 @@ function handleAction(action, el) {
     var optIdx = parseInt(el.getAttribute('data-opt-idx') || '0', 10);
     state.selectedFormatOpt[w.id] = optIdx;
     renderFormatSelector(w);
+    updateChecklistBanner(w);
     resetSessionTimer();
     return;
   }
@@ -1505,6 +1221,11 @@ function handleAction(action, el) {
 
   if (action === 'start-session') {
     startSessionWithPrep();
+    // Started from the top panel: bring the clock into view.
+    if (el && el.id === 'btn-ready-start') {
+      var clockPanel = document.getElementById('session-timer-panel');
+      if (clockPanel && clockPanel.scrollIntoView) clockPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     return;
   }
 
@@ -1636,6 +1357,7 @@ function handleAction(action, el) {
     state.menuBeginnerOnly = false;
     state.menuZeroEquipOnly = false;
     state.menuFavOnly = false;
+    state.menuMineOnly = false;
     renderMenuList();
     return;
   }
@@ -2247,6 +1969,8 @@ function applyRecipes(rawList) {
   }
   // Guard against an empty / truncated file wiping the bundled menu.
   if (list.length < 12) return false;
+  // User-created recipes survive the remote menu replacing the bundled one.
+  if (window.bbCustomRecipes) list = list.concat(window.bbCustomRecipes());
 
   var prev = WORKOUTS[state.activeIndex];
   var prevId = prev ? prev.id : null;
@@ -2277,6 +2001,8 @@ function applyRecipes(rawList) {
   if (state.currentView === 'bartender' && state.quizStep >= BARTENDER_QUESTIONS.length) renderBartenderQuiz();
   if (state.currentView === 'persona' && state.personaStep >= PERSONA_QUESTIONS.length) renderPersonaSurvey();
   if (state.currentView === 'dashboard') renderWorkoutHistoryList();
+  // Plan day buttons depend on WORKOUTS; refresh them when recipes arrive after the Plans screen opened.
+  if (state.currentView === 'plans') renderPlansView();
   return true;
 }
 
@@ -2370,7 +2096,7 @@ function checkPendingPhotoOnReturn() {
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'visible') {
     configureAmbientAudioSession();
-    if (isSessionClockActive()) {
+    if (shouldHoldWakeLock()) {
       requestScreenWakeLock();
       if (state.timerRunning && !state.timerPaused) {
         syncElapsedFromWallClock();
@@ -2382,7 +2108,7 @@ document.addEventListener('visibilitychange', function () {
 
 window.addEventListener('focus', function () {
   configureAmbientAudioSession();
-  if (isSessionClockActive()) {
+  if (shouldHoldWakeLock()) {
     requestScreenWakeLock();
   }
   setTimeout(checkPendingPhotoOnReturn, 180);
@@ -2390,7 +2116,7 @@ window.addEventListener('focus', function () {
 
 window.addEventListener('pageshow', function () {
   configureAmbientAudioSession();
-  if (isSessionClockActive()) {
+  if (shouldHoldWakeLock()) {
     requestScreenWakeLock();
   }
 });

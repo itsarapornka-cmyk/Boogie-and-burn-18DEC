@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.2",
   "structure": "anchor-repeat-progressive-overload",
   "totalPresets": 9,
   "wizard": {
@@ -77,8 +77,8 @@
         "frequencyTh": "4 วัน / สัปดาห์ (เช่น จันทร์ / อังคาร / พฤหัส / เสาร์)",
         "intensity": "Moderate to High (Progressive Tempo & Density)",
         "intensityTh": "ปานกลางถึงเข้มข้น (ไต่ระดับจังหวะและความหนาแน่น)",
-        "time": "20–32 min / session",
-        "timeTh": "20–32 นาที / เซสชัน",
+        "time": "15–38 min / session",
+        "timeTh": "15–38 นาที / เซสชัน",
         "type": "Bodyweight Resistance Anchors + Rotating Core/Mobility Finishers",
         "typeTh": "เมนูหลักบอดี้เวตสร้างกล้าม + ท่าเสริมแกนกลางและยืดเหยียดสลับทุก 2 สัปดาห์"
       },
@@ -106,37 +106,37 @@
               "day": 1,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
-              "anchorRecipeId": "pour-151",
-              "finisherRecipeId": "pour-177",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
-                "pour-151",
-                "pour-177"
+                "pour-202",
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 31,
-              "overloadTarget": "AMRAP 15m • Log baseline rounds",
-              "overloadTargetTh": "AMRAP 15 นาที • จดจำนวนรอบตั้งต้น",
-              "note": "Anchor: Prism Punch + Iron Abs oblique finisher.",
-              "noteTh": "เมนูหลัก Prism Punch + เสริมท้องข้าง Iron Abs"
+              "estMins": 28,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Clean push-ups & brace",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • วิดพื้นและเกร็งแกนกลางคมๆ",
+              "note": "Anchor: Linen Highball push/core EMOM + Pivot Spritz oblique Tabata.",
+              "noteTh": "เมนูหลัก Linen Highball ช่วงบนและแกนกลาง + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 2,
               "label": "Lower Body & Glutes",
               "labelTh": "ช่วงล่างและก้น",
-              "anchorRecipeId": "moscow-mule",
-              "finisherRecipeId": "pour-146",
+              "anchorRecipeId": "pour-143",
+              "finisherRecipeId": "pour-147",
               "recipeIds": [
-                "moscow-mule",
-                "pour-146"
+                "pour-143",
+                "pour-147"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 36,
-              "overloadTarget": "AMRAP 15m • Bodyweight split squats",
-              "overloadTargetTh": "AMRAP 15 นาที • สปลิทสควอทน้ำหนักตัว",
-              "note": "Anchor: Moscow Mule (bodyweight options) + Dusk Caipirinha.",
-              "noteTh": "เมนูหลัก Moscow Mule (บอดี้เวต) + คลายสะโพก"
+              "estMins": 24,
+              "overloadTarget": "AMRAP 15m • Bodyweight squats & curtsy lunges",
+              "overloadTargetTh": "AMRAP 15 นาที • สควอทและเคิร์ตซีลันจ์บอดี้เวต",
+              "note": "Anchor: Echo Spritz (bodyweight options) + Canyon Cooler Tabata.",
+              "noteTh": "เมนูหลัก Echo Spritz (บอดี้เวต) + ทาบาตะขา Canyon Cooler"
             },
             {
               "day": 3,
@@ -149,7 +149,7 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 25,
+              "estMins": 18,
               "overloadTarget": "4 Rounds (200 reps) • Log clock time",
               "overloadTargetTh": "4 รอบ (200 ครั้ง) • จดเวลาที่ทำได้",
               "note": "Anchor: Sazerac (4 rounds For Time) at clean pace.",
@@ -157,21 +157,21 @@
             },
             {
               "day": 4,
-              "label": "Aerobic Baseline + Upper Posture",
-              "labelTh": "คาร์ดิโอพื้นฐาน + ปรับหลังบน",
+              "label": "Aerobic Baseline + Upper Core",
+              "labelTh": "คาร์ดิโอพื้นฐาน + ช่วงบนและท้อง",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-202",
+              "finisherRecipeId": "pour-201",
               "recipeIds": [
                 "pour-194",
-                "pour-202"
+                "pour-201"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 15m • Steady zone-2 rhythm",
-              "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอจังหวะสบายๆ",
-              "note": "Anchor: Velvet Spritz cardio + Linen Highball posture.",
-              "noteTh": "เมนูหลักคาร์ดิโอ Velvet Spritz + ปรับบ่าไหล่"
+              "estMins": 24,
+              "overloadTarget": "AMRAP 15m • Steady aerobic rhythm",
+              "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอจังหวะสม่ำเสมอ",
+              "note": "Anchor: Velvet Spritz cardio + Velvet Gimlet upper-core Tabata.",
+              "noteTh": "เมนูหลักคาร์ดิโอ Velvet Spritz + ทาบาตะช่วงบน Velvet Gimlet"
             }
           ]
         },
@@ -179,80 +179,80 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
-              "anchorRecipeId": "pour-151",
-              "finisherRecipeId": "pour-177",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
-                "pour-151",
-                "pour-177"
+                "pour-202",
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 31,
-              "overloadTarget": "AMRAP 20m • Beat W1 pace",
-              "overloadTargetTh": "AMRAP 20 นาที • คุมจังหวะให้เร็วกว่า W1",
-              "note": "Add 5 mins to Prism Punch; keep push-ups unbroken.",
-              "noteTh": "เพิ่มเวลา Prism Punch อีก 5 นาที คุมวิดพื้นต่อเนื่อง"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • Unbroken push-up sets",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • วิดพื้นต่อเนื่องไม่พักกลางเซต",
+              "note": "Step up Linen Highball to 5 rounds (24m) + Pivot Spritz obliques.",
+              "noteTh": "เพิ่ม Linen Highball เป็น 5 รอบ (24 นาที) + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 2,
               "label": "Lower Body & Glutes",
               "labelTh": "ช่วงล่างและก้น",
-              "anchorRecipeId": "moscow-mule",
-              "finisherRecipeId": "pour-146",
+              "anchorRecipeId": "pour-143",
+              "finisherRecipeId": "pour-147",
               "recipeIds": [
-                "moscow-mule",
-                "pour-146"
+                "pour-143",
+                "pour-147"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 36,
-              "overloadTarget": "AMRAP 20m • +1–2 rounds vs W1",
-              "overloadTargetTh": "AMRAP 20 นาที • เพิ่ม 1–2 รอบจาก W1",
-              "note": "Extend Moscow Mule to 20m; squeeze glutes at top.",
-              "noteTh": "ขยายเวลาเป็น 20 นาที เน้นเกร็งก้นจุดสูงสุด"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Beat W1 pace",
+              "overloadTargetTh": "AMRAP 18 นาที • เร่งจังหวะให้ดีกว่า W1",
+              "note": "Extend Echo Spritz to 18m + Canyon Cooler; squeeze glutes at top.",
+              "noteTh": "ขยาย Echo Spritz เป็น 18 นาที + Canyon Cooler เน้นเกร็งก้นจุดสูงสุด"
             },
             {
               "day": 3,
               "label": "Full Body Strength",
               "labelTh": "ทั่วร่างกายสร้างความแข็งแรง",
               "anchorRecipeId": "pour-21",
-              "finisherRecipeId": "pour-178",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-21",
-                "pour-178"
+                "pour-172"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 35,
-              "overloadTarget": "4 Rounds • Beat W1 time by 30–60s",
-              "overloadTargetTh": "4 รอบ • ทำเวลาให้เร็วกว่า W1 30–60 วิ",
-              "note": "Trim transitions on Sazerac + 10m Pivot Spritz core.",
-              "noteTh": "ลดเวลาพักระหว่างท่า + เสริมทาบาตะหน้าท้อง"
+              "estMins": 27,
+              "overloadTarget": "4 Rounds (200 reps) • Beat W1 time by 30–60s",
+              "overloadTargetTh": "4 รอบ (200 ครั้ง) • ทำเวลาให้เร็วกว่า W1 30–60 วิ",
+              "note": "Trim transitions on Sazerac + 9m Dewy Paloma core Tabata.",
+              "noteTh": "ลดเวลาพักระหว่างท่าใน Sazerac + ทาบาตะหน้าท้อง Dewy Paloma 9 นาที"
             },
             {
               "day": 4,
-              "label": "Aerobic Baseline + Upper Posture",
-              "labelTh": "คาร์ดิโอพื้นฐาน + ปรับหลังบน",
+              "label": "Aerobic Baseline + Upper Core",
+              "labelTh": "คาร์ดิโอพื้นฐาน + ช่วงบนและท้อง",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-202",
+              "finisherRecipeId": "pour-155",
               "recipeIds": [
                 "pour-194",
-                "pour-202"
+                "pour-155"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 20m • Faster footwork",
-              "overloadTargetTh": "AMRAP 20 นาที • เร่งสเต็ปเท้าให้ไวขึ้น",
-              "note": "Extend cardio to 20m + keep Linen Highball posture.",
-              "noteTh": "เพิ่มคาร์ดิโอเป็น 20 นาที คงท่าปรับบุคลิกภาพ"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Faster footwork",
+              "overloadTargetTh": "AMRAP 18 นาที • เร่งสเต็ปเท้าให้ไวขึ้น",
+              "note": "Extend Velvet Spritz cardio to 18m + Vesper Royale upper Tabata.",
+              "noteTh": "เพิ่มคาร์ดิโอ Velvet Spritz เป็น 18 นาที + ทาบาตะช่วงบน Vesper Royale"
             }
           ]
         },
@@ -267,37 +267,37 @@
               "day": 1,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
-              "anchorRecipeId": "pour-151",
-              "finisherRecipeId": "pour-171",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
-                "pour-151",
-                "pour-171"
+                "pour-202",
+                "pour-172"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 25m • 3s slow push-ups",
-              "overloadTargetTh": "AMRAP 25 นาที • วิดพื้นลงช้า 3 วิ",
-              "note": "Peak 25m upper volume + Hush Highball lower abs.",
-              "noteTh": "พีคช่วงบน 25 นาที + เสริมท้องล่าง Hush Highball"
+              "estMins": 38,
+              "overloadTarget": "EMOM 6 Rounds (29m) • 3s slow push-ups",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • วิดพื้นลงช้า 3 วิ",
+              "note": "Peak 6-round (29m) Linen Highball + Dewy Paloma core Tabata.",
+              "noteTh": "พีค Linen Highball 6 รอบ (29 นาที) + ทาบาตะหน้าท้อง Dewy Paloma"
             },
             {
               "day": 2,
               "label": "Lower Body & Glutes",
               "labelTh": "ช่วงล่างและก้น",
-              "anchorRecipeId": "moscow-mule",
-              "finisherRecipeId": "pour-165",
+              "anchorRecipeId": "pour-143",
+              "finisherRecipeId": "pour-210",
               "recipeIds": [
-                "moscow-mule",
-                "pour-165"
+                "pour-143",
+                "pour-210"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 40,
-              "overloadTarget": "AMRAP 25m • Pause 2s at bottom",
-              "overloadTargetTh": "AMRAP 25 นาที • หยุดค้างด้านล่าง 2 วิ",
-              "note": "Peak 25m unilateral legs + Encore Martini hip mobility.",
-              "noteTh": "พีคขาทีละข้าง 25 นาที + ยืดเหยียดสะโพก"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Pause 2s at squat bottom",
+              "overloadTargetTh": "AMRAP 22 นาที • หยุดค้างก้นสควอท 2 วิ",
+              "note": "Peak 22m lower volume on Echo Spritz + Crimson Mule leg Tabata.",
+              "noteTh": "พีคช่วงล่าง 22 นาทีด้วย Echo Spritz + ทาบาตะขา Crimson Mule"
             },
             {
               "day": 3,
@@ -311,29 +311,29 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 37,
-              "overloadTarget": "4 Rounds • Fastest pace + Core Tabata",
-              "overloadTargetTh": "4 รอบ • เร่งสปีดเต็มที่ + ทาบาตะท้อง",
-              "note": "Push unbroken sets + Dewy Paloma core finisher.",
-              "noteTh": "ทำเซตต่อเนื่อง + ปิดท้ายทาบาตะหน้าท้องเข้มข้น"
+              "estMins": 27,
+              "overloadTarget": "4 Rounds (200 reps) • Peak pace + Core Tabata",
+              "overloadTargetTh": "4 รอบ (200 ครั้ง) • เร่งสปีดเต็มที่ + ทาบาตะท้อง",
+              "note": "Push unbroken sets on Sazerac + Dewy Paloma core finisher.",
+              "noteTh": "ทำเซตต่อเนื่องใน Sazerac + ปิดท้ายทาบาตะหน้าท้อง Dewy Paloma"
             },
             {
               "day": 4,
-              "label": "Aerobic Baseline + Upper Posture",
-              "labelTh": "คาร์ดิโอพื้นฐาน + ปรับหลังบน",
+              "label": "Aerobic Baseline + Upper Core",
+              "labelTh": "คาร์ดิโอพื้นฐาน + ช่วงบนและท้อง",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-155",
+              "finisherRecipeId": "pour-201",
               "recipeIds": [
                 "pour-194",
-                "pour-155"
+                "pour-201"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 25m • Peak sweat + Upper Tabata",
-              "overloadTargetTh": "AMRAP 25 นาที • เหงื่อจัดเต็ม + ทาบาตะช่วงบน",
-              "note": "Peak 25m aerobic burn + Vesper Royale upper Tabata.",
-              "noteTh": "พีคคาร์ดิโอ 25 นาที + ปิดท้ายทาบาตะอก-ไหล่"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Peak sweat + Upper Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • เหงื่อจัดเต็ม + ทาบาตะช่วงบน",
+              "note": "Peak 22m aerobic burn on Velvet Spritz + Velvet Gimlet Tabata.",
+              "noteTh": "พีคคาร์ดิโอ 22 นาทีด้วย Velvet Spritz + ทาบาตะช่วงบน Velvet Gimlet"
             }
           ]
         },
@@ -348,35 +348,35 @@
               "day": 1,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
-              "anchorRecipeId": "pour-151",
+              "anchorRecipeId": "pour-202",
               "finisherRecipeId": null,
               "recipeIds": [
-                "pour-151"
+                "pour-202"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 16,
-              "overloadTarget": "AMRAP 15m • Retest & beat W1",
-              "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำและทำลายสถิติ W1",
-              "note": "Drop finisher to retest Prism Punch fresh.",
-              "noteTh": "พักท่าเสริมเพื่อทดสอบสถิติ Prism Punch แบบเต็มแรง"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Retest fresh",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ทดสอบซ้ำแบบสดชื่น",
+              "note": "Drop finisher to retest Linen Highball with crisp push-ups.",
+              "noteTh": "พักท่าเสริมเพื่อทดสอบ Linen Highball แบบเต็มแรง"
             },
             {
               "day": 2,
               "label": "Lower Body & Glutes",
               "labelTh": "ช่วงล่างและก้น",
-              "anchorRecipeId": "moscow-mule",
+              "anchorRecipeId": "pour-143",
               "finisherRecipeId": null,
               "recipeIds": [
-                "moscow-mule"
+                "pour-143"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 20,
-              "overloadTarget": "AMRAP 15m • Retest & beat W1",
-              "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำและทำลายสถิติ W1",
-              "note": "Retest 15m Moscow Mule with crisp, springy reps.",
-              "noteTh": "ทดสอบ 15 นาทีเน้นความคมและเด้งของทุกครั้ง"
+              "estMins": 15,
+              "overloadTarget": "AMRAP 15m • Retest & beat W1 rounds",
+              "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำทำลายสถิติ W1",
+              "note": "Retest 15m Echo Spritz with crisp, springy reps.",
+              "noteTh": "ทดสอบ 15 นาที Echo Spritz เน้นความคมและเด้งของทุกครั้ง"
             },
             {
               "day": 3,
@@ -390,29 +390,28 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 43,
-              "overloadTarget": "4 Rounds • Smooth retest + Mobility",
-              "overloadTargetTh": "4 รอบ • เก็บฟอร์มสวยๆ + ยืดเหยียด",
-              "note": "Compare clock time to W1, then unwind with Chroma Sour.",
+              "estMins": 34,
+              "overloadTarget": "4 Rounds (200 reps) • Smooth retest + Mobility",
+              "overloadTargetTh": "4 รอบ (200 ครั้ง) • เก็บฟอร์มสวยๆ + ยืดเหยียด",
+              "note": "Compare clock time to W1, then unwind with Chroma Sour mobility.",
               "noteTh": "เทียบเวลากับ W1 แล้วคลายข้อต่อด้วย Chroma Sour"
             },
             {
               "day": 4,
-              "label": "Aerobic Baseline + Upper Posture",
-              "labelTh": "คาร์ดิโอพื้นฐาน + ปรับหลังบน",
+              "label": "Aerobic Baseline + Upper Core",
+              "labelTh": "คาร์ดิโอพื้นฐาน + ช่วงบนและท้อง",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-167",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-194",
-                "pour-167"
+                "pour-194"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 33,
-              "overloadTarget": "AMRAP 15m • Breezy flush + Breath",
-              "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอเบา + ฝึกหายใจ",
-              "note": "Light aerobic flush + Breeze Mojito breath reset.",
-              "noteTh": "คาร์ดิโอคลายกรดแลคติก + ฝึกหายใจผ่อนคลาย"
+              "estMins": 15,
+              "overloadTarget": "AMRAP 15m • Breezy flush + Box Breathing",
+              "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอเบา + ฝึกหายใจคูลดาวน์",
+              "note": "Light 15m aerobic flush—finish with Velvet Posture Reset Box Breathing.",
+              "noteTh": "คาร์ดิโอคลายตัว 15 นาที แล้วปิดท้ายฝึกหายใจในคูลดาวน์ Velvet Posture Reset"
             }
           ]
         }
@@ -434,8 +433,8 @@
         "frequencyTh": "4 วัน / สัปดาห์ (เช่น จันทร์ / อังคาร / พฤหัส / เสาร์)",
         "intensity": "Moderate to High (Progressive Load & Density)",
         "intensityTh": "ปานกลางถึงเข้มข้น (ไต่ระดับน้ำหนักและความหนาแน่น)",
-        "time": "22–36 min / session",
-        "timeTh": "22–36 นาที / เซสชัน",
+        "time": "15–38 min / session",
+        "timeTh": "15–38 นาที / เซสชัน",
         "type": "DB/KB Resistance Anchors + Weekly Aerobic Conditioning",
         "typeTh": "เวทเทรนนิ่งดัมเบล/เคตเทิลเบล + คาร์ดิโอประจำสัปดาห์"
       },
@@ -464,36 +463,36 @@
               "label": "Upper Push/Pull + Core",
               "labelTh": "ช่วงบน ผลัก-ดึง + แกนกลาง",
               "anchorRecipeId": "pour-151",
-              "finisherRecipeId": "pour-174",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-151",
-                "pour-174"
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
+              "estMins": 24,
               "overloadTarget": "AMRAP 15m • Moderate DBs, log rounds",
               "overloadTargetTh": "AMRAP 15 นาที • ดัมเบลกลาง จดจำนวนรอบ",
-              "note": "Anchor: Prism Punch (shoulders, back, arms) + Meadow Julep core.",
-              "noteTh": "เมนูหลัก Prism Punch + แกนกลางกันบิด Meadow Julep"
+              "note": "Anchor: Prism Punch (shoulders, back, arms) + Pivot Spritz core Tabata.",
+              "noteTh": "เมนูหลัก Prism Punch + ทาบาตะแกนกลาง Pivot Spritz"
             },
             {
               "day": 2,
               "label": "Lower Glutes & Quads",
               "labelTh": "ช่วงล่าง ก้นและต้นขา",
               "anchorRecipeId": "pour-143",
-              "finisherRecipeId": "pour-147",
+              "finisherRecipeId": "pour-210",
               "recipeIds": [
                 "pour-143",
-                "pour-147"
+                "pour-210"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 32,
+              "estMins": 24,
               "overloadTarget": "AMRAP 15m • Moderate DB/KB, log rounds",
               "overloadTargetTh": "AMRAP 15 นาที • น้ำหนักกลาง จดจำนวนรอบ",
-              "note": "Anchor: Echo Spritz (glutes, quads, hips) + Canyon Cooler Tabata.",
-              "noteTh": "เมนูหลัก Echo Spritz + ทาบาตะขา Canyon Cooler"
+              "note": "Anchor: Echo Spritz (glutes, quads, hips) + Crimson Mule leg Tabata.",
+              "noteTh": "เมนูหลัก Echo Spritz + ทาบาตะขา Crimson Mule"
             },
             {
               "day": 3,
@@ -506,9 +505,9 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 20,
-              "overloadTarget": "EMOM 16m • 20s rest per minute",
-              "overloadTargetTh": "EMOM 16 นาที • เหลือพัก 20 วิ/นาที",
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • 20s rest per minute",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • เหลือพัก 20 วิ/นาที",
               "note": "Anchor: Copper Collins (full-body EMOM) baseline.",
               "noteTh": "เมนูหลัก Copper Collins EMOM เก็บฐาน"
             },
@@ -516,19 +515,19 @@
               "day": 4,
               "label": "Cardio & Posterior Chain",
               "labelTh": "คาร์ดิโอและกล้ามเนื้อด้านหลัง",
-              "anchorRecipeId": "pour-197",
-              "finisherRecipeId": "pour-192",
+              "anchorRecipeId": "aperol-spritz",
+              "finisherRecipeId": "pour-70",
               "recipeIds": [
-                "pour-197",
-                "pour-192"
+                "aperol-spritz",
+                "pour-70"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 36,
-              "overloadTarget": "3 Rounds (270 reps) • Log clock time",
-              "overloadTargetTh": "3 รอบ (270 ครั้ง) • จดเวลาตั้งต้น",
-              "note": "Anchor: Satin Cooler cardio + Afterparty Posture.",
-              "noteTh": "เมนูหลักคาร์ดิโอ Satin Cooler + ปรับบุคลิกภาพ"
+              "estMins": 33,
+              "overloadTarget": "21-15-9 (180 reps) • Log clock time",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • จดเวลาตั้งต้น",
+              "note": "Anchor: Aperol Spritz KB swing chipper + Gin Fizz upper posture.",
+              "noteTh": "เมนูหลัก Aperol Spritz สวิงเคตเทิลเบล + ปรับบุคลิกภาพ Gin Fizz"
             }
           ]
         },
@@ -536,80 +535,80 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
               "label": "Upper Push/Pull + Core",
               "labelTh": "ช่วงบน ผลัก-ดึง + แกนกลาง",
               "anchorRecipeId": "pour-151",
-              "finisherRecipeId": "pour-174",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-151",
-                "pour-174"
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 20m • Keep W1 load, add rounds",
-              "overloadTargetTh": "AMRAP 20 นาที • ใช้น้ำหนักเดิม เพิ่มจำนวนรอบ",
-              "note": "Add 5m to Prism Punch; keep anti-rotation core crisp.",
-              "noteTh": "เพิ่มเวลาเป็น 20 นาที รักษาฟอร์มแกนกลางให้มั่นคง"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Keep W1 load, add rounds",
+              "overloadTargetTh": "AMRAP 18 นาที • ใช้น้ำหนัก W1 เพิ่มจำนวนรอบ",
+              "note": "Extend Prism Punch to 18m + Pivot Spritz oblique Tabata.",
+              "noteTh": "ขยาย Prism Punch เป็น 18 นาที + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 2,
               "label": "Lower Glutes & Quads",
               "labelTh": "ช่วงล่าง ก้นและต้นขา",
               "anchorRecipeId": "pour-143",
-              "finisherRecipeId": "pour-147",
+              "finisherRecipeId": "pour-210",
               "recipeIds": [
                 "pour-143",
-                "pour-147"
+                "pour-210"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 20m • Deeper range & steady pace",
-              "overloadTargetTh": "AMRAP 20 นาที • ย่อลึกขึ้นและคุมจังหวะ",
-              "note": "Step up Echo Spritz to 20m; keep knee tracking clean.",
-              "noteTh": "ขยายเวลาเป็น 20 นาที คุมแนวหัวเข่าให้ตรง"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Deeper range & steady pace",
+              "overloadTargetTh": "AMRAP 18 นาที • ย่อลึกขึ้นและคุมจังหวะ",
+              "note": "Step up Echo Spritz to 18m + Crimson Mule; keep knee tracking clean.",
+              "noteTh": "ขยาย Echo Spritz เป็น 18 นาที + Crimson Mule คุมแนวเข่าให้ตรง"
             },
             {
               "day": 3,
               "label": "Full Body Strength EMOM",
               "labelTh": "ทั่วร่างสร้างแรง EMOM",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-170",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-132",
-                "pour-170"
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 35,
-              "overloadTarget": "EMOM 20m • +1–2 kg DBs",
-              "overloadTargetTh": "EMOM 20 นาที • เพิ่มดัมเบล 1–2 กก.",
-              "note": "Add 4 minutes + Serene Sour core finisher.",
-              "noteTh": "เพิ่ม 4 นาที + ปิดท้ายหน้าท้อง Serene Sour"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • +1–2 kg DBs",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • เพิ่มดัมเบล 1–2 กก.",
+              "note": "Add 1 round (5 rounds, 24m) + Pivot Spritz core Tabata.",
+              "noteTh": "เพิ่มอีก 1 รอบ (5 รอบ 24 นาที) + ทาบาตะแกนกลาง Pivot Spritz"
             },
             {
               "day": 4,
               "label": "Cardio & Posterior Chain",
               "labelTh": "คาร์ดิโอและกล้ามเนื้อด้านหลัง",
-              "anchorRecipeId": "pour-197",
-              "finisherRecipeId": "pour-192",
+              "anchorRecipeId": "aperol-spritz",
+              "finisherRecipeId": "pour-70",
               "recipeIds": [
-                "pour-197",
-                "pour-192"
+                "aperol-spritz",
+                "pour-70"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 36,
-              "overloadTarget": "3 Rounds • Beat W1 time by 30–60s",
-              "overloadTargetTh": "3 รอบ • ทำเวลาเร็วกว่า W1 30–60 วิ",
-              "note": "Push Satin Cooler pace + keep upper-back posture work.",
-              "noteTh": "เร่งจังหวะ Satin Cooler คู่กับดูแลหลังส่วนบน"
+              "estMins": 33,
+              "overloadTarget": "21-15-9 (180 reps) • Beat W1 time by 30–60s",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • ทำเวลาเร็วกว่า W1 30–60 วิ",
+              "note": "Push Aperol Spritz pace + Gin Fizz upper-back posture work.",
+              "noteTh": "เร่งจังหวะ Aperol Spritz คู่กับดูแลหลังบนด้วย Gin Fizz"
             }
           ]
         },
@@ -632,11 +631,11 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 25m • Step up DB weight +1–2 kg",
-              "overloadTargetTh": "AMRAP 25 นาที • เพิ่มน้ำหนักดัมเบล 1–2 กก.",
-              "note": "Peak 25m upper overload + Smoked Martini Tabata.",
-              "noteTh": "พีคช่วงบน 25 นาที + ปิดท้ายทาบาตะ Smoked Martini"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Step up DB weight +1–2 kg",
+              "overloadTargetTh": "AMRAP 22 นาที • เพิ่มน้ำหนักดัมเบล 1–2 กก.",
+              "note": "Peak 22m upper overload on Prism Punch + Smoked Martini Tabata.",
+              "noteTh": "พีคช่วงบน 22 นาทีด้วย Prism Punch + ทาบาตะ Smoked Martini"
             },
             {
               "day": 2,
@@ -650,47 +649,47 @@
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 36,
-              "overloadTarget": "AMRAP 25m • Heavier goblet/hinge load",
-              "overloadTargetTh": "AMRAP 25 นาที • เพิ่มน้ำหนักสควอทและพับสะโพก",
-              "note": "Peak 25m lower volume + Solstice Julep finisher.",
-              "noteTh": "พีคช่วงล่าง 25 นาที + ปิดท้ายทาบาตะ Solstice Julep"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Heavier goblet/hinge load",
+              "overloadTargetTh": "AMRAP 22 นาที • เพิ่มน้ำหนักสควอทและพับสะโพก",
+              "note": "Peak 22m lower volume on Echo Spritz + Solstice Julep Tabata.",
+              "noteTh": "พีคช่วงล่าง 22 นาทีด้วย Echo Spritz + ทาบาตะ Solstice Julep"
             },
             {
               "day": 3,
               "label": "Full Body Strength EMOM",
               "labelTh": "ทั่วร่างสร้างแรง EMOM",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-169",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-132",
-                "pour-169"
+                "pour-172"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
               "estMins": 38,
-              "overloadTarget": "EMOM 24m • Peak load & crisp reps",
-              "overloadTargetTh": "EMOM 24 นาที • น้ำหนักพีคและคุมฟอร์มเฉียบ",
-              "note": "Peak 24m EMOM + Lotus Spritz core For Time.",
-              "noteTh": "พีค 24 นาที + หน้าท้องจับเวลา Lotus Spritz"
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak load & crisp reps",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • น้ำหนักพีคและคุมฟอร์มเฉียบ",
+              "note": "Peak 6-round (29m) Copper Collins + Dewy Paloma core Tabata.",
+              "noteTh": "พีค Copper Collins 6 รอบ (29 นาที) + ทาบาตะหน้าท้อง Dewy Paloma"
             },
             {
               "day": 4,
               "label": "Cardio & Posterior Chain",
               "labelTh": "คาร์ดิโอและกล้ามเนื้อด้านหลัง",
-              "anchorRecipeId": "pour-197",
-              "finisherRecipeId": "pour-186",
+              "anchorRecipeId": "aperol-spritz",
+              "finisherRecipeId": "pour-192",
               "recipeIds": [
-                "pour-197",
-                "pour-186"
+                "aperol-spritz",
+                "pour-192"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 38,
-              "overloadTarget": "3 Rounds • Heavier KB swings, fastest pace",
-              "overloadTargetTh": "3 รอบ • เคตเทิลเบลหนักขึ้น เร่งสปีดเต็มที่",
-              "note": "Peak KB swing power + Turntable Row back EMOM.",
-              "noteTh": "พีคพลังสวิง + เสริมหลังบน Turntable Row"
+              "estMins": 36,
+              "overloadTarget": "21-15-9 (180 reps) • Heavier KB swings, fastest pace",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • เคตเทิลเบลหนักขึ้น เร่งสปีดเต็มที่",
+              "note": "Peak KB swing power on Aperol Spritz + Afterparty Posture back work.",
+              "noteTh": "พีคพลังสวิงใน Aperol Spritz + เสริมหลังบน Afterparty Posture"
             }
           ]
         },
@@ -712,11 +711,11 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 18,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest W1 weight, beat rounds",
               "overloadTargetTh": "AMRAP 15 นาที • ใช้น้ำหนัก W1 ทำลายสถิติรอบ",
-              "note": "Deload week: drop finisher and crush your W1 score.",
-              "noteTh": "สัปดาห์ฟื้นตัว: ตัดท่าเสริมแล้วทุบสถิติ W1"
+              "note": "Deload week: drop finisher and crush your W1 Prism Punch score.",
+              "noteTh": "สัปดาห์ฟื้นตัว: ตัดท่าเสริมแล้วทุบสถิติ Prism Punch สัปดาห์แรก"
             },
             {
               "day": 2,
@@ -729,7 +728,7 @@
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 20,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest & beat W1 rounds",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำและทำลายสถิติ W1",
               "note": "Retest 15m Echo Spritz fresh—notice the extra leg drive.",
@@ -740,36 +739,35 @@
               "label": "Full Body Strength EMOM",
               "labelTh": "ทั่วร่างสร้างแรง EMOM",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-168",
+              "finisherRecipeId": "pour-163",
               "recipeIds": [
                 "pour-132",
-                "pour-168"
+                "pour-163"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 38,
-              "overloadTarget": "EMOM 16m • Smooth retest + Mobility",
-              "overloadTargetTh": "EMOM 16 นาที • เก็บงานเนียนๆ + ยืดเหยียด",
-              "note": "Clean 16m retest + Calm Aperitivo mobility EMOM.",
-              "noteTh": "ทดสอบ 16 นาทีแล้วคลายกล้ามด้วย Calm Aperitivo"
+              "estMins": 35,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Smooth retest + Mobility",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • เก็บงานเนียนๆ + ยืดเหยียด",
+              "note": "Clean 4-round (19m) retest + Chroma Sour full mobility.",
+              "noteTh": "ทดสอบ 4 รอบ (19 นาที) แล้วคลายกล้ามด้วย Chroma Sour"
             },
             {
               "day": 4,
               "label": "Cardio & Posterior Chain",
               "labelTh": "คาร์ดิโอและกล้ามเนื้อด้านหลัง",
-              "anchorRecipeId": "pour-197",
-              "finisherRecipeId": "pour-163",
+              "anchorRecipeId": "aperol-spritz",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-197",
-                "pour-163"
+                "aperol-spritz"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 38,
-              "overloadTarget": "3 Rounds • Smooth aerobic flush + Mobility",
-              "overloadTargetTh": "3 รอบ • คาร์ดิโอสบายๆ + ยืดเหยียด",
-              "note": "Easy aerobic flush + Chroma Sour full mobility.",
-              "noteTh": "คาร์ดิโอเบาๆ + ยืดเหยียดทั่วตัว Chroma Sour"
+              "estMins": 18,
+              "overloadTarget": "21-15-9 (180 reps) • Smooth aerobic retest",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • ทดสอบเวลาซ้ำแบบสบายๆ",
+              "note": "Retest Aperol Spritz fresh and unwind with Midnight Decompression.",
+              "noteTh": "ทดสอบเวลา Aperol Spritz แล้วคลายตัวด้วยคูลดาวน์ Midnight Decompression"
             }
           ]
         }
@@ -791,8 +789,8 @@
         "frequencyTh": "3 วัน / สัปดาห์ (เช่น จันทร์ / พุธ / ศุกร์)",
         "intensity": "Moderate to Active (Progressive Duration & Load)",
         "intensityTh": "ปานกลางถึงกระฉับกระเฉง (เพิ่มเวลาและน้ำหนักตามสัปดาห์)",
-        "time": "20–34 min / session",
-        "timeTh": "20–34 นาที / เซสชัน",
+        "time": "15–38 min / session",
+        "timeTh": "15–38 นาที / เซสชัน",
         "type": "2 Full-Body Strength Anchors + 1 Cardio/Core Anchor",
         "typeTh": "เวททั่วร่างหลัก 2 วัน + คาร์ดิโอ/แกนกลางหลัก 1 วัน"
       },
@@ -818,39 +816,39 @@
           "days": [
             {
               "day": 1,
-              "label": "Full Body AMRAP + Posture",
-              "labelTh": "ทั่วร่าง AMRAP + บุคลิกภาพ",
+              "label": "Full Body AMRAP + Upper Core",
+              "labelTh": "ทั่วร่าง AMRAP + ช่วงบนและท้อง",
               "anchorRecipeId": "pour-131",
-              "finisherRecipeId": "pour-192",
+              "finisherRecipeId": "pour-204",
               "recipeIds": [
                 "pour-131",
-                "pour-192"
+                "pour-204"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 38,
+              "estMins": 24,
               "overloadTarget": "AMRAP 15m • Log baseline rounds",
               "overloadTargetTh": "AMRAP 15 นาที • จดจำนวนรอบตั้งต้น",
-              "note": "Anchor: Nocturne Martini + Afterparty Posture.",
-              "noteTh": "เมนูหลัก Nocturne Martini + ปรับหลังส่วนบน"
+              "note": "Anchor: Nocturne Martini + Smoked Martini upper Tabata.",
+              "noteTh": "เมนูหลัก Nocturne Martini + ทาบาตะช่วงบน Smoked Martini"
             },
             {
               "day": 2,
               "label": "Full Body EMOM + Core",
               "labelTh": "ทั่วร่าง EMOM + แกนกลาง",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-132",
-                "pour-177"
+                "pour-172"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 35,
-              "overloadTarget": "EMOM 16m • Moderate DBs, crisp reps",
-              "overloadTargetTh": "EMOM 16 นาที • ดัมเบลกลาง คุมฟอร์มคม",
-              "note": "Anchor: Copper Collins + Iron Abs obliques.",
-              "noteTh": "เมนูหลัก Copper Collins + ท้องข้าง Iron Abs"
+              "estMins": 28,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Moderate DBs, crisp reps",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ดัมเบลกลาง คุมฟอร์มคม",
+              "note": "Anchor: Copper Collins + Dewy Paloma core Tabata.",
+              "noteTh": "เมนูหลัก Copper Collins + ทาบาตะหน้าท้อง Dewy Paloma"
             },
             {
               "day": 3,
@@ -864,11 +862,11 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 36,
+              "estMins": 31,
               "overloadTarget": "AMRAP 15m • Smooth aerobic pace",
               "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอจังหวะสบาย",
               "note": "Anchor: Velvet Spritz cardio + Chroma Sour mobility.",
-              "noteTh": "เมนูหลักคาร์ดิโอ Velvet Spritz + ยืดเหยียด"
+              "noteTh": "เมนูหลักคาร์ดิโอ Velvet Spritz + ยืดเหยียด Chroma Sour"
             }
           ]
         },
@@ -876,44 +874,44 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
-              "label": "Full Body AMRAP + Posture",
-              "labelTh": "ทั่วร่าง AMRAP + บุคลิกภาพ",
+              "label": "Full Body AMRAP + Upper Core",
+              "labelTh": "ทั่วร่าง AMRAP + ช่วงบนและท้อง",
               "anchorRecipeId": "pour-131",
-              "finisherRecipeId": "pour-192",
+              "finisherRecipeId": "pour-204",
               "recipeIds": [
                 "pour-131",
-                "pour-192"
+                "pour-204"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 38,
-              "overloadTarget": "AMRAP 20m • Hold W1 pace or add DBs",
-              "overloadTargetTh": "AMRAP 20 นาที • คุมความเร็วเดิมหรือเพิ่มน้ำหนัก",
-              "note": "Extend Nocturne Martini to 20m + posture work.",
-              "noteTh": "ขยายเวลาเป็น 20 นาที คู่กับปรับบุคลิกภาพ"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Hold W1 pace or add DBs",
+              "overloadTargetTh": "AMRAP 18 นาที • คุมความเร็ว W1 หรือเพิ่มน้ำหนัก",
+              "note": "Extend Nocturne Martini to 18m + Smoked Martini Tabata.",
+              "noteTh": "ขยาย Nocturne Martini เป็น 18 นาที + ทาบาตะ Smoked Martini"
             },
             {
               "day": 2,
               "label": "Full Body EMOM + Core",
               "labelTh": "ทั่วร่าง EMOM + แกนกลาง",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-132",
-                "pour-177"
+                "pour-172"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 35,
-              "overloadTarget": "EMOM 20m • Step up weight slightly",
-              "overloadTargetTh": "EMOM 20 นาที • เพิ่มน้ำหนักเล็กน้อย",
-              "note": "Add 4 mins to EMOM; keep core transitions tight.",
-              "noteTh": "เพิ่ม 4 นาทีใน EMOM คุมจังหวะต่อท่าให้ไว"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • Step up weight slightly",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • เพิ่มน้ำหนักเล็กน้อย",
+              "note": "Add 1 round (5 rounds, 24m) to Copper Collins + Dewy Paloma.",
+              "noteTh": "เพิ่มอีก 1 รอบ (5 รอบ 24 นาที) ใน Copper Collins + ทาบาตะ Dewy Paloma"
             },
             {
               "day": 3,
@@ -927,11 +925,11 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 36,
-              "overloadTarget": "AMRAP 20m • Faster cadence",
-              "overloadTargetTh": "AMRAP 20 นาที • เร่งจังหวะขึ้นเล็กน้อย",
-              "note": "Build to 20m cardio + keep hip/spine mobility.",
-              "noteTh": "เพิ่มคาร์ดิโอเป็น 20 นาที คงท่ายืดเหยียด"
+              "estMins": 34,
+              "overloadTarget": "AMRAP 18m • Faster cadence",
+              "overloadTargetTh": "AMRAP 18 นาที • เร่งจังหวะขึ้นเล็กน้อย",
+              "note": "Build Velvet Spritz to 18m + keep Chroma Sour hip/spine mobility.",
+              "noteTh": "เพิ่มคาร์ดิโอ Velvet Spritz เป็น 18 นาที + คงท่ายืดเหยียด Chroma Sour"
             }
           ]
         },
@@ -944,8 +942,8 @@
           "days": [
             {
               "day": 1,
-              "label": "Full Body AMRAP + Posture",
-              "labelTh": "ทั่วร่าง AMRAP + บุคลิกภาพ",
+              "label": "Full Body AMRAP + Upper Core",
+              "labelTh": "ทั่วร่าง AMRAP + ช่วงบนและท้อง",
               "anchorRecipeId": "pour-131",
               "finisherRecipeId": "pour-155",
               "recipeIds": [
@@ -954,47 +952,47 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 25m • Peak volume + Upper Tabata",
-              "overloadTargetTh": "AMRAP 25 นาที • ปริมาณพีค + ทาบาตะช่วงบน",
-              "note": "Peak 25m full-body AMRAP + Vesper Royale Tabata.",
-              "noteTh": "พีคทั่วร่าง 25 นาที + ทาบาตะช่วงบน"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Peak volume + Upper Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • ปริมาณพีค + ทาบาตะช่วงบน",
+              "note": "Peak 22m full-body AMRAP on Nocturne Martini + Vesper Royale Tabata.",
+              "noteTh": "พีคทั่วร่าง 22 นาทีด้วย Nocturne Martini + ทาบาตะ Vesper Royale"
             },
             {
               "day": 2,
               "label": "Full Body EMOM + Core",
               "labelTh": "ทั่วร่าง EMOM + แกนกลาง",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-174",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-132",
-                "pour-174"
+                "pour-172"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 36,
-              "overloadTarget": "EMOM 24m • Peak load & pacing",
-              "overloadTargetTh": "EMOM 24 นาที • น้ำหนักพีคและคุมจังหวะ",
-              "note": "Peak 24m EMOM + Meadow Julep anti-rotation.",
-              "noteTh": "พีค 24 นาที + แกนกลางกันบิด Meadow Julep"
+              "estMins": 38,
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak load & pacing",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • น้ำหนักพีคและคุมจังหวะ",
+              "note": "Peak 6-round (29m) Copper Collins + Dewy Paloma core Tabata.",
+              "noteTh": "พีค Copper Collins 6 รอบ (29 นาที) + ทาบาตะหน้าท้อง Dewy Paloma"
             },
             {
               "day": 3,
               "label": "Cardio + Mobility Balance",
               "labelTh": "คาร์ดิโอ + ยืดเหยียดสมดุล",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-170",
+              "finisherRecipeId": "pour-201",
               "recipeIds": [
                 "pour-194",
-                "pour-170"
+                "pour-201"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 33,
-              "overloadTarget": "AMRAP 25m • Peak sweat + Abs",
-              "overloadTargetTh": "AMRAP 25 นาที • เรียกเหงื่อจัดเต็ม + หน้าท้อง",
-              "note": "Peak 25m aerobic burn + Serene Sour abs.",
-              "noteTh": "พีคคาร์ดิโอ 25 นาที + ปิดท้ายหน้าท้อง"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Peak sweat + Upper-Core Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • เรียกเหงื่อจัดเต็ม + ทาบาตะช่วงบน",
+              "note": "Peak 22m aerobic burn on Velvet Spritz + Velvet Gimlet Tabata.",
+              "noteTh": "พีคคาร์ดิโอ 22 นาทีด้วย Velvet Spritz + ทาบาตะ Velvet Gimlet"
             }
           ]
         },
@@ -1007,8 +1005,8 @@
           "days": [
             {
               "day": 1,
-              "label": "Full Body AMRAP + Posture",
-              "labelTh": "ทั่วร่าง AMRAP + บุคลิกภาพ",
+              "label": "Full Body AMRAP + Upper Core",
+              "labelTh": "ทั่วร่าง AMRAP + ช่วงบนและท้อง",
               "anchorRecipeId": "pour-131",
               "finisherRecipeId": null,
               "recipeIds": [
@@ -1016,11 +1014,11 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 22,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest & beat W1 score",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำทำลายสถิติ W1",
-              "note": "Drop finisher and retest 15m Nocturne Martini.",
-              "noteTh": "ตัดท่าเสริมเพื่อทดสอบสถิติ 15 นาที"
+              "note": "Drop finisher and retest 15m Nocturne Martini fresh.",
+              "noteTh": "ตัดท่าเสริมเพื่อทดสอบสถิติ Nocturne Martini 15 นาทีแบบสดชื่น"
             },
             {
               "day": 2,
@@ -1033,29 +1031,28 @@
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 20,
-              "overloadTarget": "EMOM 16m • Smooth deload retest",
-              "overloadTargetTh": "EMOM 16 นาที • ฟื้นตัวและเก็บฟอร์มเนียน",
-              "note": "Crisp 16m retest—enjoy the extra recovery.",
-              "noteTh": "ทดสอบ 16 นาทีแบบสบายตัว"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Smooth deload retest",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ฟื้นตัวและเก็บฟอร์มเนียน",
+              "note": "Crisp 4-round (19m) retest—enjoy the extra recovery.",
+              "noteTh": "ทดสอบ 4 รอบ (19 นาที) แบบสบายตัว"
             },
             {
               "day": 3,
               "label": "Cardio + Mobility Balance",
               "labelTh": "คาร์ดิโอ + ยืดเหยียดสมดุล",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-167",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-194",
-                "pour-167"
+                "pour-194"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 33,
-              "overloadTarget": "AMRAP 15m • Retest + Breath unwind",
-              "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำ + ฝึกหายใจ",
-              "note": "Retest 15m Velvet Spritz + Breeze Mojito breath.",
-              "noteTh": "ทดสอบ 15 นาทีแล้วคลายตัวด้วยฝึกหายใจ"
+              "estMins": 15,
+              "overloadTarget": "AMRAP 15m • Retest + Floor decompression",
+              "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำ + คลายหลังบนเสื่อ",
+              "note": "Retest 15m Velvet Spritz and finish with Midnight Decompression.",
+              "noteTh": "ทดสอบ 15 นาที Velvet Spritz แล้วคลายตัวด้วย Midnight Decompression"
             }
           ]
         }
@@ -1077,8 +1074,8 @@
         "frequencyTh": "3 วัน / สัปดาห์ (เช่น จันทร์ / พุธ / ศุกร์)",
         "intensity": "Moderate (Progressive Time & Tempo)",
         "intensityTh": "ปานกลางถึงกระฉับกระเฉง (ไต่ระดับเวลาและจังหวะ)",
-        "time": "20–32 min / session",
-        "timeTh": "20–32 นาที / เซสชัน",
+        "time": "15–38 min / session",
+        "timeTh": "15–38 นาที / เซสชัน",
         "type": "100% Bodyweight Anchors + Core & Mobility Finishers",
         "typeTh": "เมนูหลักบอดี้เวต 100% + ท่าเสริมแกนกลางและยืดเหยียด"
       },
@@ -1107,54 +1104,54 @@
               "label": "Full Body Control",
               "labelTh": "ทั่วร่างกายคุมฟอร์ม",
               "anchorRecipeId": "pour-134",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-134",
-                "pour-177"
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 35,
+              "estMins": 24,
               "overloadTarget": "AMRAP 15m • Log baseline rounds",
               "overloadTargetTh": "AMRAP 15 นาที • จดจำนวนรอบตั้งต้น",
-              "note": "Anchor: Amber Sidecar + Iron Abs obliques.",
-              "noteTh": "เมนูหลัก Amber Sidecar + ท้องข้าง Iron Abs"
+              "note": "Anchor: Amber Sidecar + Pivot Spritz oblique Tabata.",
+              "noteTh": "เมนูหลัก Amber Sidecar + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 2,
-              "label": "Upper & Lower Balance",
+              "label": "Upper Push & Lower Balance",
               "labelTh": "สมดุลช่วงบนและช่วงล่าง",
-              "anchorRecipeId": "pour-200",
-              "finisherRecipeId": "pour-146",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": "pour-147",
               "recipeIds": [
-                "pour-200",
-                "pour-146"
+                "pour-202",
+                "pour-147"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 15m • Clean push-ups + Glutes",
-              "overloadTargetTh": "AMRAP 15 นาที • วิดพื้นคมๆ + ก้นและสะโพก",
-              "note": "Anchor: Copper Mule upper + Dusk Caipirinha glutes.",
-              "noteTh": "เมนูหลักช่วงบน Copper Mule + ก้น Dusk Caipirinha"
+              "estMins": 28,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Clean push-ups + Leg Tabata",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • วิดพื้นคมๆ + ทาบาตะขา",
+              "note": "Anchor: Linen Highball upper EMOM + Canyon Cooler leg Tabata.",
+              "noteTh": "เมนูหลักช่วงบน Linen Highball + ทาบาตะขา Canyon Cooler"
             },
             {
               "day": 3,
               "label": "Cardio & Core Rhythm",
               "labelTh": "คาร์ดิโอและแกนกลาง",
               "anchorRecipeId": "pour-195",
-              "finisherRecipeId": "pour-175",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-195",
-                "pour-175"
+                "pour-178"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "EMOM 16m • 30s crisp / 30s rest",
-              "overloadTargetTh": "EMOM 16 นาที • ลุย 30 วิ พัก 30 วิ",
-              "note": "Anchor: Sunset Rickey cardio + Mellow Tonic core.",
-              "noteTh": "เมนูหลักคาร์ดิโอ Sunset Rickey + แกนกลางชั้นลึก"
+              "estMins": 28,
+              "overloadTarget": "EMOM 4 Rounds (19m) • 30s crisp / 30s rest",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ลุย 30 วิ พัก 30 วิ",
+              "note": "Anchor: Sunset Rickey cardio + Pivot Spritz core Tabata.",
+              "noteTh": "เมนูหลักคาร์ดิโอ Sunset Rickey + ทาบาตะแกนกลาง Pivot Spritz"
             }
           ]
         },
@@ -1162,62 +1159,62 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
               "label": "Full Body Control",
               "labelTh": "ทั่วร่างกายคุมฟอร์ม",
               "anchorRecipeId": "pour-134",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-134",
-                "pour-177"
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 35,
-              "overloadTarget": "AMRAP 20m • Beat W1 round pace",
-              "overloadTargetTh": "AMRAP 20 นาที • เร่งจังหวะให้ดีกว่า W1",
-              "note": "Step up Amber Sidecar to 20m + obliques.",
-              "noteTh": "เพิ่มเวลา Amber Sidecar เป็น 20 นาที"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Beat W1 round pace",
+              "overloadTargetTh": "AMRAP 18 นาที • เร่งจังหวะให้ดีกว่า W1",
+              "note": "Step up Amber Sidecar to 18m + Pivot Spritz obliques.",
+              "noteTh": "เพิ่มเวลา Amber Sidecar เป็น 18 นาที + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 2,
-              "label": "Upper & Lower Balance",
+              "label": "Upper Push & Lower Balance",
               "labelTh": "สมดุลช่วงบนและช่วงล่าง",
-              "anchorRecipeId": "pour-200",
-              "finisherRecipeId": "pour-146",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": "pour-147",
               "recipeIds": [
-                "pour-200",
-                "pour-146"
+                "pour-202",
+                "pour-147"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 20m • +1–2 rounds on Copper Mule",
-              "overloadTargetTh": "AMRAP 20 นาที • เพิ่ม 1–2 รอบใน Copper Mule",
-              "note": "Extend Copper Mule to 20m; squeeze every rep.",
-              "noteTh": "ขยายเวลาเป็น 20 นาที เน้นโฟกัสทุกครั้ง"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • Crisp push-ups + Legs",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • วิดพื้นคมๆ + ขา",
+              "note": "Extend Linen Highball to 5 rounds (24m) + Canyon Cooler Tabata.",
+              "noteTh": "ขยาย Linen Highball เป็น 5 รอบ (24 นาที) + ทาบาตะขา Canyon Cooler"
             },
             {
               "day": 3,
               "label": "Cardio & Core Rhythm",
               "labelTh": "คาร์ดิโอและแกนกลาง",
               "anchorRecipeId": "pour-195",
-              "finisherRecipeId": "pour-175",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-195",
-                "pour-175"
+                "pour-178"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "EMOM 20m • Higher knees & faster jacks",
-              "overloadTargetTh": "EMOM 20 นาที • ยกเข่าสูงและกระโดดตบไวขึ้น",
-              "note": "Build to 20m cardio + deep core stability.",
-              "noteTh": "เพิ่มคาร์ดิโอเป็น 20 นาที คงแกนกลางชั้นลึก"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • Higher knees & faster jacks",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • ยกเข่าสูงและกระโดดตบไวขึ้น",
+              "note": "Build Sunset Rickey to 5 rounds (24m) + Pivot Spritz core.",
+              "noteTh": "เพิ่มคาร์ดิโอ Sunset Rickey เป็น 5 รอบ (24 นาที) + ทาบาตะแกนกลาง"
             }
           ]
         },
@@ -1233,54 +1230,54 @@
               "label": "Full Body Control",
               "labelTh": "ทั่วร่างกายคุมฟอร์ม",
               "anchorRecipeId": "pour-134",
-              "finisherRecipeId": "pour-178",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-134",
-                "pour-178"
+                "pour-172"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 25m • Crisp squats & walkouts",
-              "overloadTargetTh": "AMRAP 25 นาที • สควอทและวอล์กเอาต์คมชัด",
-              "note": "Peak 25m full-body flow + Pivot Spritz Tabata.",
-              "noteTh": "พีคทั่วร่าง 25 นาที + ทาบาตะหน้าท้อง"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Crisp squats & bridges",
+              "overloadTargetTh": "AMRAP 22 นาที • สควอทและกลูทบริดจ์คมชัด",
+              "note": "Peak 22m Amber Sidecar flow + Dewy Paloma core Tabata.",
+              "noteTh": "พีคทั่วร่าง 22 นาทีด้วย Amber Sidecar + ทาบาตะท้อง Dewy Paloma"
             },
             {
               "day": 2,
-              "label": "Upper & Lower Balance",
+              "label": "Upper Push & Lower Balance",
               "labelTh": "สมดุลช่วงบนและช่วงล่าง",
-              "anchorRecipeId": "pour-200",
-              "finisherRecipeId": "pour-142",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": "pour-210",
               "recipeIds": [
-                "pour-200",
-                "pour-142"
+                "pour-202",
+                "pour-210"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 36,
-              "overloadTarget": "AMRAP 25m • Peak upper + Power legs",
-              "overloadTargetTh": "AMRAP 25 นาที • พีคช่วงบน + ขาระเบิดพลัง",
-              "note": "Peak 25m upper + Brass Knuckle lower EMOM.",
-              "noteTh": "พีคช่วงบน 25 นาที + EMOM ขา Brass Knuckle"
+              "estMins": 38,
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak upper + Power legs",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • พีคช่วงบน + ขาระเบิดพลัง",
+              "note": "Peak 6-round (29m) Linen Highball + Crimson Mule lower Tabata.",
+              "noteTh": "พีคช่วงบน 6 รอบ (29 นาที) + ทาบาตะขา Crimson Mule"
             },
             {
               "day": 3,
               "label": "Cardio & Core Rhythm",
               "labelTh": "คาร์ดิโอและแกนกลาง",
               "anchorRecipeId": "pour-195",
-              "finisherRecipeId": "pour-170",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-195",
-                "pour-170"
+                "pour-172"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 31,
-              "overloadTarget": "EMOM 24m • Peak aerobic engine",
-              "overloadTargetTh": "EMOM 24 นาที • พีคความอึดคาร์ดิโอ",
-              "note": "Peak 24m cardio EMOM + Serene Sour abs.",
-              "noteTh": "พีคคาร์ดิโอ 24 นาที + หน้าท้อง Serene Sour"
+              "estMins": 38,
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak aerobic engine",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • พีคความอึดคาร์ดิโอ",
+              "note": "Peak 6-round (29m) Sunset Rickey + Dewy Paloma core Tabata.",
+              "noteTh": "พีคคาร์ดิโอ 6 รอบ (29 นาที) + ทาบาตะหน้าท้อง Dewy Paloma"
             }
           ]
         },
@@ -1302,47 +1299,45 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 20,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest & beat W1",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำทำลายสถิติ W1",
-              "note": "Drop finisher and beat your Week 1 score.",
-              "noteTh": "พักท่าเสริมแล้วทำลายสถิติสัปดาห์ที่ 1"
+              "note": "Drop finisher and beat your Week 1 Amber Sidecar score.",
+              "noteTh": "พักท่าเสริมแล้วทำลายสถิติ Amber Sidecar สัปดาห์ที่ 1"
             },
             {
               "day": 2,
-              "label": "Upper & Lower Balance",
+              "label": "Upper Push & Lower Balance",
               "labelTh": "สมดุลช่วงบนและช่วงล่าง",
-              "anchorRecipeId": "pour-200",
-              "finisherRecipeId": "pour-165",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-200",
-                "pour-165"
+                "pour-202"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 36,
-              "overloadTarget": "AMRAP 15m • Retest + Hip mobility",
-              "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำ + ยืดสะโพก",
-              "note": "Retest 15m Copper Mule + Encore Martini mobility.",
-              "noteTh": "ทดสอบ 15 นาทีแล้วคลายสะโพกด้วย Encore Martini"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Retest fresh",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ทดสอบซ้ำแบบสดชื่น",
+              "note": "Retest 4-round (19m) Linen Highball and unwind with Velvet Posture Reset.",
+              "noteTh": "ทดสอบ 4 รอบ (19 นาที) แล้วคลายบ่าไหล่ด้วย Velvet Posture Reset"
             },
             {
               "day": 3,
               "label": "Cardio & Core Rhythm",
               "labelTh": "คาร์ดิโอและแกนกลาง",
               "anchorRecipeId": "pour-195",
-              "finisherRecipeId": "pour-167",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-195",
-                "pour-167"
+                "pour-195"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 31,
-              "overloadTarget": "EMOM 16m • Smooth flush + Breath",
-              "overloadTargetTh": "EMOM 16 นาที • คาร์ดิโอสบายๆ + ฝึกหายใจ",
-              "note": "Easy 16m flush + Breeze Mojito breath reset.",
-              "noteTh": "คาร์ดิโอเบา 16 นาที + ฝึกหายใจผ่อนคลาย"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Smooth flush + Decompression",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • คาร์ดิโอสบายๆ + คลายหลัง",
+              "note": "Easy 4-round (19m) flush—finish with Midnight Decompression breath.",
+              "noteTh": "คาร์ดิโอเบา 4 รอบ (19 นาที) แล้วผ่อนคลายใน Midnight Decompression"
             }
           ]
         }
@@ -1364,8 +1359,8 @@
         "frequencyTh": "4 วัน / สัปดาห์ (เช่น จันทร์ / อังคาร / พฤหัส / เสาร์)",
         "intensity": "Moderate to Active (Progressive Load & Time)",
         "intensityTh": "ปานกลางถึงกระฉับกระเฉง (เพิ่มเวลาและน้ำหนัก)",
-        "time": "20–34 min / session",
-        "timeTh": "20–34 นาที / เซสชัน",
+        "time": "15–38 min / session",
+        "timeTh": "15–38 นาที / เซสชัน",
         "type": "Full Body / Upper / Lower / Cardio Anchors + Core/Mobility",
         "typeTh": "เมนูหลัก ทั่วร่าง / บน / ล่าง / คาร์ดิโอ + เสริมแกนกลาง/ยืดเหยียด"
       },
@@ -1400,7 +1395,7 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 22,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Log baseline rounds",
               "overloadTargetTh": "AMRAP 15 นาที • จดจำนวนรอบตั้งต้น",
               "note": "Anchor: Nocturne Martini full-body AMRAP.",
@@ -1411,18 +1406,18 @@
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
               "anchorRecipeId": "pour-152",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-152",
-                "pour-177"
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 31,
-              "overloadTarget": "EMOM 16m • Clean chest & lat reps",
-              "overloadTargetTh": "EMOM 16 นาที • อกและหลังคุมฟอร์มคม",
-              "note": "Anchor: Cobalt Rickey upper EMOM + Iron Abs.",
-              "noteTh": "เมนูหลักช่วงบน Cobalt Rickey + ท้องข้าง Iron Abs"
+              "estMins": 28,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Clean rows & shoulder stability",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ดึงหลังและคุมไหล่คมชัด",
+              "note": "Anchor: Cobalt Rickey upper EMOM + Pivot Spritz oblique Tabata.",
+              "noteTh": "เมนูหลักช่วงบน Cobalt Rickey + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 3,
@@ -1436,9 +1431,9 @@
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 30,
-              "overloadTarget": "EMOM 16m • Moderate hinge load",
-              "overloadTargetTh": "EMOM 16 นาที • พับสะโพกน้ำหนักกลาง",
+              "estMins": 28,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Moderate hinge load",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • พับสะโพกน้ำหนักกลาง",
               "note": "Anchor: Starlight Sour EMOM + Canyon Cooler Tabata.",
               "noteTh": "เมนูหลัก Starlight Sour + ทาบาตะขา Canyon Cooler"
             },
@@ -1454,11 +1449,11 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 36,
+              "estMins": 31,
               "overloadTarget": "AMRAP 15m • Baseline aerobic flow",
               "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอฐานเริ่มต้น",
               "note": "Anchor: Velvet Spritz cardio + Chroma Sour mobility.",
-              "noteTh": "เมนูหลักคาร์ดิโอ Velvet Spritz + ยืดเหยียด"
+              "noteTh": "เมนูหลักคาร์ดิโอ Velvet Spritz + ยืดเหยียด Chroma Sour"
             }
           ]
         },
@@ -1466,44 +1461,44 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
               "label": "Full Body Foundation",
               "labelTh": "เวททั่วร่างกาย",
               "anchorRecipeId": "pour-131",
-              "finisherRecipeId": "pour-178",
+              "finisherRecipeId": "pour-169",
               "recipeIds": [
                 "pour-131",
-                "pour-178"
+                "pour-169"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 20m • Hold W1 pace + Core",
-              "overloadTargetTh": "AMRAP 20 นาที • คุมความเร็วเดิม + หน้าท้อง",
-              "note": "Add 5m to Nocturne Martini + Pivot Spritz core.",
-              "noteTh": "เพิ่ม 5 นาที + ทาบาตะหน้าท้อง Pivot Spritz"
+              "estMins": 36,
+              "overloadTarget": "AMRAP 18m • Hold W1 pace + Core",
+              "overloadTargetTh": "AMRAP 18 นาที • คุมความเร็ว W1 + หน้าท้อง",
+              "note": "Extend Nocturne Martini to 18m + Lotus Spritz abs & obliques.",
+              "noteTh": "ขยาย Nocturne Martini เป็น 18 นาที + หน้าท้อง Lotus Spritz"
             },
             {
               "day": 2,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
               "anchorRecipeId": "pour-152",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-152",
-                "pour-177"
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 31,
-              "overloadTarget": "EMOM 20m • +1–2 kg DBs on rows",
-              "overloadTargetTh": "EMOM 20 นาที • เพิ่มน้ำหนักดึงดัมเบล 1–2 กก.",
-              "note": "Add 4 mins to Cobalt Rickey + oblique stability.",
-              "noteTh": "เพิ่ม 4 นาทีใน EMOM คงแกนกลางด้านข้าง"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • +1–2 kg DBs on rows",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • เพิ่มน้ำหนักดึงดัมเบล 1–2 กก.",
+              "note": "Add 1 round (5 rounds, 24m) to Cobalt Rickey + Pivot Spritz obliques.",
+              "noteTh": "เพิ่มอีก 1 รอบ (5 รอบ 24 นาที) ใน Cobalt Rickey + ทาบาตะท้องข้าง"
             },
             {
               "day": 3,
@@ -1517,11 +1512,11 @@
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 30,
-              "overloadTarget": "EMOM 20m • Heavier RDL/glute load",
-              "overloadTargetTh": "EMOM 20 นาที • เพิ่มน้ำหนักหลังขาและก้น",
-              "note": "Extend to 20m EMOM + quad/glute Tabata.",
-              "noteTh": "ขยายเป็น 20 นาที + ทาบาตะต้นขาและก้น"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • Heavier RDL/glute load",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • เพิ่มน้ำหนักหลังขาและก้น",
+              "note": "Extend Starlight Sour to 5 rounds (24m) + Canyon Cooler Tabata.",
+              "noteTh": "ขยาย Starlight Sour เป็น 5 รอบ (24 นาที) + ทาบาตะขา Canyon Cooler"
             },
             {
               "day": 4,
@@ -1535,11 +1530,11 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 36,
-              "overloadTarget": "AMRAP 20m • Beat W1 round pace",
-              "overloadTargetTh": "AMRAP 20 นาที • เร่งจังหวะดีกว่า W1",
-              "note": "Build to 20m aerobic pace + hip/spine flow.",
-              "noteTh": "เพิ่มคาร์ดิโอเป็น 20 นาที + ยืดสะโพกและหลัง"
+              "estMins": 34,
+              "overloadTarget": "AMRAP 18m • Beat W1 round pace",
+              "overloadTargetTh": "AMRAP 18 นาที • เร่งจังหวะดีกว่า W1",
+              "note": "Build Velvet Spritz to 18m + Chroma Sour hip/spine flow.",
+              "noteTh": "เพิ่มคาร์ดิโอ Velvet Spritz เป็น 18 นาที + ยืดสะโพกและหลัง"
             }
           ]
         },
@@ -1562,65 +1557,65 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 25m • Heavier DBs + Tabata",
-              "overloadTargetTh": "AMRAP 25 นาที • ดัมเบลหนักขึ้น + ทาบาตะ",
-              "note": "Peak 25m AMRAP + Mirage Margarita Tabata.",
-              "noteTh": "พีค 25 นาที + ทาบาตะทั่วร่าง Mirage Margarita"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Heavier DBs + Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • ดัมเบลหนักขึ้น + ทาบาตะ",
+              "note": "Peak 22m Nocturne Martini + Mirage Margarita Tabata.",
+              "noteTh": "พีค 22 นาที Nocturne Martini + ทาบาตะทั่วร่าง Mirage Margarita"
             },
             {
               "day": 2,
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
               "anchorRecipeId": "pour-152",
-              "finisherRecipeId": "pour-174",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-152",
-                "pour-174"
+                "pour-172"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "EMOM 24m • Peak upper density",
-              "overloadTargetTh": "EMOM 24 นาที • พีคความหนาแน่นช่วงบน",
-              "note": "Peak 24m upper EMOM + Meadow Julep core.",
-              "noteTh": "พีคช่วงบน 24 นาที + แกนกลางกันบิด"
+              "estMins": 38,
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak upper density",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • พีคความหนาแน่นช่วงบน",
+              "note": "Peak 6-round (29m) Cobalt Rickey + Dewy Paloma core Tabata.",
+              "noteTh": "พีคช่วงบน 6 รอบ (29 นาที) + ทาบาตะหน้าท้อง Dewy Paloma"
             },
             {
               "day": 3,
               "label": "Lower Body & Posterior Chain",
               "labelTh": "ช่วงล่างและด้านหลังลำตัว",
               "anchorRecipeId": "pour-144",
-              "finisherRecipeId": "pour-146",
+              "finisherRecipeId": "pour-210",
               "recipeIds": [
                 "pour-144",
-                "pour-146"
+                "pour-210"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 34,
-              "overloadTarget": "EMOM 24m • Peak lower volume",
-              "overloadTargetTh": "EMOM 24 นาที • พีคปริมาณงานช่วงล่าง",
-              "note": "Peak 24m lower EMOM + Dusk Caipirinha mobility.",
-              "noteTh": "พีคช่วงล่าง 24 นาที + ยืดเหยียดสะโพก"
+              "estMins": 38,
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak lower volume",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • พีคปริมาณงานช่วงล่าง",
+              "note": "Peak 6-round (29m) Starlight Sour + Crimson Mule lower Tabata.",
+              "noteTh": "พีคช่วงล่าง 6 รอบ (29 นาที) + ทาบาตะขา Crimson Mule"
             },
             {
               "day": 4,
               "label": "Cardio & Mobility",
               "labelTh": "คาร์ดิโอและยืดเหยียด",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-170",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-194",
-                "pour-170"
+                "pour-178"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 33,
-              "overloadTarget": "AMRAP 25m • Peak sweat + Abs",
-              "overloadTargetTh": "AMRAP 25 นาที • เรียกเหงื่อพีค + หน้าท้อง",
-              "note": "Peak 25m cardio + Serene Sour abs.",
-              "noteTh": "พีคคาร์ดิโอ 25 นาที + หน้าท้อง Serene Sour"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Peak sweat + Core Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • เรียกเหงื่อพีค + ทาบาตะท้อง",
+              "note": "Peak 22m Velvet Spritz cardio + Pivot Spritz core Tabata.",
+              "noteTh": "พีคคาร์ดิโอ 22 นาที Velvet Spritz + ทาบาตะท้อง Pivot Spritz"
             }
           ]
         },
@@ -1642,10 +1637,10 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 22,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest & beat W1",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำทำลายสถิติ W1",
-              "note": "Fresh 15m retest—beat your Week 1 round count.",
+              "note": "Fresh 15m retest—beat your Week 1 Nocturne Martini round count.",
               "noteTh": "ทดสอบ 15 นาทีแบบสดชื่น ทำลายสถิติ W1"
             },
             {
@@ -1653,18 +1648,17 @@
               "label": "Upper Body + Core",
               "labelTh": "ช่วงบน + แกนกลาง",
               "anchorRecipeId": "pour-152",
-              "finisherRecipeId": "pour-192",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-152",
-                "pour-192"
+                "pour-152"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "EMOM 16m • Smooth retest + Posture",
-              "overloadTargetTh": "EMOM 16 นาที • เก็บงาน + ปรับบุคลิกภาพ",
-              "note": "Crisp 16m retest + Afterparty Posture.",
-              "noteTh": "ทดสอบ 16 นาที + คลายบ่าไหล่ Afterparty Posture"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Smooth retest",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ทดสอบซ้ำแบบสบายๆ",
+              "note": "Crisp 4-round (19m) Cobalt Rickey retest + Velvet Posture Reset.",
+              "noteTh": "ทดสอบ 4 รอบ (19 นาที) แล้วคลายบ่าไหล่ด้วย Velvet Posture Reset"
             },
             {
               "day": 3,
@@ -1677,29 +1671,28 @@
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 18,
-              "overloadTarget": "EMOM 16m • Crisp retest, zero finisher",
-              "overloadTargetTh": "EMOM 16 นาที • ทดสอบซ้ำแบบสดชื่น",
-              "note": "Drop finisher and retest 16m Starlight Sour.",
-              "noteTh": "พักท่าเสริมแล้วทดสอบ 16 นาทีแบบเต็มแรง"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Crisp retest, zero finisher",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ทดสอบซ้ำแบบสดชื่น",
+              "note": "Drop finisher and retest 4-round (19m) Starlight Sour.",
+              "noteTh": "พักท่าเสริมแล้วทดสอบ 4 รอบ (19 นาที) แบบเต็มแรง"
             },
             {
               "day": 4,
               "label": "Cardio & Mobility",
               "labelTh": "คาร์ดิโอและยืดเหยียด",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-167",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-194",
-                "pour-167"
+                "pour-194"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 33,
-              "overloadTarget": "AMRAP 15m • Easy flush + Breath",
-              "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอเบา + ฝึกหายใจ",
-              "note": "Light 15m flush + Breeze Mojito breath reset.",
-              "noteTh": "คาร์ดิโอเบา 15 นาที + ฝึกหายใจผ่อนคลาย"
+              "estMins": 15,
+              "overloadTarget": "AMRAP 15m • Easy flush + Floor unwind",
+              "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอเบา + คลายตัวบนเสื่อ",
+              "note": "Light 15m Velvet Spritz flush + Midnight Decompression.",
+              "noteTh": "คาร์ดิโอเบา 15 นาที แล้วคลายตัวใน Midnight Decompression"
             }
           ]
         }
@@ -1721,8 +1714,8 @@
         "frequencyTh": "4 วัน / สัปดาห์ (เช่น จันทร์ / อังคาร / พฤหัส / เสาร์)",
         "intensity": "Active to Energetic (Heart-Rate Driven)",
         "intensityTh": "กระฉับกระเฉงถึงจัดเต็ม (เน้นอัตราการเต้นหัวใจ)",
-        "time": "18–32 min / session",
-        "timeTh": "18–32 นาที / เซสชัน",
+        "time": "15–38 min / session",
+        "timeTh": "15–38 นาที / เซสชัน",
         "type": "3 Cardio Anchors (AMRAP/For Time/Tabata) + 1 Full-Body Strength Anchor",
         "typeTh": "เมนูหลักคาร์ดิโอ 3 วัน + เมนูหลักเวททั่วร่าง 1 วัน"
       },
@@ -1758,10 +1751,10 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 28,
+              "estMins": 24,
               "overloadTarget": "AMRAP 15m • Log baseline rounds",
               "overloadTargetTh": "AMRAP 15 นาที • จดจำนวนรอบตั้งต้น",
-              "note": "Anchor: Velvet Spritz cardio + Pivot Spritz core.",
+              "note": "Anchor: Velvet Spritz cardio + Pivot Spritz core Tabata.",
               "noteTh": "เมนูหลัก Velvet Spritz + ทาบาตะท้อง Pivot Spritz"
             },
             {
@@ -1775,9 +1768,9 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 20,
-              "overloadTarget": "EMOM 16m • Moderate DBs, crisp form",
-              "overloadTargetTh": "EMOM 16 นาที • ดัมเบลกลาง คุมฟอร์มคม",
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Moderate DBs, crisp form",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ดัมเบลกลาง คุมฟอร์มคม",
               "note": "Anchor: Copper Collins protects muscle during cardio block.",
               "noteTh": "เมนูหลัก Copper Collins ช่วยรักษากล้ามเนื้อ"
             },
@@ -1785,19 +1778,19 @@
               "day": 3,
               "label": "KB/DB Cardio Chipper",
               "labelTh": "คาร์ดิโอจับเวลา (เคตเทิลเบล)",
-              "anchorRecipeId": "pour-197",
-              "finisherRecipeId": "pour-177",
+              "anchorRecipeId": "aperol-spritz",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
-                "pour-197",
-                "pour-177"
+                "aperol-spritz",
+                "pour-178"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 35,
-              "overloadTarget": "3 Rounds (270 reps) • Log clock time",
-              "overloadTargetTh": "3 รอบ (270 ครั้ง) • จดเวลาตั้งต้น",
-              "note": "Anchor: Satin Cooler + Iron Abs obliques.",
-              "noteTh": "เมนูหลัก Satin Cooler + ท้องข้าง Iron Abs"
+              "estMins": 27,
+              "overloadTarget": "21-15-9 (180 reps) • Log clock time",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • จดเวลาตั้งต้น",
+              "note": "Anchor: Aperol Spritz KB swings/thrusters + Pivot Spritz obliques.",
+              "noteTh": "เมนูหลัก Aperol Spritz สวิงและทรัสเตอร์ + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 4,
@@ -1811,11 +1804,11 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "8 Brackets (6m) • Crisp 20s bursts",
-              "overloadTargetTh": "8 ช่วง (6 นาที) • ลุย 20 วิให้คม",
+              "estMins": 20,
+              "overloadTarget": "1 Round (4m) • Crisp 20s bursts",
+              "overloadTargetTh": "1 รอบ (4 นาที) • ลุย 20 วิให้คม",
               "note": "Anchor: Bossa Nova Fizz Tabata + Chroma Sour mobility.",
-              "noteTh": "เมนูหลักทาบาตะ Bossa Nova Fizz + ยืดเหยียด"
+              "noteTh": "เมนูหลักทาบาตะ Bossa Nova Fizz + ยืดเหยียด Chroma Sour"
             }
           ]
         },
@@ -1823,62 +1816,62 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
               "label": "Aerobic AMRAP + Core",
               "labelTh": "คาร์ดิโอ AMRAP + แกนกลาง",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-178",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-194",
-                "pour-178"
+                "pour-172"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 28,
-              "overloadTarget": "AMRAP 20m • Hold W1 round pace",
-              "overloadTargetTh": "AMRAP 20 นาที • คุมความเร็วรอบให้เท่า W1",
-              "note": "Extend Velvet Spritz to 20m; breathe rhythmically.",
-              "noteTh": "เพิ่มเวลาเป็น 20 นาที คุมลมหายใจเป็นจังหวะ"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Hold W1 round pace",
+              "overloadTargetTh": "AMRAP 18 นาที • คุมความเร็วรอบให้เท่า W1",
+              "note": "Extend Velvet Spritz to 18m + Dewy Paloma core Tabata.",
+              "noteTh": "เพิ่มเวลา Velvet Spritz เป็น 18 นาที + ทาบาตะท้อง Dewy Paloma"
             },
             {
               "day": 2,
               "label": "Strength-Endurance Support",
               "labelTh": "เวทสร้างความอึดรักษากล้าม",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-155",
+              "finisherRecipeId": "pour-204",
               "recipeIds": [
                 "pour-132",
-                "pour-155"
+                "pour-204"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "EMOM 20m • +1–2 kg DBs",
-              "overloadTargetTh": "EMOM 20 นาที • เพิ่มดัมเบล 1–2 กก.",
-              "note": "Add 4 mins + Vesper Royale upper Tabata.",
-              "noteTh": "เพิ่ม 4 นาที + ทาบาตะช่วงบน Vesper Royale"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • +1–2 kg DBs",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • เพิ่มดัมเบล 1–2 กก.",
+              "note": "Add 1 round (5 rounds, 24m) + Smoked Martini upper Tabata.",
+              "noteTh": "เพิ่มอีก 1 รอบ (5 รอบ 24 นาที) + ทาบาตะช่วงบน Smoked Martini"
             },
             {
               "day": 3,
               "label": "KB/DB Cardio Chipper",
               "labelTh": "คาร์ดิโอจับเวลา (เคตเทิลเบล)",
-              "anchorRecipeId": "pour-197",
-              "finisherRecipeId": "pour-177",
+              "anchorRecipeId": "aperol-spritz",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
-                "pour-197",
-                "pour-177"
+                "aperol-spritz",
+                "pour-172"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 35,
-              "overloadTarget": "3 Rounds • Beat W1 time by 30–60s",
-              "overloadTargetTh": "3 รอบ • ทำเวลาเร็วกว่า W1 30–60 วิ",
-              "note": "Cut rest breaks on Satin Cooler + obliques.",
-              "noteTh": "ลดเวลาพักระหว่างท่าเพื่อทำเวลาให้ดีขึ้น"
+              "estMins": 27,
+              "overloadTarget": "21-15-9 (180 reps) • Beat W1 time by 30–60s",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • ทำเวลาเร็วกว่า W1 30–60 วิ",
+              "note": "Cut rest breaks on Aperol Spritz + Dewy Paloma core.",
+              "noteTh": "ลดเวลาพักระหว่างท่าใน Aperol Spritz + ทาบาตะท้อง Dewy Paloma"
             },
             {
               "day": 4,
@@ -1892,11 +1885,11 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "12 Brackets (9m) • Steady speed",
-              "overloadTargetTh": "12 ช่วง (9 นาที) • คุมความเร็วสม่ำเสมอ",
-              "note": "Jump to 12 brackets + hip/thoracic mobility.",
-              "noteTh": "เพิ่มเป็น 12 ช่วง + ยืดสะโพกและช่วงอก"
+              "estMins": 25,
+              "overloadTarget": "2 Rounds (9m) • Steady speed",
+              "overloadTargetTh": "2 รอบ (9 นาที) • คุมความเร็วสม่ำเสมอ",
+              "note": "Jump to 2 rounds (9m) + Chroma Sour hip/thoracic mobility.",
+              "noteTh": "เพิ่มเป็น 2 รอบ (9 นาที) + ยืดสะโพกและช่วงอก Chroma Sour"
             }
           ]
         },
@@ -1919,11 +1912,11 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 25m • Peak engine + Core Tabata",
-              "overloadTargetTh": "AMRAP 25 นาที • พีคความอึด + ทาบาตะท้อง",
-              "note": "Peak 25m aerobic burn + Dewy Paloma core.",
-              "noteTh": "พีคคาร์ดิโอ 25 นาที + ทาบาตะท้อง Dewy Paloma"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Peak engine + Core Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • พีคความอึด + ทาบาตะท้อง",
+              "note": "Peak 22m aerobic burn + Dewy Paloma core Tabata.",
+              "noteTh": "พีคคาร์ดิโอ 22 นาที + ทาบาตะท้อง Dewy Paloma"
             },
             {
               "day": 2,
@@ -1937,47 +1930,47 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "EMOM 24m • Peak strength support",
-              "overloadTargetTh": "EMOM 24 นาที • พีคเวทพยุงกล้ามเนื้อ",
-              "note": "Peak 24m EMOM + Smoked Martini upper Tabata.",
-              "noteTh": "พีค 24 นาที + ทาบาตะช่วงบน Smoked Martini"
+              "estMins": 38,
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak strength support",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • พีคเวทพยุงกล้ามเนื้อ",
+              "note": "Peak 6-round (29m) Copper Collins + Smoked Martini upper Tabata.",
+              "noteTh": "พีค 6 รอบ (29 นาที) + ทาบาตะช่วงบน Smoked Martini"
             },
             {
               "day": 3,
               "label": "KB/DB Cardio Chipper",
               "labelTh": "คาร์ดิโอจับเวลา (เคตเทิลเบล)",
-              "anchorRecipeId": "pour-197",
-              "finisherRecipeId": "pour-170",
+              "anchorRecipeId": "aperol-spritz",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
-                "pour-197",
-                "pour-170"
+                "aperol-spritz",
+                "pour-172"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 35,
-              "overloadTarget": "3 Rounds • Heavier KB, fastest pace",
-              "overloadTargetTh": "3 รอบ • เพิ่มน้ำหนักสวิง เร่งสปีดเต็มที่",
-              "note": "Peak KB swing power + Serene Sour abs.",
-              "noteTh": "พีคพลังสวิง + ปิดท้ายหน้าท้อง Serene Sour"
+              "estMins": 27,
+              "overloadTarget": "21-15-9 (180 reps) • Heavier KB, fastest pace",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • เพิ่มน้ำหนักสวิง เร่งสปีดเต็มที่",
+              "note": "Peak KB swing power on Aperol Spritz + Dewy Paloma core.",
+              "noteTh": "พีคพลังสวิงใน Aperol Spritz + ปิดท้ายหน้าท้อง Dewy Paloma"
             },
             {
               "day": 4,
               "label": "Tabata Intervals + Mobility",
               "labelTh": "ทาบาตะอินเทอร์วัล + ยืดเหยียด",
               "anchorRecipeId": "pour-196",
-              "finisherRecipeId": "pour-160",
+              "finisherRecipeId": "pour-201",
               "recipeIds": [
                 "pour-196",
-                "pour-160"
+                "pour-201"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 24,
-              "overloadTarget": "16 Brackets (12m) • Peak Tabata",
-              "overloadTargetTh": "16 ช่วง (12 นาที) • พีคทาบาตะจัดเต็ม",
-              "note": "Peak 16 brackets + Kinetix Fizz cardio Tabata.",
-              "noteTh": "พีค 16 ช่วง + เสริมทาบาตะ Kinetix Fizz"
+              "estMins": 23,
+              "overloadTarget": "3 Rounds (14m) • Peak Tabata",
+              "overloadTargetTh": "3 รอบ (14 นาที) • พีคทาบาตะจัดเต็ม",
+              "note": "Peak 3 rounds (14m) Bossa Nova Fizz + Velvet Gimlet Tabata.",
+              "noteTh": "พีค 3 รอบ (14 นาที) Bossa Nova Fizz + เสริมทาบาตะ Velvet Gimlet"
             }
           ]
         },
@@ -1999,7 +1992,7 @@
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 18,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest & beat W1 rounds",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำทำลายสถิติ W1",
               "note": "Drop finisher and crush your W1 Velvet Spritz score.",
@@ -2010,53 +2003,52 @@
               "label": "Strength-Endurance Support",
               "labelTh": "เวทสร้างความอึดรักษากล้าม",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-192",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-132",
-                "pour-192"
+                "pour-132"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 36,
-              "overloadTarget": "EMOM 16m • Smooth retest + Posture",
-              "overloadTargetTh": "EMOM 16 นาที • เก็บงาน + ปรับบุคลิกภาพ",
-              "note": "Light 16m retest + Afterparty Posture.",
-              "noteTh": "ทดสอบ 16 นาที + คลายบ่าไหล่ Afterparty Posture"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Smooth retest",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ทดสอบซ้ำแบบสบายๆ",
+              "note": "Light 4-round (19m) Copper Collins retest + Velvet Posture Reset.",
+              "noteTh": "ทดสอบ 4 รอบ (19 นาที) แล้วคลายบ่าไหล่ด้วย Velvet Posture Reset"
             },
             {
               "day": 3,
               "label": "KB/DB Cardio Chipper",
               "labelTh": "คาร์ดิโอจับเวลา (เคตเทิลเบล)",
-              "anchorRecipeId": "pour-197",
+              "anchorRecipeId": "aperol-spritz",
               "finisherRecipeId": null,
               "recipeIds": [
-                "pour-197"
+                "aperol-spritz"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 20,
-              "overloadTarget": "3 Rounds • Retest clock time fresh",
-              "overloadTargetTh": "3 รอบ • ทดสอบเวลาซ้ำแบบสดชื่น",
-              "note": "Drop finisher and see how fast 3 rounds feel now.",
-              "noteTh": "พักท่าเสริมแล้วลองจับเวลา 3 รอบเทียบกับ W1"
+              "estMins": 18,
+              "overloadTarget": "21-15-9 (180 reps) • Retest clock time fresh",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • ทดสอบเวลาซ้ำแบบสดชื่น",
+              "note": "Drop finisher and see how fast 21-15-9 feels now.",
+              "noteTh": "พักท่าเสริมแล้วลองจับเวลา 21-15-9 เทียบกับ W1"
             },
             {
               "day": 4,
               "label": "Tabata Intervals + Mobility",
               "labelTh": "ทาบาตะอินเทอร์วัล + ยืดเหยียด",
               "anchorRecipeId": "pour-196",
-              "finisherRecipeId": "pour-167",
+              "finisherRecipeId": "pour-163",
               "recipeIds": [
                 "pour-196",
-                "pour-167"
+                "pour-163"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 27,
-              "overloadTarget": "8 Brackets (6m) • Easy flush + Breath",
-              "overloadTargetTh": "8 ช่วง (6 นาที) • คลายตัว + ฝึกหายใจ",
-              "note": "Breezy 8 brackets + Breeze Mojito breath reset.",
-              "noteTh": "ทาบาตะเบา 8 ช่วง + ฝึกหายใจผ่อนคลาย"
+              "estMins": 20,
+              "overloadTarget": "1 Round (4m) • Easy flush + Mobility",
+              "overloadTargetTh": "1 รอบ (4 นาที) • คลายตัว + ยืดเหยียด",
+              "note": "Breezy 1 round (4m) + Chroma Sour gentle mobility unwind.",
+              "noteTh": "ทาบาตะเบา 1 รอบ (4 นาที) + ยืดเหยียดผ่อนคลาย Chroma Sour"
             }
           ]
         }
@@ -2078,8 +2070,8 @@
         "frequencyTh": "4 วัน / สัปดาห์ (เช่น จันทร์ / อังคาร / พฤหัส / เสาร์)",
         "intensity": "Active to Energetic",
         "intensityTh": "กระฉับกระเฉงถึงจัดเต็ม",
-        "time": "18–30 min / session",
-        "timeTh": "18–30 นาที / เซสชัน",
+        "time": "15–38 min / session",
+        "timeTh": "15–38 นาที / เซสชัน",
         "type": "100% Bodyweight Cardio Anchors + Full-Body/Core Support",
         "typeTh": "เมนูหลักคาร์ดิโอบอดี้เวต 100% + เวททั่วร่างและแกนกลาง"
       },
@@ -2113,9 +2105,9 @@
                 "pour-194",
                 "pour-178"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 28,
+              "estMins": 24,
               "overloadTarget": "AMRAP 15m • Log baseline rounds",
               "overloadTargetTh": "AMRAP 15 นาที • จดจำนวนรอบตั้งต้น",
               "note": "Anchor: Velvet Spritz + Pivot Spritz core Tabata.",
@@ -2132,29 +2124,29 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 20,
-              "overloadTarget": "AMRAP 15m • Clean squats & walkouts",
-              "overloadTargetTh": "AMRAP 15 นาที • สควอทและวอล์กเอาต์คมชัด",
+              "estMins": 15,
+              "overloadTarget": "AMRAP 15m • Clean squats & bridges",
+              "overloadTargetTh": "AMRAP 15 นาที • สควอทและกลูทบริดจ์คมชัด",
               "note": "Anchor: Amber Sidecar keeps full-body strength sharp.",
               "noteTh": "เมนูหลัก Amber Sidecar รักษาความแข็งแรงทั่วร่าง"
             },
             {
               "day": 3,
-              "label": "Paced Cardio EMOM + Abs",
-              "labelTh": "คาร์ดิโอ EMOM + หน้าท้อง",
+              "label": "Paced Cardio EMOM + Core",
+              "labelTh": "คาร์ดิโอ EMOM + แกนกลาง",
               "anchorRecipeId": "pour-195",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-195",
-                "pour-177"
+                "pour-178"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 31,
-              "overloadTarget": "EMOM 16m • 30s work / 30s rest",
-              "overloadTargetTh": "EMOM 16 นาที • ลุย 30 วิ พัก 30 วิ",
-              "note": "Anchor: Sunset Rickey EMOM + Iron Abs obliques.",
-              "noteTh": "เมนูหลัก Sunset Rickey + ท้องข้าง Iron Abs"
+              "estMins": 28,
+              "overloadTarget": "EMOM 4 Rounds (19m) • 30s work / 30s rest",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ลุย 30 วิ พัก 30 วิ",
+              "note": "Anchor: Sunset Rickey EMOM + Pivot Spritz oblique Tabata.",
+              "noteTh": "เมนูหลัก Sunset Rickey + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 4,
@@ -2166,13 +2158,13 @@
                 "pour-196",
                 "pour-163"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "8 Brackets (6m) • Smooth rhythm",
-              "overloadTargetTh": "8 ช่วง (6 นาที) • จังหวะลื่นไหล",
+              "estMins": 20,
+              "overloadTarget": "1 Round (4m) • Smooth rhythm",
+              "overloadTargetTh": "1 รอบ (4 นาที) • จังหวะลื่นไหล",
               "note": "Anchor: Bossa Nova Fizz + Chroma Sour mobility.",
-              "noteTh": "เมนูหลักทาบาตะ Bossa Nova Fizz + ยืดเหยียด"
+              "noteTh": "เมนูหลักทาบาตะ Bossa Nova Fizz + ยืดเหยียด Chroma Sour"
             }
           ]
         },
@@ -2180,26 +2172,26 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
               "label": "Aerobic AMRAP + Core",
               "labelTh": "คาร์ดิโอ AMRAP + แกนกลาง",
               "anchorRecipeId": "pour-194",
-              "finisherRecipeId": "pour-178",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-194",
-                "pour-178"
+                "pour-172"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 28,
-              "overloadTarget": "AMRAP 20m • Faster footwork",
-              "overloadTargetTh": "AMRAP 20 นาที • เร่งสเต็ปเท้าไวขึ้น",
-              "note": "Extend to 20m; keep landings light and quiet.",
-              "noteTh": "เพิ่มเป็น 20 นาที ลงเท้าให้นุ่มและเบา"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Faster footwork",
+              "overloadTargetTh": "AMRAP 18 นาที • เร่งสเต็ปเท้าไวขึ้น",
+              "note": "Extend Velvet Spritz to 18m + Dewy Paloma core Tabata.",
+              "noteTh": "เพิ่ม Velvet Spritz เป็น 18 นาที + ทาบาตะท้อง Dewy Paloma"
             },
             {
               "day": 2,
@@ -2213,29 +2205,29 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 20m • Beat W1 pace + Upper",
-              "overloadTargetTh": "AMRAP 20 นาที • เร็วกว่า W1 + ช่วงบน",
-              "note": "Add 5m + Velvet Gimlet upper Tabata.",
-              "noteTh": "เพิ่ม 5 นาที + ทาบาตะช่วงบน Velvet Gimlet"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Beat W1 pace + Upper",
+              "overloadTargetTh": "AMRAP 18 นาที • เร็วกว่า W1 + ช่วงบน",
+              "note": "Extend Amber Sidecar to 18m + Velvet Gimlet upper Tabata.",
+              "noteTh": "ขยาย Amber Sidecar เป็น 18 นาที + ทาบาตะช่วงบน Velvet Gimlet"
             },
             {
               "day": 3,
-              "label": "Paced Cardio EMOM + Abs",
-              "labelTh": "คาร์ดิโอ EMOM + หน้าท้อง",
+              "label": "Paced Cardio EMOM + Core",
+              "labelTh": "คาร์ดิโอ EMOM + แกนกลาง",
               "anchorRecipeId": "pour-195",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-195",
-                "pour-177"
+                "pour-172"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 31,
-              "overloadTarget": "EMOM 20m • Sharper cadence",
-              "overloadTargetTh": "EMOM 20 นาที • เร่งจังหวะคมขึ้น",
-              "note": "Build to 20m EMOM + obliques.",
-              "noteTh": "เพิ่มเป็น 20 นาที คงแกนกลางด้านข้าง"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • Sharper cadence",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • เร่งจังหวะคมขึ้น",
+              "note": "Build Sunset Rickey to 5 rounds (24m) + Dewy Paloma core.",
+              "noteTh": "เพิ่ม Sunset Rickey เป็น 5 รอบ (24 นาที) + ทาบาตะท้อง Dewy Paloma"
             },
             {
               "day": 4,
@@ -2247,13 +2239,13 @@
                 "pour-196",
                 "pour-163"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "12 Brackets (9m) • Faster skater hops",
-              "overloadTargetTh": "12 ช่วง (9 นาที) • สเก็ตฮอปไวขึ้น",
-              "note": "Step up to 12 brackets + hip/spine mobility.",
-              "noteTh": "เพิ่มเป็น 12 ช่วง + ยืดสะโพกและหลัง"
+              "estMins": 25,
+              "overloadTarget": "2 Rounds (9m) • Crisp fast squats & kicks",
+              "overloadTargetTh": "2 รอบ (9 นาที) • สควอทและดีดส้นเท้าคมชัด",
+              "note": "Step up Bossa Nova Fizz to 2 rounds (9m) + Chroma Sour mobility.",
+              "noteTh": "เพิ่ม Bossa Nova Fizz เป็น 2 รอบ (9 นาที) + ยืดเหยียด Chroma Sour"
             }
           ]
         },
@@ -2274,13 +2266,13 @@
                 "pour-194",
                 "pour-172"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 25m • Peak sweat + Core Tabata",
-              "overloadTargetTh": "AMRAP 25 นาที • เรียกเหงื่อพีค + ทาบาตะท้อง",
-              "note": "Peak 25m cardio + Dewy Paloma core blast.",
-              "noteTh": "พีคคาร์ดิโอ 25 นาที + ทาบาตะท้อง Dewy Paloma"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Peak sweat + Core Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • เรียกเหงื่อพีค + ทาบาตะท้อง",
+              "note": "Peak 22m Velvet Spritz + Dewy Paloma core blast.",
+              "noteTh": "พีคคาร์ดิโอ 22 นาที + ทาบาตะท้อง Dewy Paloma"
             },
             {
               "day": 2,
@@ -2294,47 +2286,47 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 25m • Peak volume + Upper Tabata",
-              "overloadTargetTh": "AMRAP 25 นาที • ปริมาณพีค + ทาบาตะช่วงบน",
-              "note": "Peak 25m full-body + Vesper Royale Tabata.",
-              "noteTh": "พีคทั่วร่าง 25 นาที + ทาบาตะช่วงบน"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Peak volume + Upper Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • ปริมาณพีค + ทาบาตะช่วงบน",
+              "note": "Peak 22m Amber Sidecar + Vesper Royale upper Tabata.",
+              "noteTh": "พีคทั่วร่าง 22 นาที + ทาบาตะช่วงบน Vesper Royale"
             },
             {
               "day": 3,
-              "label": "Paced Cardio EMOM + Abs",
-              "labelTh": "คาร์ดิโอ EMOM + หน้าท้อง",
+              "label": "Paced Cardio EMOM + Core",
+              "labelTh": "คาร์ดิโอ EMOM + แกนกลาง",
               "anchorRecipeId": "pour-195",
-              "finisherRecipeId": "pour-170",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
                 "pour-195",
-                "pour-170"
+                "pour-172"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 31,
-              "overloadTarget": "EMOM 24m • Peak stamina",
-              "overloadTargetTh": "EMOM 24 นาที • พีคความอึดเต็มพิกัด",
-              "note": "Peak 24m cardio EMOM + Serene Sour abs.",
-              "noteTh": "พีคคาร์ดิโอ 24 นาที + หน้าท้อง Serene Sour"
+              "estMins": 38,
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak stamina",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • พีคความอึดเต็มพิกัด",
+              "note": "Peak 6-round (29m) Sunset Rickey + Dewy Paloma core Tabata.",
+              "noteTh": "พีคคาร์ดิโอ 6 รอบ (29 นาที) + ทาบาตะท้อง Dewy Paloma"
             },
             {
               "day": 4,
               "label": "Tabata Intervals + Mobility",
               "labelTh": "ทาบาตะอินเทอร์วัล + ยืดเหยียด",
               "anchorRecipeId": "pour-196",
-              "finisherRecipeId": "pour-160",
+              "finisherRecipeId": "pour-201",
               "recipeIds": [
                 "pour-196",
-                "pour-160"
+                "pour-201"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 24,
-              "overloadTarget": "16 Brackets (12m) • Peak Tabata",
-              "overloadTargetTh": "16 ช่วง (12 นาที) • พีคทาบาตะ",
-              "note": "Peak 16 brackets + Kinetix Fizz cardio Tabata.",
-              "noteTh": "พีค 16 ช่วง + เสริมทาบาตะ Kinetix Fizz"
+              "estMins": 23,
+              "overloadTarget": "3 Rounds (14m) • Peak Tabata",
+              "overloadTargetTh": "3 รอบ (14 นาที) • พีคทาบาตะ",
+              "note": "Peak 3 rounds (14m) Bossa Nova Fizz + Velvet Gimlet Tabata.",
+              "noteTh": "พีค 3 รอบ (14 นาที) + เสริมทาบาตะ Velvet Gimlet"
             }
           ]
         },
@@ -2354,66 +2346,65 @@
               "recipeIds": [
                 "pour-194"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 18,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest & beat W1",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำทำลายสถิติ W1",
-              "note": "Drop finisher and beat your Week 1 round count.",
-              "noteTh": "พักท่าเสริมแล้วทุบสถิติสัปดาห์ที่ 1"
+              "note": "Drop finisher and beat your Week 1 Velvet Spritz round count.",
+              "noteTh": "พักท่าเสริมแล้วทุบสถิติ Velvet Spritz สัปดาห์ที่ 1"
             },
             {
               "day": 2,
               "label": "Bodyweight Strength Support",
               "labelTh": "บอดี้เวตเสริมความแข็งแรง",
               "anchorRecipeId": "pour-134",
-              "finisherRecipeId": "pour-202",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-134",
-                "pour-202"
+                "pour-134"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 36,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Smooth retest + Posture",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำ + ปรับบ่าไหล่",
-              "note": "Light 15m retest + Linen Highball posture.",
-              "noteTh": "ทดสอบ 15 นาที + คลายบ่าไหล่ Linen Highball"
+              "note": "Light 15m Amber Sidecar retest + Velvet Posture Reset cool-down.",
+              "noteTh": "ทดสอบ 15 นาที แล้วคลายบ่าไหล่ด้วย Velvet Posture Reset"
             },
             {
               "day": 3,
-              "label": "Paced Cardio EMOM + Abs",
-              "labelTh": "คาร์ดิโอ EMOM + หน้าท้อง",
+              "label": "Paced Cardio EMOM + Core",
+              "labelTh": "คาร์ดิโอ EMOM + แกนกลาง",
               "anchorRecipeId": "pour-195",
               "finisherRecipeId": null,
               "recipeIds": [
                 "pour-195"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 16,
-              "overloadTarget": "EMOM 16m • Fresh retest",
-              "overloadTargetTh": "EMOM 16 นาที • ทดสอบซ้ำแบบสดชื่น",
-              "note": "Drop finisher—feel how easy 16m feels now.",
-              "noteTh": "ตัดท่าเสริมแล้วสัมผัสความอึดที่เพิ่มขึ้น"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Fresh retest",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ทดสอบซ้ำแบบสดชื่น",
+              "note": "Drop finisher—feel how smooth 4 rounds (19m) feel now.",
+              "noteTh": "ตัดท่าเสริมแล้วสัมผัสความอึดที่เพิ่มขึ้นใน 4 รอบ (19 นาที)"
             },
             {
               "day": 4,
               "label": "Tabata Intervals + Mobility",
               "labelTh": "ทาบาตะอินเทอร์วัล + ยืดเหยียด",
               "anchorRecipeId": "pour-196",
-              "finisherRecipeId": "pour-167",
+              "finisherRecipeId": "pour-163",
               "recipeIds": [
                 "pour-196",
-                "pour-167"
+                "pour-163"
               ],
-              "warmupId": "disco-primer-cardio-rhythm",
+              "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 27,
-              "overloadTarget": "8 Brackets (6m) • Light flush + Breath",
-              "overloadTargetTh": "8 ช่วง (6 นาที) • คลายตัว + ฝึกหายใจ",
-              "note": "Easy 8 brackets + Breeze Mojito breath reset.",
-              "noteTh": "ทาบาตะเบา 8 ช่วง + ฝึกหายใจผ่อนคลาย"
+              "estMins": 20,
+              "overloadTarget": "1 Round (4m) • Light flush + Mobility",
+              "overloadTargetTh": "1 รอบ (4 นาที) • คลายตัว + ยืดเหยียด",
+              "note": "Easy 1 round (4m) + Chroma Sour gentle mobility unwind.",
+              "noteTh": "ทาบาตะเบา 1 รอบ (4 นาที) + ยืดเหยียดผ่อนคลาย Chroma Sour"
             }
           ]
         }
@@ -2435,8 +2426,8 @@
         "frequencyTh": "3 วัน / สัปดาห์ (เช่น จันทร์ / พุธ / ศุกร์)",
         "intensity": "Low to Moderate (Zero-Stress Progression)",
         "intensityTh": "เบาถึงปานกลาง (ไต่ระดับสบายๆ ไม่กดดัน)",
-        "time": "16–28 min / session",
-        "timeTh": "16–28 นาที / เซสชัน",
+        "time": "14–33 min / session",
+        "timeTh": "14–33 นาที / เซสชัน",
         "type": "Beginner-Friendly Strength, Posture, Core & Zero-Jump Cardio",
         "typeTh": "เวทมือใหม่ ปรับบุคลิกภาพ แกนกลาง และคาร์ดิโอไม่กระโดด"
       },
@@ -2471,47 +2462,46 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 16,
-              "overloadTarget": "EMOM 16m • Bodyweight or light DBs",
-              "overloadTargetTh": "EMOM 16 นาที • บอดี้เวตหรือดัมเบลเบา",
-              "note": "Anchor: Chamomile Highball—zero jumping, slow control.",
-              "noteTh": "เมนูหลัก Chamomile Highball ไม่กระโดด คุมจังหวะช้า"
+              "estMins": 14,
+              "overloadTarget": "EMOM 3 Rounds (14m) • Bodyweight or light DBs",
+              "overloadTargetTh": "EMOM 3 รอบ (14 นาที) • บอดี้เวตหรือดัมเบลเบา",
+              "note": "Anchor: Chamomile Highball—zero jumping, slow 3s control.",
+              "noteTh": "เมนูหลัก Chamomile Highball ไม่กระโดด คุมจังหวะช้า 3 วิ"
             },
             {
               "day": 2,
               "label": "Upper Posture & Core",
               "labelTh": "ช่วงบนและแกนกลาง",
-              "anchorRecipeId": "pour-200",
-              "finisherRecipeId": "pour-163",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-200",
-                "pour-163"
+                "pour-202"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 15m • Incline/knee push-ups OK",
-              "overloadTargetTh": "AMRAP 15 นาที • วิดพื้นวางเข่าหรือพิงขอบได้",
-              "note": "Anchor: Copper Mule upper + Chroma Sour mobility.",
-              "noteTh": "เมนูหลัก Copper Mule + ยืดเหยียด Chroma Sour"
+              "estMins": 14,
+              "overloadTarget": "EMOM 3 Rounds (14m) • Knee or incline push-ups OK",
+              "overloadTargetTh": "EMOM 3 รอบ (14 นาที) • วิดพื้นวางเข่าหรือพิงขอบได้",
+              "note": "Anchor: Linen Highball upper push, posture & core EMOM.",
+              "noteTh": "เมนูหลัก Linen Highball ฝึกช่วงบน สะบัก และแกนกลาง"
             },
             {
               "day": 3,
               "label": "Zero-Jump Cardio & Hips",
               "labelTh": "คาร์ดิโอไม่กระโดดและสะโพก",
-              "anchorRecipeId": "pour-198",
-              "finisherRecipeId": "paloma",
+              "anchorRecipeId": "pour-120",
+              "finisherRecipeId": "pour-209",
               "recipeIds": [
-                "pour-198",
-                "paloma"
+                "pour-120",
+                "pour-209"
               ],
-              "warmupId": "lounge-mobility-flow-hips-t-spine",
+              "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 15m • Conversational pace",
-              "overloadTargetTh": "AMRAP 15 นาที • จังหวะสบายๆ ไม่หอบ",
-              "note": "Anchor: Amber Groove zero-jump cardio + Paloma hips.",
-              "noteTh": "เมนูหลักคาร์ดิโอไม่กระโดด Amber Groove + คลายสะโพก"
+              "estMins": 23,
+              "overloadTarget": "1 Round (4m) • Smooth air punches & squats",
+              "overloadTargetTh": "1 รอบ (4 นาที) • ชกลมและสควอทจังหวะสบาย",
+              "note": "Anchor: Sage Sour low-impact Tabata + Amber Tonic hip mobility EMOM.",
+              "noteTh": "เมนูหลัก Sage Sour คาร์ดิโอไร้แรงกระแทก + คลายสะโพก Amber Tonic"
             }
           ]
         },
@@ -2519,62 +2509,61 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
               "label": "Restorative Full Body",
               "labelTh": "ทั่วร่างฟื้นฟูและคุมฟอร์ม",
               "anchorRecipeId": "chamomile-highball",
-              "finisherRecipeId": "pour-175",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "chamomile-highball",
-                "pour-175"
+                "chamomile-highball"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "EMOM 20m • Keep slow 3s tempo",
-              "overloadTargetTh": "EMOM 20 นาที • คงจังหวะช้า 3 วิ",
-              "note": "Add 4 mins + Mellow Tonic deep core.",
-              "noteTh": "เพิ่ม 4 นาที + แกนกลางชั้นลึก Mellow Tonic"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Keep slow 3s tempo",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • คงจังหวะช้า 3 วิ",
+              "note": "Step up Chamomile Highball to 4 rounds (19m) with steady control.",
+              "noteTh": "เพิ่ม Chamomile Highball เป็น 4 รอบ (19 นาที) คุมจังหวะสม่ำเสมอ"
             },
             {
               "day": 2,
               "label": "Upper Posture & Core",
               "labelTh": "ช่วงบนและแกนกลาง",
-              "anchorRecipeId": "pour-200",
-              "finisherRecipeId": "pour-163",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
-                "pour-200",
-                "pour-163"
+                "pour-202",
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 20m • Beat W1 round count",
-              "overloadTargetTh": "AMRAP 20 นาที • ทำรอบให้มากกว่า W1",
-              "note": "Extend to 20m + keep hip/thoracic mobility.",
-              "noteTh": "ขยายเป็น 20 นาที คงท่ายืดเหยียด"
+              "estMins": 28,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Steady push-ups & plank",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • วิดพื้นและแพลงก์มั่นคง",
+              "note": "Build Linen Highball to 4 rounds (19m) + Pivot Spritz core Tabata.",
+              "noteTh": "เพิ่ม Linen Highball เป็น 4 รอบ (19 นาที) + ทาบาตะท้อง Pivot Spritz"
             },
             {
               "day": 3,
               "label": "Zero-Jump Cardio & Hips",
               "labelTh": "คาร์ดิโอไม่กระโดดและสะโพก",
-              "anchorRecipeId": "pour-198",
-              "finisherRecipeId": "paloma",
+              "anchorRecipeId": "pour-120",
+              "finisherRecipeId": "pour-209",
               "recipeIds": [
-                "pour-198",
-                "paloma"
+                "pour-120",
+                "pour-209"
               ],
-              "warmupId": "lounge-mobility-flow-hips-t-spine",
+              "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 20m • Brisker marching punches",
-              "overloadTargetTh": "AMRAP 20 นาที • ย่ำเท้าชกสลับไวขึ้น",
-              "note": "Build to 20m cardio + gentle hip/glute flow.",
-              "noteTh": "เพิ่มคาร์ดิโอเป็น 20 นาที + ก้นและสะโพก"
+              "estMins": 28,
+              "overloadTarget": "2 Rounds (9m) • Brisker air punches & squats",
+              "overloadTargetTh": "2 รอบ (9 นาที) • ชกลมและสควอทคล่องขึ้น",
+              "note": "Step up Sage Sour to 2 rounds (9m) + Amber Tonic hip/glute EMOM.",
+              "noteTh": "เพิ่ม Sage Sour เป็น 2 รอบ (9 นาที) + EMOM คลายสะโพก Amber Tonic"
             }
           ]
         },
@@ -2590,54 +2579,53 @@
               "label": "Restorative Full Body",
               "labelTh": "ทั่วร่างฟื้นฟูและคุมฟอร์ม",
               "anchorRecipeId": "chamomile-highball",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-201",
               "recipeIds": [
                 "chamomile-highball",
-                "pour-177"
+                "pour-201"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 31,
-              "overloadTarget": "EMOM 24m • Try slightly heavier DBs",
-              "overloadTargetTh": "EMOM 24 นาที • ลองเพิ่มน้ำหนักเบาๆ",
-              "note": "Peak 24m restorative EMOM + Iron Abs obliques.",
-              "noteTh": "พีค 24 นาที + เสริมท้องข้าง Iron Abs"
+              "estMins": 33,
+              "overloadTarget": "EMOM 5 Rounds (24m) • Try slightly heavier DBs",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • ลองเพิ่มน้ำหนักเบาๆ",
+              "note": "Peak 5-round (24m) Chamomile Highball + Velvet Gimlet upper-core.",
+              "noteTh": "พีค 5 รอบ (24 นาที) Chamomile Highball + ทาบาตะ Velvet Gimlet"
             },
             {
               "day": 2,
               "label": "Upper Posture & Core",
               "labelTh": "ช่วงบนและแกนกลาง",
-              "anchorRecipeId": "pour-200",
-              "finisherRecipeId": "pour-170",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-200",
-                "pour-170"
+                "pour-202"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 31,
-              "overloadTarget": "AMRAP 25m • Cleaner push-up depth",
-              "overloadTargetTh": "AMRAP 25 นาที • คุมความลึกวิดพื้นให้สวย",
-              "note": "Peak 25m upper endurance + Serene Sour abs.",
-              "noteTh": "พีคความอึดช่วงบน 25 นาที + หน้าท้อง"
+              "estMins": 24,
+              "overloadTarget": "EMOM 5 Rounds (24m) • Cleaner push-up depth",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • คุมความลึกวิดพื้นให้สวย",
+              "note": "Peak 5-round (24m) Linen Highball upper endurance & core stability.",
+              "noteTh": "พีค 5 รอบ (24 นาที) Linen Highball เน้นความทนทานช่วงบนและแกนกลาง"
             },
             {
               "day": 3,
               "label": "Zero-Jump Cardio & Hips",
               "labelTh": "คาร์ดิโอไม่กระโดดและสะโพก",
-              "anchorRecipeId": "pour-198",
+              "anchorRecipeId": "pour-120",
               "finisherRecipeId": "pour-146",
               "recipeIds": [
-                "pour-198",
+                "pour-120",
                 "pour-146"
               ],
-              "warmupId": "lounge-mobility-flow-hips-t-spine",
+              "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 31,
-              "overloadTarget": "AMRAP 25m • Steady aerobic stamina",
-              "overloadTargetTh": "AMRAP 25 นาที • คุมความอึดต่อเนื่อง",
-              "note": "Peak 25m zone-2 cardio + Dusk Caipirinha glutes.",
-              "noteTh": "พีคคาร์ดิโอโซน 2 25 นาที + ก้นและสะโพก"
+              "estMins": 30,
+              "overloadTarget": "3 Rounds (14m) • Steady aerobic stamina",
+              "overloadTargetTh": "3 รอบ (14 นาที) • คุมความอึดต่อเนื่อง",
+              "note": "Peak 3 rounds (14m) Sage Sour + Dusk Caipirinha glutes & hips.",
+              "noteTh": "พีค 3 รอบ (14 นาที) Sage Sour + ปั้นก้นและสะโพก Dusk Caipirinha"
             }
           ]
         },
@@ -2659,47 +2647,46 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 16,
-              "overloadTarget": "EMOM 16m • Smooth retest, feel stronger",
-              "overloadTargetTh": "EMOM 16 นาที • ทดสอบซ้ำแบบมั่นใจ",
-              "note": "Clean 16m finish—notice how much steadier your form is.",
-              "noteTh": "ปิดจบ 16 นาทีอย่างสวยงามและมั่นคง"
+              "estMins": 14,
+              "overloadTarget": "EMOM 3 Rounds (14m) • Smooth retest, feel stronger",
+              "overloadTargetTh": "EMOM 3 รอบ (14 นาที) • ทดสอบซ้ำแบบมั่นใจ",
+              "note": "Clean 3-round (14m) finish—notice how much steadier your form is.",
+              "noteTh": "ปิดจบ 3 รอบ (14 นาที) อย่างสวยงามและมั่นคง"
             },
             {
               "day": 2,
               "label": "Upper Posture & Core",
               "labelTh": "ช่วงบนและแกนกลาง",
-              "anchorRecipeId": "pour-200",
-              "finisherRecipeId": "pour-192",
+              "anchorRecipeId": "pour-202",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-200",
-                "pour-192"
+                "pour-202"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 15m • Retest + Posture flow",
-              "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำ + ปรับหลังบน",
-              "note": "Retest 15m Copper Mule + Afterparty Posture.",
-              "noteTh": "ทดสอบ 15 นาที + คลายบ่าไหล่ Afterparty Posture"
+              "estMins": 14,
+              "overloadTarget": "EMOM 3 Rounds (14m) • Retest + Box Breathing",
+              "overloadTargetTh": "EMOM 3 รอบ (14 นาที) • ทดสอบซ้ำ + ฝึกหายใจ",
+              "note": "Retest 3-round (14m) Linen Highball + Velvet Posture Reset.",
+              "noteTh": "ทดสอบ 3 รอบ (14 นาที) แล้วคลายบ่าไหล่ใน Velvet Posture Reset"
             },
             {
               "day": 3,
               "label": "Zero-Jump Cardio & Hips",
               "labelTh": "คาร์ดิโอไม่กระโดดและสะโพก",
-              "anchorRecipeId": "pour-198",
-              "finisherRecipeId": "pour-167",
+              "anchorRecipeId": "pour-120",
+              "finisherRecipeId": "pour-163",
               "recipeIds": [
-                "pour-198",
-                "pour-167"
+                "pour-120",
+                "pour-163"
               ],
-              "warmupId": "lounge-mobility-flow-hips-t-spine",
+              "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 15m • Breezy flush + Breath",
-              "overloadTargetTh": "AMRAP 15 นาที • คาร์ดิโอเบา + ฝึกหายใจ",
-              "note": "Light 15m flush + Breeze Mojito breath reset.",
-              "noteTh": "คาร์ดิโอเบา 15 นาที + ฝึกหายใจผ่อนคลาย"
+              "estMins": 20,
+              "overloadTarget": "1 Round (4m) • Breezy flush + Mobility",
+              "overloadTargetTh": "1 รอบ (4 นาที) • คาร์ดิโอเบา + ยืดเหยียด",
+              "note": "Light 1 round (4m) Sage Sour + Chroma Sour gentle mobility.",
+              "noteTh": "คาร์ดิโอเบา 1 รอบ (4 นาที) + ยืดเหยียดผ่อนคลาย Chroma Sour"
             }
           ]
         }
@@ -2721,8 +2708,8 @@
         "frequencyTh": "5 วัน / สัปดาห์ (เช่น จันทร์ / อังคาร / พุธ / ศุกร์ / เสาร์)",
         "intensity": "Moderate to High (Progressive Overload + Built-in Recovery Day)",
         "intensityTh": "ปานกลางถึงเข้มข้น (ไต่ระดับชัดเจนพร้อมวันฟื้นฟู)",
-        "time": "18–32 min / session",
-        "timeTh": "18–32 นาที / เซสชัน",
+        "time": "15–37 min / session",
+        "timeTh": "15–37 นาที / เซสชัน",
         "type": "Upper / Lower / Cardio / Full Body / Posture & Mobility Anchors",
         "typeTh": "เมนูหลัก ช่วงบน / ช่วงล่าง / คาร์ดิโอ / ทั่วร่าง / บุคลิกภาพและยืดเหยียด"
       },
@@ -2757,7 +2744,7 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 18,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Moderate DBs, log rounds",
               "overloadTargetTh": "AMRAP 15 นาที • ดัมเบลกลาง จดจำนวนรอบ",
               "note": "Anchor: Prism Punch (shoulders, back, arms).",
@@ -2774,7 +2761,7 @@
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 20,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Moderate DB/KB, log rounds",
               "overloadTargetTh": "AMRAP 15 นาที • น้ำหนักกลาง จดจำนวนรอบ",
               "note": "Anchor: Echo Spritz (glutes, quads, hips).",
@@ -2784,19 +2771,19 @@
               "day": 3,
               "label": "Cardio + Core",
               "labelTh": "คาร์ดิโอ + แกนกลาง",
-              "anchorRecipeId": "pour-197",
+              "anchorRecipeId": "aperol-spritz",
               "finisherRecipeId": "pour-178",
               "recipeIds": [
-                "pour-197",
+                "aperol-spritz",
                 "pour-178"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "3 Rounds (270 reps) • Log clock time",
-              "overloadTargetTh": "3 รอบ (270 ครั้ง) • จดเวลาตั้งต้น",
-              "note": "Anchor: Satin Cooler cardio + Pivot Spritz core.",
-              "noteTh": "เมนูหลัก Satin Cooler + ทาบาตะท้อง Pivot Spritz"
+              "estMins": 27,
+              "overloadTarget": "21-15-9 (180 reps) • Log clock time",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • จดเวลาตั้งต้น",
+              "note": "Anchor: Aperol Spritz KB swing chipper + Pivot Spritz core.",
+              "noteTh": "เมนูหลัก Aperol Spritz สวิงเคตเทิลเบล + ทาบาตะท้อง Pivot Spritz"
             },
             {
               "day": 4,
@@ -2809,9 +2796,9 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 20,
-              "overloadTarget": "EMOM 16m • 20s rest per minute",
-              "overloadTargetTh": "EMOM 16 นาที • เหลือพัก 20 วิ/นาที",
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • 20s rest per minute",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • เหลือพัก 20 วิ/นาที",
               "note": "Anchor: Copper Collins full-body EMOM.",
               "noteTh": "เมนูหลัก Copper Collins ทั่วร่าง"
             },
@@ -2820,18 +2807,18 @@
               "label": "Posture, Back & Mobility",
               "labelTh": "บุคลิกภาพ หลังบน และยืดเหยียด",
               "anchorRecipeId": "pour-192",
-              "finisherRecipeId": "pour-163",
+              "finisherRecipeId": "pour-175",
               "recipeIds": [
                 "pour-192",
-                "pour-163"
+                "pour-175"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
               "estMins": 34,
               "overloadTarget": "AMRAP 15m • Slow scapular squeeze",
               "overloadTargetTh": "AMRAP 15 นาที • บีบสะบักช้าๆ ชัดๆ",
-              "note": "Anchor: Afterparty Posture + Chroma Sour mobility.",
-              "noteTh": "เมนูหลัก Afterparty Posture + ยืดเหยียด Chroma Sour"
+              "note": "Anchor: Afterparty Posture + Mellow Tonic deep core & hips.",
+              "noteTh": "เมนูหลัก Afterparty Posture + แกนกลางและสะโพก Mellow Tonic"
             }
           ]
         },
@@ -2839,62 +2826,62 @@
           "week": 2,
           "phase": "Week 2: Volume & Density",
           "phaseTh": "สัปดาห์ที่ 2: เพิ่มความหนาแน่นและปริมาณงาน",
-          "overloadCue": "Repeat the exact same anchor pours—step up duration/brackets or beat Week 1 rounds.",
-          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนช่วง หรือทำรอบให้มากกว่าสัปดาห์ที่ 1",
+          "overloadCue": "Repeat the exact same anchor pours—step up duration/rounds or beat Week 1 scores.",
+          "overloadCueTh": "เล่นเมนูหลักเดิมซ้ำ—เพิ่มเวลา/จำนวนรอบ หรือทำผลงานให้ดีกว่าสัปดาห์ที่ 1",
           "days": [
             {
               "day": 1,
               "label": "Upper Push/Pull",
               "labelTh": "ช่วงบน ผลัก-ดึง",
               "anchorRecipeId": "pour-151",
-              "finisherRecipeId": "pour-177",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-151",
-                "pour-177"
+                "pour-178"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 33,
-              "overloadTarget": "AMRAP 20m • Beat W1 pace + Obliques",
-              "overloadTargetTh": "AMRAP 20 นาที • เร็วกว่า W1 + ท้องข้าง",
-              "note": "Extend to 20m + Iron Abs oblique finisher.",
-              "noteTh": "เพิ่มเป็น 20 นาที + ท้องข้าง Iron Abs"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Beat W1 pace + Obliques",
+              "overloadTargetTh": "AMRAP 18 นาที • เร็วกว่า W1 + ท้องข้าง",
+              "note": "Extend Prism Punch to 18m + Pivot Spritz oblique Tabata.",
+              "noteTh": "เพิ่ม Prism Punch เป็น 18 นาที + ทาบาตะท้องข้าง Pivot Spritz"
             },
             {
               "day": 2,
               "label": "Lower Glutes & Quads",
               "labelTh": "ช่วงล่าง ก้นและต้นขา",
               "anchorRecipeId": "pour-143",
-              "finisherRecipeId": "pour-147",
+              "finisherRecipeId": "pour-210",
               "recipeIds": [
                 "pour-143",
-                "pour-147"
+                "pour-210"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 32,
-              "overloadTarget": "AMRAP 20m • Beat W1 pace + Leg Tabata",
-              "overloadTargetTh": "AMRAP 20 นาที • เร็วกว่า W1 + ทาบาตะขา",
-              "note": "Extend to 20m + Canyon Cooler leg Tabata.",
-              "noteTh": "เพิ่มเป็น 20 นาที + ทาบาตะขา Canyon Cooler"
+              "estMins": 27,
+              "overloadTarget": "AMRAP 18m • Beat W1 pace + Leg Tabata",
+              "overloadTargetTh": "AMRAP 18 นาที • เร็วกว่า W1 + ทาบาตะขา",
+              "note": "Extend Echo Spritz to 18m + Crimson Mule leg Tabata.",
+              "noteTh": "เพิ่ม Echo Spritz เป็น 18 นาที + ทาบาตะขา Crimson Mule"
             },
             {
               "day": 3,
               "label": "Cardio + Core",
               "labelTh": "คาร์ดิโอ + แกนกลาง",
-              "anchorRecipeId": "pour-197",
+              "anchorRecipeId": "aperol-spritz",
               "finisherRecipeId": "pour-178",
               "recipeIds": [
-                "pour-197",
+                "aperol-spritz",
                 "pour-178"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 30,
-              "overloadTarget": "3 Rounds • Beat W1 time by 30–60s",
-              "overloadTargetTh": "3 รอบ • ทำเวลาเร็วกว่า W1 30–60 วิ",
-              "note": "Cut transitions on Satin Cooler + core Tabata.",
-              "noteTh": "ลดเวลาพักระหว่างท่า + ทาบาตะท้อง"
+              "estMins": 27,
+              "overloadTarget": "21-15-9 (180 reps) • Beat W1 time by 30–60s",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • ทำเวลาเร็วกว่า W1 30–60 วิ",
+              "note": "Cut transitions on Aperol Spritz + Pivot Spritz core Tabata.",
+              "noteTh": "ลดเวลาพักระหว่างท่าใน Aperol Spritz + ทาบาตะท้อง"
             },
             {
               "day": 4,
@@ -2907,29 +2894,29 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 20,
-              "overloadTarget": "EMOM 20m • +1–2 kg DBs",
-              "overloadTargetTh": "EMOM 20 นาที • เพิ่มดัมเบล 1–2 กก.",
-              "note": "Extend EMOM to 20m with slightly heavier DBs.",
-              "noteTh": "ขยายเป็น 20 นาทีพร้อมเพิ่มน้ำหนักดัมเบล"
+              "estMins": 24,
+              "overloadTarget": "EMOM 5 Rounds (24m) • +1–2 kg DBs",
+              "overloadTargetTh": "EMOM 5 รอบ (24 นาที) • เพิ่มดัมเบล 1–2 กก.",
+              "note": "Extend Copper Collins to 5 rounds (24m) with slightly heavier DBs.",
+              "noteTh": "ขยาย Copper Collins เป็น 5 รอบ (24 นาที) พร้อมเพิ่มน้ำหนักดัมเบล"
             },
             {
               "day": 5,
               "label": "Posture, Back & Mobility",
               "labelTh": "บุคลิกภาพ หลังบน และยืดเหยียด",
               "anchorRecipeId": "pour-192",
-              "finisherRecipeId": "pour-163",
+              "finisherRecipeId": "pour-175",
               "recipeIds": [
                 "pour-192",
-                "pour-163"
+                "pour-175"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 20m • Controlled upper back",
-              "overloadTargetTh": "AMRAP 20 นาที • คุมกล้ามหลังส่วนบน",
-              "note": "Build to 20m upper-back work + hip mobility.",
-              "noteTh": "เพิ่มเป็น 20 นาที + ยืดเหยียดสะโพก"
+              "estMins": 37,
+              "overloadTarget": "AMRAP 18m • Controlled upper back",
+              "overloadTargetTh": "AMRAP 18 นาที • คุมกล้ามหลังส่วนบน",
+              "note": "Build Afterparty Posture to 18m + Mellow Tonic core & hips.",
+              "noteTh": "เพิ่ม Afterparty Posture เป็น 18 นาที + คลายสะโพก Mellow Tonic"
             }
           ]
         },
@@ -2945,90 +2932,89 @@
               "label": "Upper Push/Pull",
               "labelTh": "ช่วงบน ผลัก-ดึง",
               "anchorRecipeId": "pour-151",
-              "finisherRecipeId": "pour-167",
+              "finisherRecipeId": "pour-204",
               "recipeIds": [
                 "pour-151",
-                "pour-167"
+                "pour-204"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 30,
-              "overloadTarget": "AMRAP 25m • +1–2 kg DBs + Upper Tabata",
-              "overloadTargetTh": "AMRAP 25 นาที • เพิ่มน้ำหนัก + ทาบาตะช่วงบน",
-              "note": "Peak 25m upper overload + Smoked Martini Tabata.",
-              "noteTh": "พีคช่วงบน 25 นาที + ทาบาตะ Smoked Martini"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • +1–2 kg DBs + Upper Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • เพิ่มน้ำหนัก 1–2 กก. + ทาบาตะช่วงบน",
+              "note": "Peak 22m Prism Punch + Smoked Martini upper Tabata.",
+              "noteTh": "พีคช่วงบน 22 นาที Prism Punch + ทาบาตะ Smoked Martini"
             },
             {
               "day": 2,
               "label": "Lower Glutes & Quads",
               "labelTh": "ช่วงล่าง ก้นและต้นขา",
               "anchorRecipeId": "pour-143",
-              "finisherRecipeId": "pour-175",
+              "finisherRecipeId": "pour-140",
               "recipeIds": [
                 "pour-143",
-                "pour-175"
+                "pour-140"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 36,
-              "overloadTarget": "AMRAP 25m • Heavier load + Peak Tabata",
-              "overloadTargetTh": "AMRAP 25 นาที • เพิ่มน้ำหนัก + พีคทาบาตะ",
-              "note": "Peak 25m lower volume + Solstice Julep Tabata.",
-              "noteTh": "พีคช่วงล่าง 25 นาที + ทาบาตะ Solstice Julep"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Heavier load + Peak Tabata",
+              "overloadTargetTh": "AMRAP 22 นาที • เพิ่มน้ำหนัก + พีคทาบาตะ",
+              "note": "Peak 22m Echo Spritz + Solstice Julep leg Tabata.",
+              "noteTh": "พีคช่วงล่าง 22 นาที Echo Spritz + ทาบาตะ Solstice Julep"
             },
             {
               "day": 3,
               "label": "Cardio + Core",
               "labelTh": "คาร์ดิโอ + แกนกลาง",
-              "anchorRecipeId": "pour-197",
-              "finisherRecipeId": "pour-174",
+              "anchorRecipeId": "aperol-spritz",
+              "finisherRecipeId": "pour-172",
               "recipeIds": [
-                "pour-197",
-                "pour-174"
+                "aperol-spritz",
+                "pour-172"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 36,
-              "overloadTarget": "3 Rounds • Heavier KB swings, peak pace",
-              "overloadTargetTh": "3 รอบ • สวิงหนักขึ้น เร่งสปีดเต็มที่",
-              "note": "Peak KB swings + Meadow Julep anti-rotation.",
-              "noteTh": "พีคพลังสวิง + แกนกลางกันบิด Meadow Julep"
+              "estMins": 27,
+              "overloadTarget": "21-15-9 (180 reps) • Heavier KB swings, peak pace",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • สวิงหนักขึ้น เร่งสปีดเต็มที่",
+              "note": "Peak KB swings on Aperol Spritz + Dewy Paloma core Tabata.",
+              "noteTh": "พีคพลังสวิงใน Aperol Spritz + ทาบาตะหน้าท้อง Dewy Paloma"
             },
             {
               "day": 4,
               "label": "Full Body Strength EMOM",
               "labelTh": "ทั่วร่างสร้างแรง EMOM",
               "anchorRecipeId": "pour-132",
-              "finisherRecipeId": "pour-170",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-132",
-                "pour-170"
+                "pour-132"
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 35,
-              "overloadTarget": "EMOM 24m • Peak load + Abs",
-              "overloadTargetTh": "EMOM 24 นาที • น้ำหนักพีค + หน้าท้อง",
-              "note": "Peak 24m EMOM + Serene Sour abs finisher.",
-              "noteTh": "พีค 24 นาที + หน้าท้อง Serene Sour"
+              "estMins": 29,
+              "overloadTarget": "EMOM 6 Rounds (29m) • Peak load & crisp reps",
+              "overloadTargetTh": "EMOM 6 รอบ (29 นาที) • น้ำหนักพีคและคุมฟอร์มเฉียบ",
+              "note": "Peak 6-round (29m) Copper Collins full-body strength.",
+              "noteTh": "พีค 6 รอบ (29 นาที) Copper Collins เสริมแรงทั่วร่าง"
             },
             {
               "day": 5,
               "label": "Posture, Back & Mobility",
               "labelTh": "บุคลิกภาพ หลังบน และยืดเหยียด",
               "anchorRecipeId": "pour-192",
-              "finisherRecipeId": "pour-168",
+              "finisherRecipeId": "pour-178",
               "recipeIds": [
                 "pour-192",
-                "pour-168"
+                "pour-178"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 34,
-              "overloadTarget": "AMRAP 20m • Crisp posture + Mobility",
-              "overloadTargetTh": "AMRAP 20 นาที • ปรับบุคลิกภาพ + ยืดเหยียด",
-              "note": "Hold crisp posture + Calm Aperitivo mobility.",
-              "noteTh": "คงฟอร์มหลังบน + ยืดเหยียด Calm Aperitivo"
+              "estMins": 31,
+              "overloadTarget": "AMRAP 22m • Crisp posture + Core",
+              "overloadTargetTh": "AMRAP 22 นาที • ปรับบุคลิกภาพ + แกนกลาง",
+              "note": "Peak 22m Afterparty Posture + Pivot Spritz light core.",
+              "noteTh": "พีค 22 นาที Afterparty Posture + ทาบาตะแกนกลาง Pivot Spritz"
             }
           ]
         },
@@ -3050,7 +3036,7 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 18,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest & beat W1",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำทำลายสถิติ W1",
               "note": "Deload retest: crush your Week 1 Prism Punch score.",
@@ -3067,28 +3053,28 @@
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "last-call-unwind-lower-body-hips",
-              "estMins": 20,
+              "estMins": 15,
               "overloadTarget": "AMRAP 15m • Retest & beat W1",
               "overloadTargetTh": "AMRAP 15 นาที • ทดสอบซ้ำทำลายสถิติ W1",
               "note": "Fresh 15m Echo Spritz retest.",
-              "noteTh": "ทดสอบ 15 นาทีแบบสดชื่น"
+              "noteTh": "ทดสอบ Echo Spritz 15 นาทีแบบสดชื่น"
             },
             {
               "day": 3,
               "label": "Cardio + Core",
               "labelTh": "คาร์ดิโอ + แกนกลาง",
-              "anchorRecipeId": "pour-197",
+              "anchorRecipeId": "aperol-spritz",
               "finisherRecipeId": null,
               "recipeIds": [
-                "pour-197"
+                "aperol-spritz"
               ],
               "warmupId": "disco-primer-cardio-rhythm",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 20,
-              "overloadTarget": "3 Rounds • Smooth aerobic retest",
-              "overloadTargetTh": "3 รอบ • ทดสอบเวลาแบบสบายๆ",
-              "note": "Drop finisher and retest Satin Cooler fresh.",
-              "noteTh": "พักท่าเสริมแล้วทดสอบเวลา Satin Cooler"
+              "estMins": 18,
+              "overloadTarget": "21-15-9 (180 reps) • Smooth aerobic retest",
+              "overloadTargetTh": "21-15-9 (180 ครั้ง) • ทดสอบเวลาแบบสบายๆ",
+              "note": "Drop finisher and retest Aperol Spritz fresh.",
+              "noteTh": "พักท่าเสริมแล้วทดสอบเวลา Aperol Spritz"
             },
             {
               "day": 4,
@@ -3101,29 +3087,28 @@
               ],
               "warmupId": "morning-aperitif-joint-wake-up",
               "cooldownId": "midnight-decompression-floor-nervous-system",
-              "estMins": 20,
-              "overloadTarget": "EMOM 16m • Crisp deload retest",
-              "overloadTargetTh": "EMOM 16 นาที • ทดสอบ 16 นาทีเนียนๆ",
-              "note": "Clean 16m retest to lock in strength gains.",
-              "noteTh": "ทดสอบ 16 นาทีเพื่อปิดจบรอบความแข็งแรง"
+              "estMins": 19,
+              "overloadTarget": "EMOM 4 Rounds (19m) • Crisp deload retest",
+              "overloadTargetTh": "EMOM 4 รอบ (19 นาที) • ทดสอบซ้ำแบบสบายๆ",
+              "note": "Clean 4-round (19m) retest to lock in strength gains.",
+              "noteTh": "ทดสอบ 4 รอบ (19 นาที) เพื่อปิดจบรอบความแข็งแรง"
             },
             {
               "day": 5,
               "label": "Posture, Back & Mobility",
               "labelTh": "บุคลิกภาพ หลังบน และยืดเหยียด",
               "anchorRecipeId": "pour-192",
-              "finisherRecipeId": "pour-167",
+              "finisherRecipeId": null,
               "recipeIds": [
-                "pour-192",
-                "pour-167"
+                "pour-192"
               ],
               "warmupId": "lounge-mobility-flow-hips-t-spine",
               "cooldownId": "velvet-posture-reset-upper-body-neck",
-              "estMins": 31,
-              "overloadTarget": "AMRAP 15m • Easy flow + Breath reset",
-              "overloadTargetTh": "AMRAP 15 นาที • โฟลว์เบาๆ + ฝึกหายใจ",
-              "note": "Relaxed 15m flow + Breeze Mojito breath reset.",
-              "noteTh": "โฟลว์สบาย 15 นาที + ฝึกหายใจผ่อนคลาย"
+              "estMins": 15,
+              "overloadTarget": "AMRAP 15m • Easy flow + Box Breathing",
+              "overloadTargetTh": "AMRAP 15 นาที • โฟลว์เบาๆ + ฝึกหายใจคูลดาวน์",
+              "note": "Relaxed 15m flow + finish with Velvet Posture Reset Box Breathing.",
+              "noteTh": "โฟลว์สบาย 15 นาที แล้วปิดท้ายฝึกหายใจใน Velvet Posture Reset"
             }
           ]
         }

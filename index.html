@@ -15,11 +15,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Noto+Sans+Thai:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <script src="js/config.js"></script>
-  <link rel="stylesheet" href="css/theme.css?v=6" />
-  <link rel="stylesheet" href="css/layout.css?v=9" />
+  <script src="js/config.js?v=12"></script>
+  <link rel="stylesheet" href="css/theme.css?v=7" />
+  <link rel="stylesheet" href="css/layout.css?v=10" />
   <link rel="stylesheet" href="css/workout.css" />
   <link rel="stylesheet" href="css/modals.css" />
+  <link rel="stylesheet" href="css/features.css?v=3" />
 </head>
 <body class="font-sans antialiased selection:bg-mustard selection:text-nocturnal pb-14">
 
@@ -502,7 +503,7 @@
           </button>
         </div>
         <!-- Shuffle tag toggles (combine with Energy Mood) -->
-        <div class="grid grid-cols-3 gap-1.5 mt-1.5">
+        <div class="grid grid-cols-2 gap-1.5 mt-1.5">
           <button type="button" id="shuffle-tag-beginner" onclick="window.bbAction('shuffle-tag-toggle', this)" data-action="shuffle-tag-toggle" data-tag="beginner-friendly" aria-pressed="false" class="py-1.5 px-1 rounded-xl retro-border-soft text-[11px] font-bold retro-btn bg-nocturnal text-cream">
             <span>🌱 </span><span data-i18n="tag_beginner">Beginner Friendly</span>
           </button>
@@ -511,6 +512,9 @@
           </button>
           <button type="button" id="shuffle-tag-fav" onclick="window.bbAction('shuffle-fav-toggle', this)" data-action="shuffle-fav-toggle" aria-pressed="false" class="py-1.5 px-1 rounded-xl retro-border-soft text-[11px] font-bold leading-tight retro-btn bg-nocturnal text-cream">
             <span>♥ </span><span data-i18n="fav_filter">Favorites</span>
+          </button>
+          <button type="button" id="shuffle-tag-mine" onclick="window.bbAction('shuffle-mine-toggle', this)" data-action="shuffle-mine-toggle" aria-pressed="false" class="py-1.5 px-1 rounded-xl retro-border-soft text-[11px] font-bold leading-tight retro-btn bg-nocturnal text-cream">
+            <span>🧪 </span><span data-i18n="menu_mine">My Recipe</span>
           </button>
         </div>
         <div class="flex items-center justify-between gap-2 mt-1.5">
@@ -642,7 +646,7 @@
 
       <!-- DEALT WORKOUT CARD FRONT VIEW (#card-front-view) -->
       <section id="card-front-view" style="display: none;" class="w-full rounded-[26px] disco-card-glow p-4 sm:p-5">
-        <button type="button" id="plan-back-chip" onclick="window.bbAction('plan-return', this)" data-action="plan-return" style="display:none" class="mb-3 py-2 px-3 rounded-xl bg-nocturnal border border-mustard/80 text-mustard font-mono text-[11px] font-bold uppercase retro-btn">← Back to Plan</button>
+        <button type="button" id="plan-back-chip" onclick="window.bbAction('plan-return', this)" data-action="plan-return" data-i18n="plans_back_btn" style="display:none" class="mb-3 py-2 px-3 rounded-xl bg-nocturnal border border-mustard/80 text-mustard font-mono text-[11px] font-bold uppercase retro-btn">← Back to Plan</button>
 
         <!-- Warm-up / cool-down phase banner -->
         <div id="phase-banner" style="display: none;" class="mb-3 p-2.5 rounded-xl retro-border bg-mustard text-nocturnal">
@@ -653,7 +657,21 @@
             onclick="window.bbAction('phase-banner-action', this)"
             data-action="phase-banner-action"
             class="mt-2 w-full py-2 px-3 rounded-xl bg-nocturnal border-2 border-cream text-cream font-mono text-[11px] font-bold uppercase tracking-wider retro-btn hover:border-mustard hover:text-mustard"
-          >Skip / Start Main Pour →</button>
+          >Skip Warm-Up → Review Main Pour</button>
+        </div>
+
+        <!-- Manual start gate after warm-up (filled by updateMainReadyUI) -->
+        <div id="main-ready-panel" style="display: none;" role="region" aria-labelledby="main-ready-title" class="mb-3 p-3.5 rounded-2xl bg-nocturnal/85">
+          <div data-i18n="ready_main_kicker" class="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-mustard">Warm-Up Complete</div>
+          <h3 id="main-ready-title" data-i18n="ready_main_title" class="font-display font-black text-xl text-cream leading-tight">Ready for Main Pour</h3>
+          <div id="main-ready-summary" class="mt-1.5 font-mono text-[11px] font-bold text-mustard"></div>
+          <div id="main-ready-format" class="mt-0.5 text-xs font-semibold text-cream leading-snug"></div>
+          <ol id="main-ready-moves" class="mt-2 list-decimal list-inside space-y-1 text-xs font-medium text-cream leading-snug"></ol>
+          <p data-i18n="ready_main_hint" class="mt-2 text-[11px] text-peach">Review your moves. The clock starts when you tap.</p>
+          <button type="button" id="btn-ready-start" onclick="window.bbAction('start-session', this)" data-action="start-session" class="mt-2.5 w-full py-4 px-4 rounded-2xl bg-mustard retro-border text-nocturnal font-display font-black text-lg tracking-wide retro-shadow-lg retro-btn flex items-center justify-center gap-2">
+            <span aria-hidden="true">▶</span>
+            <span data-i18n="start_main_pour">Start Main Pour</span>
+          </button>
         </div>
 
         <!-- Non-tappable Status Tags (Clean borderless pills) -->
@@ -799,27 +817,6 @@
             </span>
           </div>
           <div id="format-selector-pills" class="grid grid-cols-4 gap-1.5"></div>
-
-          <div id="live-interval-bar" style="display: none;" class="mt-2.5 pt-2.5 border-t border-cream/20 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div id="live-interval-label" class="font-mono text-[10px] font-bold uppercase tracking-wider text-peach">
-                Round Counter
-              </div>
-              <div id="live-interval-value" class="font-mono text-xs sm:text-sm font-bold text-cream truncate">
-                0 Rounds Completed
-              </div>
-            </div>
-            <button
-              id="btn-amrap-plus-round"
-              type="button"
-              onclick="window.bbAction('add-round', this)"
-              data-action="add-round"
-              style="display: none;"
-              class="px-3 py-1.5 rounded-xl bg-mustard border border-cream text-nocturnal font-mono text-xs font-bold uppercase tracking-wide retro-shadow-sm retro-btn shrink-0"
-            >
-              <span data-i18n="plus_round">+1 Round</span>
-            </button>
-          </div>
         </div>
 
         <!-- Movement Checklist (Always Expanded) -->
@@ -900,8 +897,29 @@
             <button type="button" onclick="window.bbAction('preset-mins', this)" data-action="preset-mins" data-mins="35" class="px-2 py-0.5 rounded-lg bg-nocturnal border border-cream/45 font-mono text-[10px] font-bold text-cream hover:border-mustard retro-btn shrink-0"><span>35:00</span></button>
           </div>
 
+
           <!-- Clock Display (Clean Borderless Readout) -->
           <div class="bg-nocturnal/80 rounded-2xl p-4 text-center mb-3">
+            <div id="live-interval-bar" style="display: none;" class="mb-3 p-3.5 rounded-2xl bg-espresso/90 border border-mustard/60 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1 break-words text-center">
+                <div id="live-interval-label" class="font-mono text-sm sm:text-base font-bold uppercase tracking-wider text-mustard leading-tight">
+                  Round Counter
+                </div>
+                <div id="live-interval-value" class="font-display text-xl sm:text-2xl font-black text-cream leading-snug mt-0.5">
+                  0 Rounds Completed
+                </div>
+              </div>
+              <button
+                id="btn-amrap-plus-round"
+                type="button"
+                onclick="window.bbAction('add-round', this)"
+                data-action="add-round"
+                style="display: none;"
+                class="px-3 py-1.5 rounded-xl bg-mustard border border-cream text-nocturnal font-mono text-xs font-bold uppercase tracking-wide retro-shadow-sm retro-btn shrink-0"
+              >
+                <span data-i18n="plus_round">+1 Round</span>
+              </button>
+            </div>
             <div id="clock-sub-status" class="font-mono text-[10px] font-bold uppercase tracking-widest text-peach mb-0.5">
               READY TO POUR
             </div>
@@ -911,6 +929,8 @@
           </div>
 
           <div id="timer-state-idle" style="display: block;" class="space-y-2.5">
+            <!-- Plan day: main pour logged, finisher still to do. Lives in the idle block so it hides while a clock runs. -->
+            <button type="button" id="card-plan-finisher" onclick="window.bbAction('plan-proceed-finisher', this)" data-action="plan-proceed-finisher" style="display:none" class="w-full py-3.5 px-3 rounded-2xl bg-mustard retro-border text-nocturnal font-display font-black text-base tracking-wide retro-shadow-sm retro-btn">⚡ Proceed to Finisher →</button>
             <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-nocturnal/45">
               <span data-i18n="prep_label" class="font-mono text-[10px] font-bold uppercase tracking-wider text-peach">
                 Get-Ready Lead-In
@@ -1009,6 +1029,13 @@
             </div>
           </div>
 
+          <div class="mt-3.5 flex justify-end">
+            <button type="button" onclick="window.bbAction('create-recipe', this)" data-action="create-recipe" class="py-2.5 px-3 rounded-xl bg-mustard retro-border text-nocturnal font-mono text-[11px] font-bold uppercase tracking-wider retro-shadow-sm retro-btn inline-flex items-center gap-1.5">
+              <span aria-hidden="true">＋</span>
+              <span data-i18n="btn_create_recipe">Create Your Own Recipe</span>
+            </button>
+          </div>
+
           <!-- LOUNGE SOUNDTRACK PAIRING (Borderless Container, Tappable Buttons Highlighted) -->
           <div class="mt-3.5 p-3.5 rounded-2xl bg-nocturnal/60">
             <div class="flex items-center justify-between gap-2 mb-2">
@@ -1096,6 +1123,18 @@
           </div>
         </div>
 
+        <!-- Collapsible filters (same toggle / chevron / summary-pill pattern as the Lounge) -->
+        <section class="mb-3 bg-gradient-to-r from-mahogany via-crimson to-oxblood rounded-2xl p-3 retro-shadow-sm" aria-label="Menu Filters">
+        <button type="button" id="menu-filters-toggle" onclick="window.bbAction('toggle-menu-filters', this)" data-action="toggle-menu-filters" aria-expanded="false" aria-controls="menu-filters-body" class="w-full flex items-center justify-between gap-2 text-left">
+          <span data-i18n="energy_mood_label" class="font-mono text-[10px] font-bold uppercase tracking-widest text-cream">Filter</span>
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span id="menu-filter-pill" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-teal/90 text-creamlight truncate">All Pours</span>
+            <svg id="menu-filters-chevron" class="w-3.5 h-3.5 shrink-0 text-cream transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+        <div id="menu-filters-body" class="pt-2.5" style="display: none;">
         <div data-i18n="filter_multi_hint" class="font-mono text-[9px] font-bold text-peach/70 mb-2.5 leading-snug">Pick several — any match in a row counts, and every row must match.</div>
 
         <!-- Filter by Format -->
@@ -1178,7 +1217,7 @@
           <div data-i18n="filter_tags" class="font-mono text-[10px] font-bold uppercase tracking-wider text-peach mb-1.5">
             Filter by Tag
           </div>
-          <div class="grid grid-cols-3 gap-1">
+          <div class="grid grid-cols-2 gap-1">
             <button type="button" id="menu-tag-beginner" onclick="window.bbAction('menu-tag-toggle', this)" data-action="menu-tag-toggle" data-tag="beginner-friendly" aria-pressed="false" class="py-1.5 px-1 rounded-xl retro-border-soft font-mono text-[10px] font-bold bg-nocturnal text-cream retro-btn">
               <span>🌱 </span><span data-i18n="tag_beginner">Beginner Friendly</span>
             </button>
@@ -1188,8 +1227,18 @@
             <button type="button" id="menu-tag-fav" onclick="window.bbAction('menu-fav-toggle', this)" data-action="menu-fav-toggle" aria-pressed="false" class="py-1.5 px-1 rounded-xl retro-border-soft font-mono text-[10px] font-bold leading-tight bg-nocturnal text-cream retro-btn">
               <span>♥ </span><span data-i18n="fav_filter">Favorites</span>
             </button>
+            <button type="button" id="menu-tag-mine" onclick="window.bbAction('menu-mine-toggle', this)" data-action="menu-mine-toggle" aria-pressed="false" class="py-1.5 px-1 rounded-xl retro-border-soft font-mono text-[10px] font-bold leading-tight bg-nocturnal text-cream retro-btn">
+              <span>🧪 </span><span data-i18n="menu_mine">My Recipe</span>
+            </button>
           </div>
         </div>
+        </div><!-- /#menu-filters-body -->
+        </section>
+
+        <button type="button" onclick="window.bbAction('create-recipe', this)" data-action="create-recipe" class="w-full mb-3 py-3 px-3 rounded-2xl bg-mustard retro-border text-nocturnal font-display font-black text-sm retro-shadow-sm retro-btn flex items-center justify-center gap-2">
+              <span aria-hidden="true">＋</span>
+              <span data-i18n="btn_create_recipe">Create Your Own Recipe</span>
+        </button>
 
         <div class="mb-2.5 flex items-center justify-between">
           <span id="menu-count-label" class="font-mono text-[11px] font-bold text-mustard">
@@ -1529,9 +1578,7 @@
             data-action="export-backup"
             class="py-2 px-3 rounded-xl bg-teal border border-cream/75 text-creamlight font-mono text-[10px] font-bold uppercase tracking-wider retro-shadow-sm retro-btn hover:brightness-110 flex items-center justify-center gap-1.5"
           >
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
-            </svg>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg>
             <span data-i18n="export_backup_btn">Export Backup</span>
           </button>
 
@@ -1625,43 +1672,41 @@
 
         </div>
 
-        <div class="flex items-center justify-center gap-2 mt-3">
-          <label class="py-2 px-3 rounded-xl bg-nocturnal border border-cream/65 text-peach font-mono text-[10px] font-bold uppercase retro-btn cursor-pointer">
-            <span>📷 Card photo / รูปโปรไฟล์</span>
-            <input id="dash-avatar-input" type="file" accept="image/*" class="sr-only" />
-          </label>
-          <button type="button" id="dash-avatar-clear" hidden class="py-2 px-3 rounded-xl bg-nocturnal border border-cream/65 text-peach font-mono text-[10px] font-bold uppercase retro-btn">Reset / ล้าง</button>
-        </div>
-
-        <!-- Social Media Share & PNG Export for Dashboard Snapshot -->
-        <div class="mt-3 pt-3 border-t border-cream/20 flex items-center gap-2">
-          <button
-            type="button"
-            onclick="window.bbAction('share-dashboard', this)"
-            data-action="share-dashboard"
-            class="flex-1 py-3 px-3 rounded-xl bg-burnt retro-border text-creamlight font-mono text-[11px] font-bold uppercase tracking-wider retro-shadow-sm retro-btn flex items-center justify-center gap-1.5"
-          >
-            <span data-i18n="share_dash_btn">Share Dashboard</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="window.bbAction('save-dashboard', this)"
-            data-action="save-dashboard"
-            class="flex-1 py-3 px-3 rounded-xl bg-mustard retro-border text-nocturnal font-mono text-[11px] font-bold uppercase tracking-wider retro-shadow-sm retro-btn flex items-center justify-center gap-1.5"
-          >
-            <span data-i18n="save_dash_btn">Save Snapshot PNG</span>
-          </button>
-
+        <div class="mt-3 pt-3 border-t border-cream/20 space-y-2">
+          <div class="bb-dock">
+          <label class="bb-dock-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3"/></svg>
+            <span data-i18n="dock_photo">Photo</span><input id="dash-avatar-input" type="file" accept="image/*" class="sr-only" /></label>
           <button
             type="button"
             onclick="window.bbAction('preview-dashboard-snapshot', this)"
             data-action="preview-dashboard-snapshot"
             aria-label="Preview 9:16 Dashboard Snapshot"
-            class="py-3 px-2.5 rounded-xl bg-nocturnal border border-cream/65 text-peach font-mono text-[10px] font-bold uppercase retro-shadow-sm retro-btn hover:border-mustard hover:text-mustard shrink-0"
+            class="bb-dock-btn"
           >
-            <span data-i18n="preview_916_btn">9:16</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span data-i18n="preview_916_btn" class="bb-sr">9:16</span>
+            <span data-i18n="dock_preview" aria-hidden="true">Preview</span>
           </button>
+          <button
+            type="button"
+            onclick="window.bbAction('share-dashboard', this)"
+            data-action="share-dashboard"
+            class="bb-dock-btn bb-primary"
+          >
+            <span data-i18n="share_dash_btn" class="bb-sr">Share Dashboard</span>
+            <span data-i18n="dock_share" aria-hidden="true">Share</span>
+          </button>
+          <button
+            type="button"
+            onclick="window.bbAction('save-dashboard', this)"
+            data-action="save-dashboard"
+            class="bb-dock-btn"
+          >
+            <span data-i18n="save_dash_btn" class="bb-sr">Save Snapshot PNG</span>
+            <span data-i18n="dock_save" aria-hidden="true">Save</span>
+          </button>
+          </div>
+          <div class="bb-tools"><button type="button" id="dash-avatar-clear" hidden class="bb-dock-btn">Reset / ล้าง</button></div>
         </div>
       </div>
 
@@ -1802,6 +1847,7 @@
   <div id="story-modal" style="display: none;" class="fixed inset-0 z-50 bg-abyss/92 backdrop-blur-sm overflow-y-auto p-3 sm:p-5">
     <div class="max-w-md mx-auto my-auto flex flex-col items-center">
 
+      <button type="button" onclick="window.bbAction('close-story', this)" data-action="close-story" aria-label="Close" class="bb-dock-btn bb-close"><span aria-hidden="true">×</span><span data-i18n="close_btn" class="bb-sr">Close</span></button>
       <div id="story-png-wrap" style="display: none;" class="story-frame-9-16 rounded-[28px] overflow-hidden retro-shadow-lg bg-nocturnal relative">
         <img
           id="story-png-img"
@@ -1912,90 +1958,85 @@
         <input id="story-camera-input" type="file" accept="image/*" capture="user" class="sr-only" />
         <input id="story-gallery-input" type="file" accept="image/*" class="sr-only" />
 
-        <div class="flex items-center gap-2">
+        <p data-i18n="story_hint" class="text-center text-[11px] font-medium text-peach">
+          Tap <strong class="text-cream">Share to Stories</strong> or press &amp; hold the image above:
+        </p>
+        <div class="bb-dock">
           <label
             for="story-camera-input"
             onclick="window.bbAction('prepare-photo', this)"
             data-photo-source="camera"
             role="button"
             tabindex="0"
-            class="flex-1 py-2.5 px-3 rounded-xl bg-teal retro-border text-creamlight font-mono text-[11px] font-bold uppercase tracking-wider retro-shadow-sm retro-btn flex items-center justify-center gap-1.5 cursor-pointer select-none"
+            class="bb-dock-btn"
           >
             <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
               <circle cx="12" cy="13" r="3" />
             </svg>
-            <span data-i18n="take_photo" class="pointer-events-none">Take Photo</span>
+            <span data-i18n="take_photo" class="bb-sr">Take Photo</span>
+            <span data-i18n="dock_camera" aria-hidden="true">Camera</span>
           </label>
-
           <label
             for="story-gallery-input"
             onclick="window.bbAction('prepare-photo', this)"
             data-photo-source="gallery"
             role="button"
             tabindex="0"
-            class="flex-1 py-2.5 px-3 rounded-xl bg-mahogany retro-border text-cream font-mono text-[11px] font-bold uppercase tracking-wider retro-shadow-sm retro-btn hover:border-mustard flex items-center justify-center gap-1.5 cursor-pointer select-none"
+            class="bb-dock-btn"
           >
             <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
               <rect x="3" y="3" width="18" height="18" rx="2" />
               <circle cx="8.5" cy="8.5" r="1.5" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21" />
             </svg>
-            <span data-i18n="attach_photo" class="pointer-events-none">Attach Photo</span>
+            <span data-i18n="attach_photo" class="bb-sr">Attach Photo</span>
+            <span data-i18n="dock_gallery" aria-hidden="true">Gallery</span>
           </label>
-
           <button
+            type="button"
+            onclick="window.bbAction('share-story', this)"
+            data-action="share-story"
+            class="bb-dock-btn bb-primary"
+          >
+            <span data-i18n="share_stories" class="bb-sr">Share to Stories</span>
+            <span data-i18n="dock_share" aria-hidden="true">Share</span>
+          </button>
+          <button
+            type="button"
+            onclick="window.bbAction('save-story', this)"
+            data-action="save-story"
+            class="bb-dock-btn"
+          >
+            <span data-i18n="save_png" class="bb-sr">Save Story PNG</span>
+            <span data-i18n="dock_save" aria-hidden="true">Save</span>
+          </button>
+        </div>
+        <div class="bb-tools"><button
             id="btn-edit-photo"
             type="button"
             onclick="window.bbAction('edit-photo', this)"
             data-action="edit-photo"
             style="display: none;"
             aria-label="Edit / Crop Photo"
-            class="py-2.5 px-2.5 rounded-xl bg-nocturnal border border-cream/65 text-peach font-mono text-[11px] font-bold uppercase retro-btn hover:border-mustard hover:text-mustard shrink-0 items-center gap-1"
+            class="bb-dock-btn"
           >
             <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 2v14a2 2 0 002 2h14" />
               <path d="M2 6h14a2 2 0 012 2v14" />
             </svg>
             <span data-i18n="photo_edit_btn">Edit</span>
-          </button>
-
-          <button
+          </button><button
             id="btn-remove-photo"
             type="button"
             onclick="window.bbAction('remove-photo', this)"
             data-action="remove-photo"
             style="display: none;"
             aria-label="Remove Photo"
-            class="py-2.5 px-2.5 rounded-xl bg-nocturnal border border-cream/65 text-peach font-mono text-[11px] font-bold uppercase retro-btn hover:border-mustard hover:text-mustard shrink-0"
+            class="bb-dock-btn"
           >
             <span>✕</span>
-          </button>
-        </div>
-
-        <p data-i18n="story_hint" class="text-center text-[11px] font-medium text-peach">
-          Tap <strong class="text-cream">Share to Stories</strong> or press &amp; hold the image above:
-        </p>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onclick="window.bbAction('share-story', this)"
-            data-action="share-story"
-            class="py-3.5 px-3 rounded-xl bg-burnt retro-border text-creamlight font-mono text-xs font-bold uppercase tracking-wider retro-shadow-sm retro-btn flex items-center justify-center gap-1.5"
-          >
-            <span data-i18n="share_stories">Share to Stories</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="window.bbAction('save-story', this)"
-            data-action="save-story"
-            class="py-3.5 px-3 rounded-xl bg-mustard retro-border text-nocturnal font-mono text-xs font-bold uppercase tracking-wider retro-shadow-sm retro-btn flex items-center justify-center gap-1.5"
-          >
-            <span data-i18n="save_png">Save Story PNG</span>
-          </button>
-        </div>
+          </button></div>
 
         <div class="space-y-1">
           <button
@@ -2022,28 +2063,10 @@
             <span data-i18n="health_get_shortcut">Get Shortcut</span>
           </a>
         </div>
-        </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onclick="window.bbAction('story-next', this)"
-            data-action="story-next"
-            class="py-2.5 px-3 rounded-xl bg-mahogany retro-border text-cream font-mono text-xs font-bold uppercase tracking-wider retro-shadow-sm retro-btn hover:border-mustard"
-          >
-            <span data-i18n="shuffle_another">Shuffle Another</span>
-          </button>
-          <button
-            type="button"
-            onclick="window.bbAction('close-story', this)"
-            data-action="close-story"
-            class="py-2.5 px-3 rounded-xl bg-nocturnal retro-border-soft text-peach font-mono text-xs font-bold uppercase tracking-wider retro-btn hover:border-cream"
-          >
-            <span data-i18n="close_btn">Close</span>
-          </button>
-        </div>
+        
 
-        <button type="button" id="story-plan-back" onclick="window.bbAction('plan-return', this)" data-action="plan-return" style="display:none" class="w-full py-2 px-3 rounded-xl bg-nocturnal border border-mustard/80 text-mustard font-mono text-[11px] font-bold uppercase retro-btn">← Back to Plan</button>
+        <button type="button" id="story-plan-back" onclick="window.bbAction('plan-return', this)" data-action="plan-return" data-i18n="plans_back_btn" style="display:none" class="w-full py-2 px-3 rounded-xl bg-nocturnal border border-mustard/80 text-mustard font-mono text-[11px] font-bold uppercase retro-btn">← Back to Plan</button>
 
         <button
           type="button"
@@ -2054,6 +2077,9 @@
           <span data-i18n="view_dashboard_btn">View Dashboard &amp; History →</span>
         </button>
       </div>
+
+      <!-- Direct child of the modal column so it stays pinned to the bottom of the screen while the receipt scrolls -->
+      <button type="button" id="story-plan-finisher" onclick="window.bbAction('plan-proceed-finisher', this)" data-action="plan-proceed-finisher" style="display:none" class="sticky bottom-3 z-20 w-full max-w-[336px] mt-2 py-3.5 px-3 rounded-xl bg-mustard retro-border text-nocturnal font-display font-black text-sm tracking-wide retro-shadow-lg retro-btn">⚡ Proceed to Finisher →</button>
     </div>
   </div>
 
@@ -2149,7 +2175,7 @@
   <!-- ===================================================================== -->
   <!-- MOVEMENT FORM-GUIDE MODAL (#move-guide-modal)                         -->
   <!-- ===================================================================== -->
-  <div id="move-guide-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="mg-title" class="fixed inset-0 z-[55] bg-abyss/90 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+  <div id="move-guide-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="mg-title" class="fixed inset-0 z-[65] bg-abyss/90 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
     <div class="w-full max-w-sm rounded-[26px] disco-card-glow p-4 sm:p-5 relative my-auto">
       <div class="flex items-start justify-between gap-2 pb-3 border-b border-cream/25 mb-3">
         <div class="min-w-0">
@@ -2489,10 +2515,13 @@
   </div>
 
   <!-- Classic scripts sharing one global scope: keep this order (config.js is loaded in <head>). -->
-  <script src="js/state.js"></script>
-  <script src="js/share.js?v=7"></script>
-  <script src="js/workout.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/plans.js?v=6"></script>
+  <script src="js/state.js?v=6"></script>
+  <script src="js/share.js?v=8"></script>
+  <script src="js/workout.js?v=10"></script>
+  <script src="js/recipes-custom.js?v=4"></script>
+  <script src="js/app.js?v=10"></script>
+  <script src="js/features.js?v=8"></script>
 </body>
 </html>
 

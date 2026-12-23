@@ -450,12 +450,134 @@ function openPourFromLink(final) {
     state.pendingPour = '';
     state.activeIndex = idx;
     clearPhaseState();
-    state.planContext = null;
+    clearPlanContext();
     switchView('lounge');
     renderActiveWorkoutCard(true);
   } else if (final) {
     state.pendingPour = ''; // unknown id: stay on the welcome screen
   }
+}
+
+/* ---- Photo receipt pieces: translucent versions of the dashboard cards, so the photo stays visible ---- */
+var CARD_SERIF = '"Playfair Display", "Noto Sans Thai", Georgia, serif';
+var CARD_MONO = '"Space Mono", "Noto Sans Thai", monospace';
+
+// Word wrap that also breaks Thai (no spaces between words); overflow ends in an ellipsis.
+function photoWrap(ctx, text, maxW, max) {
+  text = String(text || '');
+  var parts = window.Intl && Intl.Segmenter
+    ? Array.from(new Intl.Segmenter(state.lang, { granularity: 'word' }).segment(text), function (s) { return s.segment; })
+    : text.split(/(\s+)/);
+  var lines = [], line = '';
+  for (var i = 0; i < parts.length; i++) {
+    if (line.trim() && ctx.measureText((line + parts[i]).trim()).width > maxW) {
+      lines.push(line.trim());
+      line = parts[i];
+    } else {
+      line += parts[i];
+    }
+  }
+  if (line.trim()) lines.push(line.trim());
+  if (lines.length > max) {
+    lines.length = max;
+    var last = lines[max - 1];
+    while (last && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+    lines[max - 1] = last + '…';
+  }
+  return lines;
+}
+
+function photoGlass(ctx, x, y, w, h, r, alpha) {
+  cardPath(ctx, x, y, w, h, r);
+  ctx.fillStyle = 'rgba(28, 4, 14, ' + (alpha || 0.66) + ')'; ctx.fill();
+  ctx.strokeStyle = 'rgba(218, 148, 19, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
+}
+
+function drawPhotoReceipt(ctx, w, summaryData) {
+  var isTh = state.lang === 'th';
+  ctx.save();
+  ctx.textBaseline = 'alphabetic';
+
+  // Title is measured first: a second line pushes the chips (and scrim) up.
+  ctx.font = '900 60px ' + CARD_SERIF;
+  var title = photoWrap(ctx, w.name + ' (' + w.mode + ')', 952, 2);
+  var titleY = 1132 - (title.length - 1) * 68;
+  var chipY = titleY - 124;
+
+  // Bottom scrim only; everything above it is the photo as uploaded.
+  var top = chipY - 100;
+  var scrim = ctx.createLinearGradient(0, top, 0, 1920);
+  scrim.addColorStop(0, 'rgba(26, 3, 13, 0)');
+  scrim.addColorStop(0.3, 'rgba(26, 3, 13, 0.42)');
+  scrim.addColorStop(1, 'rgba(26, 3, 13, 0.9)');
+  ctx.fillStyle = scrim;
+  ctx.fillRect(0, top, 1080, 1920 - top);
+
+  // Top bar: colour ribbon, slim header pill, date.
+  cardRibbon(ctx);
+  photoGlass(ctx, 56, 44, 968, 68, 34, 0.84);
+  cardLeft(ctx, isTh ? 'BOOGIE & BURN • ปิดบิลเซสชันแล้ว' : 'BOOGIE & BURN • BAR TAB CLOSED', 90, 87, 'bold 22px ' + CARD_MONO, '#DA9413', 610);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#E4C29F';
+  ctx.fillText(summaryData.dateStr, 990, 87, 270);
+
+  // Format / vibe pills, sized to their text.
+  var chipX = 56;
+  [[w.mode, '#8E1137', '#FFF9F0'], [trEnergy(w.energy).toUpperCase(), '#DA9413', '#2C0616']].forEach(function (chip) {
+    ctx.font = 'bold 22px ' + CARD_MONO;
+    var cw = Math.ceil(ctx.measureText(chip[0]).width) + 48;
+    cardPath(ctx, chipX, chipY, cw, 46, 23);
+    ctx.fillStyle = chip[1]; ctx.fill();
+    cardText(ctx, chip[0], chipX + cw / 2, chipY + 31, 'bold 22px ' + CARD_MONO, chip[2]);
+    chipX += cw + 14;
+  });
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(26, 3, 13, 0.9)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 3;
+  title.forEach(function (l, i) {
+    cardLeft(ctx, l, 56, titleY + i * 68, '900 60px ' + CARD_SERIF, '#F6EFE4', 968);
+  });
+  ctx.restore();
+
+  // Stat tiles, 2 x 2: [label, value, gradient from, gradient to]
+  [
+    [isTh ? 'เวลาที่ใช้' : 'TIME LOGGED', summaryData.timeStr, 'rgba(218, 148, 19, 0.90)', 'rgba(117, 10, 10, 0.90)'],
+    [isTh ? 'แคลอรีโดยประมาณ' : 'EST. CALORIES', summaryData.kcalStr, 'rgba(142, 17, 55, 0.90)', 'rgba(44, 6, 22, 0.90)'],
+    [isTh ? 'ท่าที่ทำเสร็จ' : 'STATIONS', summaryData.stationsStr, 'rgba(44, 6, 22, 0.86)', 'rgba(93, 40, 6, 0.86)'],
+    [isTh ? 'จำนวนรอบ / ช่วง' : 'ROUNDS / BLOCKS', summaryData.blocksStr, 'rgba(44, 6, 22, 0.86)', 'rgba(93, 40, 6, 0.86)']
+  ].forEach(function (m, i) {
+    var x = 56 + (i % 2) * 492, y = 1164 + Math.floor(i / 2) * 152;
+    cardTile(ctx, x, y, 476, 136, m[2], m[3]);
+    ctx.strokeStyle = 'rgba(246, 239, 228, 0.18)'; ctx.lineWidth = 2; ctx.stroke();
+    cardLeft(ctx, m[0], x + 40, y + 46, 'bold 20px ' + CARD_MONO, '#FFF9F0', 396);
+    cardLeft(ctx, m[1], x + 40, y + 106, 'bold 50px ' + CARD_SANS, '#FFF9F0', 396);
+  });
+
+  // Movements and bartender's note on dark glass.
+  function textCard(y, label, body, style) {
+    photoGlass(ctx, 56, y, 968, 144, 44);
+    cardLeft(ctx, label, 100, y + 42, 'bold 20px ' + CARD_MONO, '#DA9413', 880);
+    var size = 27, lines;
+    do {
+      ctx.font = style + ' ' + size + 'px ' + CARD_SANS;
+      lines = photoWrap(ctx, body, 880, 3);
+    } while (lines.length > 2 && --size >= 22);
+    lines = photoWrap(ctx, body, 880, 2);
+    var first = lines.length === 1 ? y + 101 : y + 84;
+    lines.forEach(function (l, i) {
+      cardLeft(ctx, l, 100, first + i * 38, ctx.font, '#F6EFE4', 880);
+    });
+  }
+  textCard(1468, isTh ? 'ท่าออกกำลังกายที่ได้ทำ' : 'MOVEMENTS SERVED', summaryData.briefMoves, '500');
+  textCard(1628, isTh ? '✦ ข้อความจากบาร์เทนเดอร์ ✦' : '✦ NOTE FROM THE BARTENDER ✦', '“' + summaryData.compliment + '”', 'italic');
+
+  // Footer, as on the dashboard card.
+  cardText(ctx, 'My session is completed with Boogie & Burn :', 540, 1812, 'bold 22px ' + CARD_SANS, '#DA9413', 940);
+  cardText(ctx, 'https://boogie-and-burn.netlify.app/', 540, 1848, 'bold 26px ' + CARD_SANS, '#F6EFE4', 940);
+  cardText(ctx, 'BOOGIE   &   BURN     •     70s   COCKTAIL   FITNESS   LOUNGE', 540, 1892, 'bold 20px ' + CARD_SANS, '#E4C29F', 940);
+  ctx.restore();
 }
 
 function renderStoryReceiptCanvas(w, summaryData) {
@@ -485,132 +607,8 @@ function renderStoryReceiptCanvas(w, summaryData) {
 
   function drawForegroundReceipt(hasPhoto) {
     try {
-      var palette = ['#750A0A', '#A22A0F', '#808000', '#470B24', '#DA9413', '#115F78', '#8E1137', '#5D2806'];
-      var stripeW = 1080 / palette.length;
-      for (var s = 0; s < palette.length; s++) {
-        ctx.fillStyle = palette[s];
-        ctx.fillRect(s * stripeW, 0, stripeW + 1, 22);
-      }
-
       if (hasPhoto) {
-        var grad = ctx.createLinearGradient(0, 760, 0, 1920);
-        grad.addColorStop(0, 'rgba(26, 3, 13, 0)');
-        grad.addColorStop(0.28, 'rgba(26, 3, 13, 0.82)');
-        grad.addColorStop(0.55, 'rgba(44, 6, 22, 0.96)');
-        grad.addColorStop(1, 'rgba(26, 3, 13, 0.99)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 760, 1080, 1160);
-
-        ctx.fillStyle = 'rgba(44, 6, 22, 0.78)';
-        ctx.beginPath();
-        ctx.roundRect(56, 48, 968, 74, 22);
-        ctx.fill();
-        ctx.strokeStyle = '#F6EFE4';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        ctx.fillStyle = '#DA9413';
-        ctx.font = 'bold 24px "Noto Sans Thai", monospace';
-        ctx.textAlign = 'left';
-        ctx.fillText(isTh ? 'BOOGIE & BURN • ปิดบิลเซสชันแล้ว' : 'BOOGIE & BURN • BAR TAB CLOSED', 86, 94);
-        ctx.fillStyle = '#E4C29F';
-        ctx.textAlign = 'right';
-        ctx.fillText(summaryData.dateStr, 994, 94);
-
-        var baseTop = 1050;
-        ctx.fillStyle = '#8E1137';
-        ctx.beginPath();
-        ctx.roundRect(56, baseTop, 210, 46, 23);
-        ctx.fill();
-        ctx.strokeStyle = '#F6EFE4';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-        ctx.fillStyle = '#FFF9F0';
-        ctx.font = 'bold 22px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(w.mode, 161, baseTop + 31);
-
-        ctx.fillStyle = '#DA9413';
-        ctx.beginPath();
-        ctx.roundRect(282, baseTop, 210, 46, 23);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#2C0616';
-        ctx.font = 'bold 22px "Noto Sans Thai", monospace';
-        ctx.fillText(trEnergy(w.energy).toUpperCase(), 387, baseTop + 31);
-
-        ctx.fillStyle = '#F6EFE4';
-        ctx.font = '900 54px Georgia, serif';
-        ctx.textAlign = 'left';
-        discoPlate(ctx, 40, baseTop + 58, Math.min(ctx.measureText(w.name + ' (' + w.mode + ')').width, 968) + 32, 74, 22);
-        ctx.fillText(w.name + ' (' + w.mode + ')', 56, baseTop + 114, 968);
-
-        var metrics = [
-          { k: isTh ? 'เวลาที่ใช้' : 'TIME LOGGED', v: summaryData.timeStr, c: '#DA9413' },
-          { k: isTh ? 'แคลอรีโดยประมาณ' : 'EST. CALORIES', v: summaryData.kcalStr, c: '#E4C29F' },
-          { k: isTh ? 'ท่าที่ทำเสร็จ' : 'STATIONS', v: summaryData.stationsStr, c: '#F6EFE4' },
-          { k: isTh ? 'จำนวนรอบ / ช่วง' : 'ROUNDS / BLOCKS', v: summaryData.blocksStr, c: '#DA9413' }
-        ];
-        var boxW = 228;
-        for (var m = 0; m < 4; m++) {
-          var bx = 56 + m * (boxW + 18);
-          var by = baseTop + 148;
-          ctx.fillStyle = 'rgba(117, 10, 10, 0.92)';
-          ctx.beginPath();
-          ctx.roundRect(bx, by, boxW, 126, 20);
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(246, 239, 228, 0.55)';
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-
-          ctx.fillStyle = '#E4C29F';
-          ctx.font = 'bold 18px "Noto Sans Thai", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(metrics[m].k, bx + boxW / 2, by + 42, boxW - 12);
-
-          ctx.fillStyle = metrics[m].c;
-          ctx.font = 'bold 28px "Noto Sans Thai", monospace';
-          ctx.fillText(metrics[m].v, bx + boxW / 2, by + 92, boxW - 16);
-        }
-
-        ctx.fillStyle = 'rgba(117, 10, 10, 0.88)';
-        ctx.beginPath();
-        ctx.roundRect(56, baseTop + 296, 968, 124, 22);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(246, 239, 228, 0.45)';
-        ctx.stroke();
-        ctx.fillStyle = '#E4C29F';
-        ctx.font = 'bold 19px "Noto Sans Thai", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(isTh ? 'ท่าออกกำลังกายที่ได้ทำ' : 'MOVEMENTS SERVED', 540, baseTop + 334);
-        ctx.fillStyle = '#F6EFE4';
-        ctx.font = '600 24px "Noto Sans Thai", sans-serif';
-        ctx.fillText(summaryData.briefMoves, 540, baseTop + 382, 910);
-
-        ctx.fillStyle = 'rgba(93, 40, 6, 0.92)';
-        ctx.beginPath();
-        ctx.roundRect(56, baseTop + 440, 968, 134, 24);
-        ctx.fill();
-        ctx.strokeStyle = '#DA9413';
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.fillStyle = '#DA9413';
-        ctx.font = 'bold 20px "Noto Sans Thai", monospace';
-        ctx.fillText(isTh ? '✦ ข้อความจากบาร์เทนเดอร์ ✦' : '✦ NOTE FROM THE BARTENDER ✦', 540, baseTop + 482);
-        ctx.fillStyle = '#F6EFE4';
-        ctx.font = 'italic 26px "Noto Sans Thai", Georgia, serif';
-        ctx.fillText('"' + summaryData.compliment + '"', 540, baseTop + 534, 910);
-
-        ctx.fillStyle = '#2C0616';
-        ctx.beginPath();
-        ctx.roundRect(56, baseTop + 596, 968, 76, 18);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(246, 239, 228, 0.45)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = '#DA9413';
-        ctx.font = 'bold 22px monospace';
-        ctx.fillText('My session is completed with Boogie & Burn : https://boogie-and-burn.netlify.app/', 540, baseTop + 642, 920);
+        drawPhotoReceipt(ctx, w, summaryData);
       } else {
         cardShell(ctx);
         cardHero(ctx);
@@ -676,7 +674,12 @@ function renderStoryReceiptCanvas(w, summaryData) {
       var dx = (1080 - dw) / 2;
       var dy = (1920 - dh) / 2;
       ctx.drawImage(bgImg, dx, dy, dw, dh);
-      drawForegroundReceipt(true);
+      // Canvas does not fetch web fonts by itself; wait so the export never falls back to system faces.
+      var draw = function () { drawForegroundReceipt(true); };
+      if (!document.fonts || !document.fonts.load) { draw(); return; }
+      var sample = w.name + summaryData.dateStr + summaryData.briefMoves + summaryData.compliment + (isTh ? 'ปิดบิลเซสชันแล้ว' : '');
+      Promise.all(['900 60px ' + CARD_SERIF, 'bold 22px ' + CARD_MONO, 'bold 50px ' + CARD_SANS, '500 27px ' + CARD_SANS, 'italic 27px ' + CARD_SANS]
+        .map(function (f) { return document.fonts.load(f, sample); })).then(draw, draw);
     };
     bgImg.onerror = function () {
       drawForegroundReceipt(false);

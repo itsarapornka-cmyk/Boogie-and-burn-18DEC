@@ -1712,7 +1712,8 @@
       "halo light kb",
       "kb halo",
       "db halo",
-      "halo-light-kb"
+      "halo-light-kb",
+      "light halo circles"
     ],
     "musclesEn": "Shoulders, Triceps, Core",
     "musclesTh": "หัวไหล่, หลังแขน, แกนกลางลำตัว",
@@ -1742,7 +1743,9 @@
       "figure four stretch",
       "figure-4 stretch",
       "reclined pigeon",
-      "figure-four-stretch"
+      "figure-four-stretch",
+      "figure-4 glute stretch",
+      "figure four glute stretch"
     ],
     "musclesEn": "Glutes, Piriformis",
     "musclesTh": "ก้น, กล้ามเนื้อสะโพกชั้นลึก",
@@ -1802,7 +1805,9 @@
       "doorway pec opener",
       "chest opener",
       "pec stretch",
-      "doorway-pec-opener"
+      "doorway-pec-opener",
+      "doorway / wall pec opener",
+      "wall pec opener"
     ],
     "musclesEn": "Chest, Front Delts",
     "musclesTh": "หน้าอก, หัวไหล่ด้านหน้า",
@@ -2041,7 +2046,8 @@
       "neck upper trap release",
       "upper trap stretch",
       "neck stretch",
-      "neck-upper-trap-release"
+      "neck-upper-trap-release",
+      "neck & upper trap release"
     ],
     "musclesEn": "Upper Traps, Levator Scapulae",
     "musclesTh": "บ่า, ต้นคอ",

@@ -28,6 +28,9 @@ var state = {
   isShuffling: false,
   checkedMap: {},
   selectedFormatOpt: {},
+  tabataWorkSec: 20,
+  tabataRestSec: 10,
+  tabataBlockRestSec: 60,
   clockMode: 'countup',
   prepSeconds: 5,
   prepRemaining: 0,
@@ -71,8 +74,8 @@ var state = {
   pendingMainWorkout: null,    // { idx, id } of the pour to start after the warm-up
   pendingReceipt: null,        // { w, summaryData } held while the optional cool-down runs
   phasePicker: { mode: 'warmup' },
-  planContext: null,           // { week, day, anchorId } when a pour was opened from a plan day
-  activePlan: null,            // { presetId, startedAt, done: { 'w1d1': true } }
+  planContext: null,           // { week, day, role: 'anchor'|'finisher', recipeId, anchorId } when a pour was opened from a plan day
+  activePlan: null,            // { presetId, startedAt, done: { 'w1d1': true }, parts: { 'w1d2': { anchor: true } } }
   plansUI: { tab: 'quick', step: 0, answers: {}, expanded: '', week: 1 }
 };
 var PLANS_DATA = null;      // ./data/plans.json
@@ -507,6 +510,9 @@ function renderDashboardAchievements() {
     }
   ];
 
+  var plansDone = window.bbCompletions ? window.bbCompletions().length : 0;
+    badges.push({ icon: '🏆', unlocked: plansDone >= 1, title: isTh ? 'จบแผน 4 สัปดาห์' : '4-Week Finisher', desc: plansDone + (isTh ? ' แผนที่สำเร็จ' : ' plans completed') });
+    if (window.bbRenderFinished) window.bbRenderFinished();
   var grid = document.getElementById('ach-badges-grid');
   if (grid) {
     grid.innerHTML = '';
@@ -741,123 +747,7 @@ function renderWorkoutHistoryList() {
   }
 }
 
-// =====================================================================
-// 4-WEEK TRAINING PLANS (./data/plans.json)
-// =====================================================================
-function loadActivePlan() {
-  try {
-    var raw = localStorage.getItem(ACTIVE_PLAN_STORAGE_KEY);
-    if (!raw) return;
-    var p = JSON.parse(raw);
-    if (p && typeof p.presetId === 'string' && p.presetId) {
-      var done = {};
-      if (p.done && typeof p.done === 'object') {
-        for (var k in p.done) {
-          if (Object.prototype.hasOwnProperty.call(p.done, k) && p.done[k]) done[k] = true;
-        }
-      }
-      state.activePlan = { presetId: p.presetId, startedAt: String(p.startedAt || ''), done: done };
-    }
-  } catch (e) {}
-}
-
-function saveActivePlan() {
-  try {
-    if (state.activePlan) localStorage.setItem(ACTIVE_PLAN_STORAGE_KEY, JSON.stringify(state.activePlan));
-    else localStorage.removeItem(ACTIVE_PLAN_STORAGE_KEY);
-  } catch (e) {}
-}
-
-function getPlanPreset(id) {
-  if (!PLANS_DATA || !Array.isArray(PLANS_DATA.presets)) return null;
-  for (var i = 0; i < PLANS_DATA.presets.length; i++) {
-    if (PLANS_DATA.presets[i].id === id) return PLANS_DATA.presets[i];
-  }
-  return null;
-}
-
-function planDayKey(week, day) { return 'w' + week + 'd' + day; }
-
-function getPlanWeekCounts(preset, ap, weekIdx) {
-  var wk = preset.weeks[weekIdx];
-  var total = wk && wk.days ? wk.days.length : 0;
-  var done = 0;
-  for (var i = 0; i < total; i++) {
-    if (ap.done[planDayKey(wk.week, wk.days[i].day)]) done++;
-  }
-  return { done: done, total: total };
-}
-
-function getPlanTotals(preset, ap) {
-  var done = 0, total = 0;
-  for (var i = 0; i < preset.weeks.length; i++) {
-    var c = getPlanWeekCounts(preset, ap, i);
-    done += c.done;
-    total += c.total;
-  }
-  return { done: done, total: total };
-}
-
-// Scores every preset against the 3 wizard answers; returns the best one and whether it matched exactly.
-function matchPlanPreset(ans) {
-  var presets = PLANS_DATA.presets;
-  var best = null, bestScore = -9999, bestExact = false;
-  for (var i = 0; i < presets.length; i++) {
-    var p = presets[i];
-    var m = p.match || {};
-    var sc = 0;
-    var diff = Math.abs((m.daysPerWeek || 0) - Number(ans.freq));
-    sc += diff === 0 ? 4 : (diff === 1 ? 2 : -2 * diff);
-    if (m.goal === ans.goal) sc += 3;
-    if (m.equipment === ans.equip) sc += 2;
-    else if (ans.equip === 'zero_equip' && !p.strictZeroEquipment) sc -= 6;
-    if (ans.goal === 'gentle_beginner' || ans.equip === 'beginner_mix') sc += p.strictBeginner ? 6 : -4;
-    if (sc > bestScore) {
-      bestScore = sc;
-      best = p;
-      bestExact = diff === 0 && m.goal === ans.goal && m.equipment === ans.equip;
-    }
-  }
-  return { preset: best, exact: bestExact };
-}
-
-function activatePlan(presetId) {
-  state.activePlan = { presetId: presetId, startedAt: new Date().toISOString(), done: {} };
-  saveActivePlan();
-  state.plansUI.week = 1;
-  state.pendingDeleteKey = '';
-  renderPlansView();
-  showToast((I18N[state.lang] || I18N.en).plans_activated);
-  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
-}
-
-// Auto-check the plan day whose anchor pour was just finished.
-function markPlanDayDoneForWorkout(w) {
-  var ap = state.activePlan;
-  if (!ap || !PLANS_DATA || !w) return;
-  var preset = getPlanPreset(ap.presetId);
-  if (!preset) return;
-  var key = '';
-  var ctx = state.planContext;
-  if (ctx && ctx.anchorId === w.id && !ap.done[planDayKey(ctx.week, ctx.day)]) {
-    key = planDayKey(ctx.week, ctx.day);
-  } else if (!ctx || ctx.anchorId !== w.id) {
-    for (var i = 0; i < preset.weeks.length && !key; i++) {
-      var wk = preset.weeks[i];
-      for (var j = 0; j < wk.days.length; j++) {
-        var k = planDayKey(wk.week, wk.days[j].day);
-        if (wk.days[j].anchorRecipeId === w.id && !ap.done[k]) { key = k; break; }
-      }
-    }
-  }
-  if (!key) return;
-  ap.done[key] = true;
-  saveActivePlan();
-  var dict = I18N[state.lang] || I18N.en;
-  var totals = getPlanTotals(preset, ap);
-  showToast(totals.done >= totals.total ? dict.plans_complete : dict.plans_autocheck);
-  if (state.currentView === 'plans') renderPlansView();
-}
+// 4-WEEK TRAINING PLANS live in js/plans.js (loadActivePlan, saveActivePlan, markPlanDayDoneForWorkout, ...).
 
 function exportLogsBackupFile() {
   var payload = {
@@ -869,6 +759,7 @@ function exportLogsBackupFile() {
     favorites: (state.favorites || []).slice(),
     activePlan: state.activePlan ? JSON.parse(JSON.stringify(state.activePlan)) : null
   };
+    if (window.bbExtraBackup) Object.assign(payload, window.bbExtraBackup());
   var jsonStr = JSON.stringify(payload, null, 2);
   var dateTag = getLocalDateKey(new Date());
   var filename = 'boogie-and-burn-backup-' + dateTag + '.json';
@@ -961,28 +852,8 @@ function handleBackupFileImport(file) {
         if (addedFavs) saveFavoritesToStorage();
       }
 
-      var planNote = '';
-      var ip = parsed.activePlan;
-      if (ip && typeof ip === 'object' && typeof ip.presetId === 'string' && ip.presetId) {
-        var ipDone = {};
-        if (ip.done && typeof ip.done === 'object') {
-          for (var ik in ip.done) { if (Object.prototype.hasOwnProperty.call(ip.done, ik) && ip.done[ik]) ipDone[ik] = true; }
-        }
-        if (!state.activePlan) {
-          state.activePlan = { presetId: ip.presetId, startedAt: String(ip.startedAt || ''), done: ipDone };
-          saveActivePlan();
-          planNote = state.lang === 'th' ? ', กู้คืนโปรแกรม 4 สัปดาห์' : ', 4-week plan restored';
-        } else if (state.activePlan.presetId === ip.presetId) {
-          var addedPlanDays = 0;
-          for (var dk in ipDone) {
-            if (!state.activePlan.done[dk]) { state.activePlan.done[dk] = true; addedPlanDays++; }
-          }
-          if (addedPlanDays) {
-            saveActivePlan();
-            planNote = state.lang === 'th' ? (', +' + addedPlanDays + ' วันในโปรแกรม') : (', +' + addedPlanDays + ' plan days');
-          }
-        }
-      }
+      if (window.bbImportExtras) window.bbImportExtras(parsed);
+        var planNote = importPlanFromBackup(parsed.activePlan);
 
       renderDashboardView();
       updateMoodPillsUI();
