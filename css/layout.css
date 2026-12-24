@@ -34,6 +34,11 @@
   background-repeat: no-repeat !important;
 }
 
+/* Lounge hero: no cream outline, keep the drop shadow and gold glow. */
+.bb-lounge-hero.disco-card-glow {
+  box-shadow: 6px 6px 0px #1A030D, 0 14px 34px rgba(218, 148, 19, 0.18);
+}
+
 .bb-glass-pill {
   background: rgba(26, 3, 13, 0.52) !important;
   border: 1.5px solid rgba(246, 239, 228, 0.45) !important;
@@ -677,3 +682,268 @@ button * {
 #card-front-view #main-ready-panel {
   border: 2px solid var(--mustard) !important;
 }
+
+/* ---- Sticky global top bar. Above page content (z 40), below modals (z 50+). ----
+   The negative margins cancel the padding, so the bar rests where it did before. */
+#global-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  margin: -8px -16px 6px;
+  padding: 8px 16px;
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
+}
+/* Backdrop on a pseudo-element, so the bar's own buttons and drawer are unaffected by the filter. */
+#global-top-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(26, 3, 13, 0.86);
+  border-bottom: 1px solid rgba(218, 148, 19, 0.25);
+  border-radius: 0 0 18px 18px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+/* Short screens: the open menu scrolls inside itself, so every entry stays reachable. */
+#global-top-bar .top-menu-drawer {
+  grid-auto-rows: max-content;
+  max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 72px - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* "Start Main Pour" scrolls the clock into view: keep it clear of the bar. */
+#session-timer-panel { scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px)); }
+
+/* =====================================================================
+   LANDING GATEWAY (#landing-view)
+   ===================================================================== */
+#landing-view { display: none; }
+html.bb-landing-on,
+html.bb-landing-on body { overflow: hidden; }
+html.bb-landing-on #landing-view {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  z-index: 75; /* above nav and modals, below the toast (80) */
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  background:
+    linear-gradient(180deg, rgba(26, 3, 13, 0) 62%, rgba(26, 3, 13, 0.68) 78%,
+      rgba(26, 3, 13, 0.94) 100%),
+    url('../assets/landing-door.jpg') center / cover no-repeat,
+    var(--abyss);
+  transition: opacity 0.45s ease;
+}
+/* Wide screens: bias the crop upward so the neon sign stays in frame. */
+@media (min-aspect-ratio: 3/4) {
+  html.bb-landing-on #landing-view { background-position: center, center 30%, center; }
+}
+html.bb-landing-leaving #landing-view { opacity: 0; pointer-events: none; }
+
+.bb-landing-copy {
+  width: 100%;
+  max-width: 26rem;
+  margin: auto auto 0;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--cream);
+  text-shadow: 0 2px 14px rgba(26, 3, 13, 0.95);
+}
+.bb-landing-copy h1 {
+  margin: 0;
+  white-space: nowrap;
+  font: 900 clamp(0.95rem, 3.8vw, 1.3rem)/1.2 'Playfair Display', 'Noto Sans Thai', serif;
+}
+/* Thai keeps wrapping, so a longer translation can't run off the screen. */
+html[lang="th"] .bb-landing-copy h1 { line-height: 1.4; white-space: normal; }
+.bb-landing-copy p {
+  max-width: 300px;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.bb-landing-cta {
+  width: auto;
+  min-width: 180px;
+  min-height: 44px;
+  margin-top: 8px; /* 8px gap + 8px = 16px above the button */
+  padding: 10px 24px;
+  border: 1px solid var(--lg-rim);
+  border-radius: 999px;
+  background: var(--lg-sheen), rgba(218, 148, 19, 0.9);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-spec-top), var(--lg-spec-bottom), 0 0 28px rgba(218, 148, 19, 0.55);
+  color: var(--nocturnal);
+  font: 700 0.9rem 'DM Sans', 'Noto Sans Thai', sans-serif;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+.bb-landing-cta:hover { filter: brightness(1.08); }
+.bb-landing-cta:active { transform: scale(0.98); }
+.bb-landing-lang {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--lg-rim);
+  border-radius: 999px;
+  background: var(--glass-inset);
+  cursor: pointer;
+}
+.bb-landing-cta:focus-visible,
+.bb-landing-lang:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+/* Nav stays hidden on the landing page, then eases in. */
+#global-top-bar { transition: opacity 0.45s ease, transform 0.45s ease; }
+html.bb-landing-on:not(.bb-landing-leaving) #global-top-bar {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+}
+@media (prefers-reduced-motion: reduce) {
+  #landing-view, #global-top-bar, .bb-landing-cta { transition: none !important; }
+}
+
+/* ---- Editorial rail home (v12). Scoped to the home screen. ---- */
+.bb-rail-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 580px;
+  min-height: max(540px, calc(100dvh - 104px));
+}
+/* The dashboard's ".disco-card-glow > :first-child" panel also boxed the home header; undo it here. */
+#welcome-view .bb-rail-hero > :first-child { padding: 0; border: 0; border-radius: 0; background: none; }
+
+.bb-home-eyebrow { display: flex; align-items: center; gap: 8px; }
+.bb-home-emblem { width: 28px; height: 28px; flex: none; }
+.bb-home-headline { margin-top: 10px; font-size: clamp(2rem, 10vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; }
+.bb-home-lede { margin-top: 6px; max-width: 30ch; font-size: 0.875rem; line-height: 1.55; }
+
+.bb-stage {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  flex: 1;
+}
+
+/* Flush against the left edge of the hero card, with angled trapezoid tabs */
+.bb-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: -16px; /* cancels hero p-4 */
+  filter: drop-shadow(0 6px 14px rgba(15, 2, 8, 0.45));
+}
+@media (min-width: 640px) {
+  .bb-rail { margin-left: -20px; } /* cancels hero sm:p-5 */
+}
+
+#welcome-view .bb-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 78px;
+  padding: 12px 10px 12px 6px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 100% 14%, 100% 86%, 0 100%);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: linear-gradient(160deg, rgba(71, 11, 36, 0.72) 0%, rgba(44, 6, 22, 0.58) 100%) !important;
+}
+.bb-rail-icon { width: 18px; height: 18px; flex: none; color: var(--mustard); }
+
+/* Primary top tab (Shuffle) highlighted in warm mustard gold like the reference */
+#welcome-view .bb-rail-btn-primary {
+  background: linear-gradient(160deg, rgba(245, 185, 58, 0.96), rgba(218, 148, 19, 0.88)) !important;
+  color: var(--nocturnal) !important;
+}
+#welcome-view .bb-rail-btn-primary .bb-rail-icon { color: var(--nocturnal); }
+#welcome-view .bb-rail-btn-primary span { text-shadow: none !important; }
+
+/* Center stage: airy Vibe of the Day Spotify card */
+.bb-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.bb-vibe-card {
+  width: 100%;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(26, 3, 13, 0.48);
+  border: 1px solid rgba(255, 249, 240, 0.28);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 10px 26px -8px rgba(15, 2, 8, 0.55);
+}
+.bb-vibe-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+.bb-vibe-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mustard);
+  box-shadow: 0 0 8px rgba(218, 148, 19, 0.8);
+}
+
+.bb-home-dock2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#welcome-view .bb-dock2-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+#welcome-view .bb-dock2-btn #welcome-history-badge { text-shadow: none; }
+@media (max-width: 430px) {
+  .bb-rail-hero {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .bb-rail {
+    margin-left: -12px;
+  }
+  .bb-stage {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 8px;
+  }
+  #welcome-view .bb-rail-btn {
+    min-height: 70px;
+    padding: 8px 6px 8px 4px;
+    font-size: 9px;
+  }
+  .bb-vibe-card {
+    padding: 8px 6px;
+    border-radius: 18px;
+  }
+}
+/* Keep sticky nav working reliably on mobile & desktop */
+html, body { overflow-x: clip; }
+#global-top-bar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
+}
+.bb-reminder-summary::-webkit-details-marker { display: none; }
+#dashboard-homescreen-reminder[open] .bb-reminder-chevron { transform: rotate(180deg); }

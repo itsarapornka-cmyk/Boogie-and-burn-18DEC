@@ -493,8 +493,93 @@ function photoGlass(ctx, x, y, w, h, r, alpha) {
   ctx.strokeStyle = 'rgba(218, 148, 19, 0.35)'; ctx.lineWidth = 2; ctx.stroke();
 }
 
+/* ---- Thai copy for the photo receipt. Display only: summaryData is never changed. ---- */
+function receiptText(key, fallback) {
+  var th = (typeof I18N !== 'undefined' && I18N.th) || {};
+  return th[key] || fallback;
+}
+
+function receiptComplimentTh(summaryData) {
+  if (summaryData.complimentTh) return summaryData.complimentTh;
+  var text = String(summaryData.compliment || '');
+  var pool = typeof BARTENDER_COMPLIMENTS !== 'undefined' ? BARTENDER_COMPLIMENTS : null;
+  if (!pool || /[\u0E00-\u0E7F]/.test(text)) return text;
+  var norm = function (t) { return String(t).toLowerCase().replace(/[^a-z]+/g, ''); };
+  var i = pool.en.map(norm).indexOf(norm(text));
+  // A line that is not in the pool gets a stable Thai line from it instead of staying English.
+  if (i < 0) i = norm(text).length % pool.th.length;
+  return pool.th[i] || text;
+}
+
+/* workout.js already runs briefMoves through trDynamicText (sometimes twice over one name),
+   so restore the English names first and translate once from there. */
+function receiptMovesEn(text) {
+  var out = String(text || ''), before;
+  do {
+    before = out;
+    out = out.split('ดึงดัมเบล (DB Rows)').join('DB Rows'); // extra rule inside trDynamicText
+    TH_MOVE_REPLACEMENTS.forEach(function (pair) { out = out.split(pair[1]).join(pair[0]); });
+  } while (out !== before);
+  return out;
+}
+
+/* Thai move names without the "(English)" suffix, so the card fits. One pass, longest names first,
+   so a shorter name can never match again inside an already translated one. */
+function receiptMovesTh(text) {
+  if (typeof TH_MOVE_REPLACEMENTS === 'undefined') return String(text || '');
+  return receiptMovesEn(text).split(' • ').map(function (move) {
+    var out = move, found = [];
+    TH_MOVE_REPLACEMENTS.forEach(function (pair) {
+      var re = new RegExp('(^|[^A-Za-z])' + pair[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z])', 'gi');
+      out = out.replace(re, function (m, lead) {
+        var suffix = pair[1].lastIndexOf(' (');
+        found.push(suffix > 0 ? pair[1].slice(0, suffix) : pair[1]);
+        return lead + '\u0001' + (found.length - 1) + '\u0001';
+      });
+    });
+    out = typeof trDynamicText === 'function' ? trDynamicText(out) : out;
+    return out.replace(/\u0001(\d+)\u0001/g, function (m, n) { return found[n]; });
+  }).join(' • ');
+}
+
+function receiptUnitsTh(text) {
+  var out = String(text == null ? '' : text);
+  [
+    [/(\d+(?:\.\d+)?)\s*work\s*min(?:ute)?s?\b/gi, 'receipt_work_mins', '{n} นาทีที่ลุย'],
+    [/(\d+(?:\s*\/\s*\d+)?)\s*rounds?\b/gi, 'receipt_rounds', '{n} รอบ'],
+    [/(\d+(?:\s*\/\s*\d+)?)\s*blocks?\b/gi, 'receipt_blocks', '{n} บล็อก'],
+    [/(\d+)\s*brackets?\b/gi, 'receipt_brackets', '{n} ช่วง'],
+    [/(\d+(?:\.\d+)?)\s*min(?:ute)?s?\b/gi, 'receipt_mins', '{n} นาที']
+  ].forEach(function (u) {
+    out = out.replace(u[0], function (m, n) { return receiptText(u[1], u[2]).replace('{n}', n); });
+  });
+  return out.replace(/full pour/gi, receiptText('receipt_full_pour', 'ครบแก้ว'));
+}
+
+function receiptCopy(summaryData) {
+  if (state.lang !== 'th') {
+    return {
+      stations: summaryData.stationsStr,
+      blocks: summaryData.blocksStr,
+      moves: summaryData.briefMoves,
+      compliment: summaryData.compliment,
+      footer: 'My session is completed with Boogie & Burn :',
+      tagline: 'BOOGIE   &   BURN     •     70s   COCKTAIL   FITNESS   LOUNGE'
+    };
+  }
+  return {
+    stations: receiptUnitsTh(summaryData.stationsStr),
+    blocks: receiptUnitsTh(summaryData.blocksStr),
+    moves: receiptMovesTh(summaryData.briefMoves),
+    compliment: receiptComplimentTh(summaryData),
+    footer: receiptText('receipt_footer_prefix', 'ฉันออกกำลังกายครบเซสชันกับ Boogie & Burn :'),
+    tagline: receiptText('receipt_footer_tagline', 'BOOGIE & BURN  •  เลานจ์ค็อกเทลฟิตเนสสไตล์ยุค 70')
+  };
+}
+
 function drawPhotoReceipt(ctx, w, summaryData) {
   var isTh = state.lang === 'th';
+  var copy = receiptCopy(summaryData);
   ctx.save();
   ctx.textBaseline = 'alphabetic';
 
@@ -545,8 +630,8 @@ function drawPhotoReceipt(ctx, w, summaryData) {
   [
     [isTh ? 'เวลาที่ใช้' : 'TIME LOGGED', summaryData.timeStr, 'rgba(218, 148, 19, 0.90)', 'rgba(117, 10, 10, 0.90)'],
     [isTh ? 'แคลอรีโดยประมาณ' : 'EST. CALORIES', summaryData.kcalStr, 'rgba(142, 17, 55, 0.90)', 'rgba(44, 6, 22, 0.90)'],
-    [isTh ? 'ท่าที่ทำเสร็จ' : 'STATIONS', summaryData.stationsStr, 'rgba(44, 6, 22, 0.86)', 'rgba(93, 40, 6, 0.86)'],
-    [isTh ? 'จำนวนรอบ / ช่วง' : 'ROUNDS / BLOCKS', summaryData.blocksStr, 'rgba(44, 6, 22, 0.86)', 'rgba(93, 40, 6, 0.86)']
+    [isTh ? 'ท่าที่ทำเสร็จ' : 'STATIONS', copy.stations, 'rgba(44, 6, 22, 0.86)', 'rgba(93, 40, 6, 0.86)'],
+    [isTh ? 'จำนวนรอบ / ช่วง' : 'ROUNDS / BLOCKS', copy.blocks, 'rgba(44, 6, 22, 0.86)', 'rgba(93, 40, 6, 0.86)']
   ].forEach(function (m, i) {
     var x = 56 + (i % 2) * 492, y = 1164 + Math.floor(i / 2) * 152;
     cardTile(ctx, x, y, 476, 136, m[2], m[3]);
@@ -556,27 +641,30 @@ function drawPhotoReceipt(ctx, w, summaryData) {
   });
 
   // Movements and bartender's note on dark glass.
+  // Thai may use a third, tighter line so longer copy is not cut; English keeps its two lines.
+  var maxLines = isTh ? 3 : 2, minSize = isTh ? 20 : 22;
   function textCard(y, label, body, style) {
     photoGlass(ctx, 56, y, 968, 144, 44);
     cardLeft(ctx, label, 100, y + 42, 'bold 20px ' + CARD_MONO, '#DA9413', 880);
     var size = 27, lines;
     do {
       ctx.font = style + ' ' + size + 'px ' + CARD_SANS;
-      lines = photoWrap(ctx, body, 880, 3);
-    } while (lines.length > 2 && --size >= 22);
-    lines = photoWrap(ctx, body, 880, 2);
-    var first = lines.length === 1 ? y + 101 : y + 84;
+      lines = photoWrap(ctx, body, 880, maxLines + 1);
+    } while (lines.length > maxLines && --size >= minSize);
+    lines = photoWrap(ctx, body, 880, maxLines);
+    var three = lines.length === 3;
+    var first = lines.length === 1 ? y + 101 : y + (three ? 74 : 84);
     lines.forEach(function (l, i) {
-      cardLeft(ctx, l, 100, first + i * 38, ctx.font, '#F6EFE4', 880);
+      cardLeft(ctx, l, 100, first + i * (three ? 30 : 38), ctx.font, '#F6EFE4', 880);
     });
   }
-  textCard(1468, isTh ? 'ท่าออกกำลังกายที่ได้ทำ' : 'MOVEMENTS SERVED', summaryData.briefMoves, '500');
-  textCard(1628, isTh ? '✦ ข้อความจากบาร์เทนเดอร์ ✦' : '✦ NOTE FROM THE BARTENDER ✦', '“' + summaryData.compliment + '”', 'italic');
+  textCard(1468, isTh ? 'ท่าออกกำลังกายที่ได้ทำ' : 'MOVEMENTS SERVED', copy.moves, '500');
+  textCard(1628, isTh ? '✦ ข้อความจากบาร์เทนเดอร์ ✦' : '✦ NOTE FROM THE BARTENDER ✦', '“' + copy.compliment + '”', 'italic');
 
   // Footer, as on the dashboard card.
-  cardText(ctx, 'My session is completed with Boogie & Burn :', 540, 1812, 'bold 22px ' + CARD_SANS, '#DA9413', 940);
+  cardText(ctx, copy.footer, 540, 1812, 'bold 22px ' + CARD_SANS, '#DA9413', 940);
   cardText(ctx, 'https://boogie-and-burn.netlify.app/', 540, 1848, 'bold 26px ' + CARD_SANS, '#F6EFE4', 940);
-  cardText(ctx, 'BOOGIE   &   BURN     •     70s   COCKTAIL   FITNESS   LOUNGE', 540, 1892, 'bold 20px ' + CARD_SANS, '#E4C29F', 940);
+  cardText(ctx, copy.tagline, 540, 1892, 'bold 20px ' + CARD_SANS, '#E4C29F', 940);
   ctx.restore();
 }
 
@@ -677,7 +765,7 @@ function renderStoryReceiptCanvas(w, summaryData) {
       // Canvas does not fetch web fonts by itself; wait so the export never falls back to system faces.
       var draw = function () { drawForegroundReceipt(true); };
       if (!document.fonts || !document.fonts.load) { draw(); return; }
-      var sample = w.name + summaryData.dateStr + summaryData.briefMoves + summaryData.compliment + (isTh ? 'ปิดบิลเซสชันแล้ว' : '');
+      var sample = w.name + summaryData.dateStr + summaryData.briefMoves + summaryData.compliment + (isTh ? Object.values(receiptCopy(summaryData)).join(' ') + 'ปิดบิลเซสชันแล้ว' : '');
       Promise.all(['900 60px ' + CARD_SERIF, 'bold 22px ' + CARD_MONO, 'bold 50px ' + CARD_SANS, '500 27px ' + CARD_SANS, 'italic 27px ' + CARD_SANS]
         .map(function (f) { return document.fonts.load(f, sample); })).then(draw, draw);
     };

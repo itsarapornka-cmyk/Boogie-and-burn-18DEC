@@ -964,6 +964,8 @@ function handleAction(action, el) {
 
   if (action === 'toggle-lang') {
     state.lang = state.lang === 'en' ? 'th' : 'en';
+    try { localStorage.setItem('bb_lang', state.lang); } catch (e) {}
+    document.documentElement.lang = state.lang;
     playSoftClick();
     applyStaticTranslations();
     updateMoodPillsUI();
@@ -2137,6 +2139,39 @@ window.addEventListener('appinstalled', function () {
   updateHomeScreenModalStatus();
   showToast(state.lang === 'th' ? 'ติดตั้งลงหน้าจอโฮมเรียบร้อยแล้ว!' : 'Added to Home Screen!');
 });
+
+// Restore the saved language before the first translation pass.
+try {
+  var savedLang = localStorage.getItem('bb_lang');
+  if (savedLang === 'en' || savedLang === 'th') state.lang = savedLang;
+} catch (e) {}
+document.documentElement.lang = state.lang;
+
+// Landing gateway. It overlays the lounge, so view routing and timers are untouched.
+function initLandingGate() {
+  var root = document.documentElement;
+  var landing = document.getElementById('landing-view');
+  var enter = document.getElementById('landing-enter');
+  if (!landing || !enter || !root.classList.contains('bb-landing-on')) return;
+
+  var behind = Array.prototype.filter.call(document.body.children, function (el) {
+    return el !== landing && el.id !== 'toast-banner' && el.tagName !== 'SCRIPT';
+  });
+  behind.forEach(function (el) { el.setAttribute('inert', ''); });
+
+  enter.addEventListener('click', function () {
+    enter.disabled = true;
+    try { sessionStorage.setItem('bb_landing_seen', '1'); } catch (e) {}
+    try { playSoftClick(); } catch (e) {}
+    behind.forEach(function (el) { el.removeAttribute('inert'); });
+    window.scrollTo(0, 0);
+    root.classList.add('bb-landing-leaving');
+    setTimeout(function () {
+      root.classList.remove('bb-landing-on', 'bb-landing-leaving');
+    }, 500);
+  });
+}
+initLandingGate();
 
 configureAmbientAudioSession();
 loadPersistentLogs();

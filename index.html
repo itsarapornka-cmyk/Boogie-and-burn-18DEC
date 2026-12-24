@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Boogie &amp; Burn</title>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,9 +15,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Noto+Sans+Thai:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <script src="js/config.js?v=12"></script>
+  <!-- Landing gate: decided before first paint so the lounge never flashes. Deep links skip it. -->
+  <script>
+    (function () {
+      var KEY = 'bb_landing_seen';
+      var tracking = /^(utm_.*|fbclid|gclid|igsh|igshid)$/i;
+      var deep = !!window.location.hash;
+      try {
+        new URLSearchParams(window.location.search).forEach(function (v, k) {
+          if (!tracking.test(k)) deep = true;
+        });
+      } catch (e) {}
+      var seen = false;
+      try {
+        if (deep) sessionStorage.setItem(KEY, '1');
+        seen = sessionStorage.getItem(KEY) === '1';
+      } catch (e) {}
+      if (!deep && !seen) document.documentElement.classList.add('bb-landing-on');
+    })();
+  </script>
+  <script src="js/config.js?v=15"></script>
   <link rel="stylesheet" href="css/theme.css?v=7" />
-  <link rel="stylesheet" href="css/layout.css?v=10" />
+  <link rel="stylesheet" href="css/layout.css?v=20" />
   <link rel="stylesheet" href="css/workout.css" />
   <link rel="stylesheet" href="css/modals.css" />
   <link rel="stylesheet" href="css/features.css?v=3" />
@@ -26,6 +45,20 @@
 
   <!-- Global Floating Toast Notification (Visible Above All Views & Modals) -->
   <div id="toast-banner" style="display: none;" role="status" aria-live="polite" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] w-[92%] max-w-sm px-4 py-2.5 rounded-2xl bg-mustard text-nocturnal retro-border text-xs font-bold text-center retro-shadow-lg pointer-events-none"></div>
+
+  <!-- LANDING GATEWAY (#landing-view): first visit per session -->
+  <section id="landing-view" aria-labelledby="landing-title">
+    <button type="button" onclick="window.bbAction('toggle-lang', this)" data-action="toggle-lang" aria-label="Switch Language" class="bb-landing-lang">
+      <span class="lang-flag-icon">🇬🇧</span>
+    </button>
+    <div class="bb-landing-copy">
+      <h1 id="landing-title" data-i18n="landing_headline">Press play.
+Pour it up.
+Work it out.</h1>
+      <p data-i18n="landing_sub">Your workout lounge. Pick a pour, hit the timer, leave feeling better than you walked in.</p>
+      <button type="button" id="landing-enter" data-i18n="landing_cta" class="bb-landing-cta">Enter the Lounge</button>
+    </div>
+  </section>
 
   <!-- Top 70s Disco Mood Board Color Ribbon -->
   <div class="w-full h-2.5 flex border-b-2 border-cream/80" aria-hidden="true">
@@ -45,7 +78,7 @@
     <!-- ===================================================================== -->
     <!-- UNIFIED ANCHORED TOP BAR (SAME LAYOUT & POSITION ON EVERY PAGE)       -->
     <!-- ===================================================================== -->
-    <nav id="global-top-bar" aria-label="Main Navigation" class="mb-3.5 relative z-30">
+    <nav id="global-top-bar" aria-label="Main Navigation" class="mb-3.5">
       <div class="flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-1.5 min-w-0">
           <button
@@ -126,7 +159,7 @@
       </div>
 
       <!-- Collapsible Top Menu Drawer (All Pages + Tip the Bartender) -->
-      <div class="top-menu-drawer mt-2.5 p-2.5 rounded-2xl bg-nocturnal/95 retro-border retro-shadow grid grid-cols-2 gap-1.5" style="display: none;">
+      <div class="top-menu-drawer mt-2.5 p-2.5 rounded-2xl bg-nocturnal/95 grid grid-cols-2 gap-1.5" style="display: none;">
         <button
           type="button"
           onclick="window.bbAction('open-welcome', this)"
@@ -220,12 +253,12 @@
     <!-- SCREEN 1: MINIMAL WELCOME VIEW (#welcome-view)                        -->
     <!-- ===================================================================== -->
     <main id="welcome-view" style="display: block;" class="view-enter">
-      <div class="bb-lounge-hero rounded-[32px] disco-card-glow relative overflow-hidden flex flex-col justify-between min-h-[640px] sm:min-h-[680px] p-5 sm:p-6">
+      <div class="bb-lounge-hero bb-rail-hero rounded-[32px] disco-card-glow relative overflow-hidden p-4 sm:p-5">
 
-        <!-- Top Mini Header (Homely-style emblem + pill) -->
-        <div class="relative z-10 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <div class="w-11 h-11 rounded-full bg-nocturnal/90 border-2 border-cream flex items-center justify-center p-1.5 shadow-md shrink-0">
+        <!-- Editorial header -->
+        <header class="relative z-10">
+          <div class="bb-home-eyebrow">
+            <span class="bb-home-emblem">
               <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" role="img" aria-label="Boogie & Burn">
                 <circle cx="60" cy="60" r="52" stroke="#DA9413" stroke-width="2" stroke-dasharray="4 4" />
                 <circle cx="60" cy="60" r="44" fill="#470B24" />
@@ -235,175 +268,71 @@
                 <line x1="73" y1="73" x2="73" y2="89" stroke="#F6EFE4" stroke-width="2.2" stroke-linecap="round" />
                 <line x1="63" y1="89" x2="83" y2="89" stroke="#F6EFE4" stroke-width="2.2" stroke-linecap="round" />
               </svg>
-            </div>
-            <div class="leading-tight">
-              <span class="block text-[10px] font-mono uppercase tracking-[0.22em] text-mustard font-bold">DISCO FITNESS</span>
-              <span class="block text-xs font-medium text-cream/85">Cocktail Lounge</span>
-            </div>
+            </span>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-mustard">DISCO FITNESS</span>
+          </div>
+          <h1 id="bb-home-heading" class="bb-home-headline font-display font-black text-cream">Boogie &amp; Burn</h1>
+          <p data-i18n="welcome_sub" class="bb-home-lede text-cream/90">
+            Step inside, pick your pour, and move at your own tempo.
+          </p>
+        </header>
+
+        <!-- Left angled edge-flush rail + Vibe of the Day Spotify player -->
+        <div class="bb-stage relative z-10">
+          <div class="bb-rail" role="navigation" aria-labelledby="bb-home-heading">
+            <button type="button" onclick="window.bbAction('open-shuffle', this)" data-action="open-shuffle" class="bb-rail-btn bb-rail-btn-primary retro-btn">
+              <svg class="bb-rail-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" /></svg>
+              <span data-i18n="nav_shuffle">Shuffle</span>
+            </button>
+            <button type="button" onclick="window.bbAction('open-bartender', this)" data-action="open-bartender" class="bb-rail-btn retro-btn">
+              <svg class="bb-rail-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1.5 7.5a2.5 2.5 0 01-5 0L8 3zM12 13v7m-4 0h8" /></svg>
+              <span data-i18n="nav_bartender">Bartender</span>
+            </button>
+            <button type="button" onclick="window.bbAction('open-menu', this)" data-action="open-menu" class="bb-rail-btn retro-btn">
+              <svg class="bb-rail-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h6m-6 4h6" /></svg>
+              <span data-i18n="nav_full_list">Full List</span>
+            </button>
+            <button type="button" onclick="window.bbAction('open-persona', this)" data-action="open-persona" class="bb-rail-btn retro-btn">
+              <svg class="bb-rail-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+              <span data-i18n="nav_persona">Persona Quiz</span>
+            </button>
           </div>
 
-          <button
-            type="button"
-            onclick="window.bbAction('open-dashboard', this)"
-            data-action="open-dashboard"
-            class="bb-glass-pill px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-semibold text-cream hover:border-mustard transition"
-          >
-            <svg class="w-4 h-4 text-mustard" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
+          <div class="bb-main">
+            <div class="bb-vibe-card">
+              <div class="bb-vibe-header">
+                <span class="bb-vibe-dot" aria-hidden="true"></span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-mustard">Vibe of the Day</span>
+              </div>
+              <iframe
+id="vibe-spotify-embed"
+                data-testid="embed-iframe"
+                style="border-radius:12px"
+                src="https://open.spotify.com/embed/playlist/1GItObldTDFy4KOAavKrbg?utm_source=generator&theme=0&si=cea25d31b3ee46ce"
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Boogie &amp; Burn — Vibe of the Day Playlist"
+              ></iframe>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary dock -->
+        <!-- Secondary dock -->
+        <div class="bb-home-dock2 relative z-10">
+          <button type="button" onclick="window.bbAction('open-plans', this)" data-action="open-plans" class="bb-bento-card bb-bento-glass bb-dock2-btn retro-btn">
+            <span data-i18n="nav_plans" class="text-cream">4-Week Plan</span>
+          </button>
+          <button type="button" onclick="window.bbAction('open-dashboard', this)" data-action="open-dashboard" class="bb-bento-card bb-bento-glass bb-dock2-btn retro-btn">
+            <span data-i18n="nav_dash" class="text-cream">My Log</span>
             <span id="welcome-history-badge" class="px-1.5 py-0.5 rounded-full bg-mustard text-nocturnal font-mono text-[10px] font-bold leading-none">0</span>
           </button>
         </div>
-
-        <!-- Editorial Hero Copy (Left-aligned so the upper-right disco ball shines) -->
-        <div class="relative z-10 my-auto py-8 max-w-[78%] sm:max-w-[72%]">
-          <h1 class="font-display font-black text-4xl sm:text-5xl tracking-tight text-cream leading-[1.02] drop-shadow-[0_4px_18px_rgba(26,3,13,0.85)]">
-            Boogie<br />&amp; Burn
-          </h1>
-          <p data-i18n="welcome_sub" class="text-sm sm:text-base font-medium text-cream/90 mt-3 leading-relaxed drop-shadow-[0_2px_10px_rgba(26,3,13,0.95)]">
-            Step inside, pick your pour, and move at your own tempo.
-          </p>
-        </div>
-
-        <!-- Bottom Frosted-Glass Bento Dock -->
-        <div class="relative z-10 space-y-2.5">
-          <!-- Primary 2-Up Feature Cards -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onclick="window.bbAction('open-shuffle', this)"
-              data-action="open-shuffle"
-              class="bb-bento-card bb-bento-primary text-left p-3.5 rounded-2xl flex flex-col justify-between min-h-[116px] retro-btn"
-            >
-              <div class="flex items-center justify-between w-full">
-                <div class="w-9 h-9 rounded-xl bg-nocturnal text-mustard flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
-                  </svg>
-                </div>
-                <svg class="w-4 h-4 text-nocturnal/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <div class="mt-3">
-                <span data-i18n="btn_shuffle_title" class="font-display font-black text-base leading-tight text-nocturnal block">Card Shuffle Lounge</span>
-                <span data-i18n="btn_shuffle_sub" class="text-[11px] font-semibold text-nocturnal/75 block mt-0.5 leading-snug">Shuffle the house deck</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.bbAction('open-bartender', this)"
-              data-action="open-bartender"
-              class="bb-bento-card bb-bento-burnt text-left p-3.5 rounded-2xl flex flex-col justify-between min-h-[116px] retro-btn"
-            >
-              <div class="flex items-center justify-between w-full">
-                <div class="w-9 h-9 rounded-xl bg-nocturnal/90 border border-cream/30 text-mustard flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l-1.5 7.5a2.5 2.5 0 01-5 0L8 3zM12 13v7m-4 0h8" />
-                  </svg>
-                </div>
-                <svg class="w-4 h-4 text-cream/80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <div class="mt-3">
-                <span data-i18n="btn_bartender_title" class="font-display font-black text-base leading-tight text-cream block">Let the Bartender Choose</span>
-                <span data-i18n="btn_bartender_sub" class="text-[11px] font-medium text-cream/80 block mt-0.5 leading-snug">Answer 7 quick questions</span>
-              </div>
-            </button>
-          </div>
-
-          <!-- Secondary 2-Up Frosted Cards -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onclick="window.bbAction('open-menu', this)"
-              data-action="open-menu"
-              class="bb-bento-card bb-bento-glass text-left p-3.5 rounded-2xl flex flex-col justify-between min-h-[104px] retro-btn"
-            >
-              <div class="flex items-center justify-between w-full">
-                <div class="w-8 h-8 rounded-lg bg-oxblood/90 border border-mustard/60 text-mustard flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9h6m-6 4h6" />
-                  </svg>
-                </div>
-                <svg class="w-4 h-4 text-mustard" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <div class="mt-2.5">
-                <span data-i18n="btn_menu_title" class="font-display font-black text-sm leading-tight text-cream block">Full Menu List</span>
-                <span data-i18n="btn_menu_sub" class="text-[11px] font-medium text-cream/70 block mt-0.5 leading-snug">Browse by format &amp; target</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onclick="window.bbAction('open-persona', this)"
-              data-action="open-persona"
-              class="bb-bento-card bb-bento-teal text-left p-3.5 rounded-2xl flex flex-col justify-between min-h-[104px] retro-btn"
-            >
-              <div class="flex items-center justify-between w-full">
-                <div class="w-8 h-8 rounded-lg bg-nocturnal/85 border border-mustard/60 text-mustard flex items-center justify-center shrink-0">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                  </svg>
-                </div>
-                <svg class="w-4 h-4 text-mustard" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <div class="mt-2.5">
-                <span data-i18n="btn_persona_title" class="font-display font-black text-sm leading-tight text-cream block">Discover Your Lounge Persona</span>
-                <span data-i18n="btn_persona_sub" class="text-[11px] font-medium text-cream/80 block mt-0.5 leading-snug">10 fun questions • Shareable card</span>
-              </div>
-            </button>
-          </div>
-
-          <!-- 4-Week Plans Bar -->
-          <button
-            type="button"
-            onclick="window.bbAction('open-plans', this)"
-            data-action="open-plans"
-            class="bb-bento-card bb-bento-teal w-full text-left px-3.5 py-3 rounded-2xl flex items-center justify-between gap-3 retro-btn"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-nocturnal/90 border border-mustard/70 text-mustard flex items-center justify-center shrink-0 text-lg leading-none" aria-hidden="true">📅</div>
-              <div class="min-w-0">
-                <span data-i18n="btn_plans_title" class="font-display font-black text-sm text-cream leading-tight block truncate">4-Week Plans</span>
-                <span data-i18n="btn_plans_sub" class="text-[11px] font-medium text-cream/80 block truncate mt-0.5">Guided presets with weekly progression</span>
-              </div>
-            </div>
-            <svg class="w-4 h-4 shrink-0 text-mustard" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          <!-- Bottom Full-Width Dashboard Bar -->
-          <button
-            type="button"
-            onclick="window.bbAction('open-dashboard', this)"
-            data-action="open-dashboard"
-            class="bb-bento-card bb-bento-glass w-full text-left px-3.5 py-3 rounded-2xl flex items-center justify-between gap-3 retro-btn"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-9 h-9 rounded-xl bg-nocturnal/90 border border-mustard/70 text-mustard flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <div class="min-w-0">
-                <span data-i18n="btn_dash_title" class="font-display font-black text-sm text-cream leading-tight block truncate">Personal Dashboard &amp; Logs</span>
-                <span data-i18n="btn_dash_sub" class="text-[11px] font-medium text-peach/85 block truncate mt-0.5">Monthly stats, achievements, activity &amp; mood logs</span>
-              </div>
-            </div>
-            <svg class="w-4 h-4 shrink-0 text-mustard" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-
       </div>
     </main>
 
@@ -1542,22 +1471,29 @@
         <button type="button" onclick="window.bbAction('add-homescreen', this)" data-action="add-homescreen" aria-label="Add to Home Screen" class="bb-circle retro-btn"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg></button>
       </div>
 
-      <!-- Home Screen Persistence Reminder & 1-Tap Backup Banner -->
-      <div id="dashboard-homescreen-reminder" class="rounded-2xl bg-nocturnal/85 p-3.5 space-y-3">
+ <!-- Home Screen Persistence Reminder & 1-Tap Backup Banner (Collapsible, Open by Default) -->
+    <details id="dashboard-homescreen-reminder" open class="rounded-2xl bg-nocturnal/85 p-3.5">
+      <summary class="bb-reminder-summary flex items-center justify-between gap-2 cursor-pointer list-none">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base leading-none shrink-0" aria-hidden="true">📲</span>
+          <span data-i18n="dash_hs_reminder_title" class="font-mono text-[10px] font-bold uppercase tracking-wider text-mustard">
+            Important: Always Launch From Home Screen App
+          </span>
+        </div>
+        <svg class="bb-reminder-chevron w-4 h-4 shrink-0 text-mustard transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </summary>
+
+      <div class="mt-2.5 space-y-3">
         <div class="flex items-start justify-between gap-3">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">📲</span>
-            <div class="min-w-0">
-              <div data-i18n="dash_hs_reminder_title" class="font-mono text-[10px] font-bold uppercase tracking-wider text-mustard">
-                Important: Always Launch From Home Screen App
-              </div>
-              <p data-i18n="dash_hs_reminder_body" class="text-[11px] font-medium text-cream/95 leading-snug mt-1">
-                Add Boogie &amp; Burn to your Home Screen and always open it directly from the Home Screen app icon (not from temporary browser tabs or LINE/Instagram links) to keep track of everything—your workout history, daily activities, moods, and achievements.
-              </p>
-              <p data-i18n="dash_hs_reminder_note2" class="text-[10.5px] font-semibold text-peach/90 leading-snug mt-1">
-                ✦ Keep a safety copy or transfer logs between devices anytime with 1-tap Export / Import Backup below:
-              </p>
-            </div>
+          <div class="min-w-0">
+            <p data-i18n="dash_hs_reminder_body" class="text-[11px] font-medium text-cream/95 leading-snug">
+              Add Boogie &amp; Burn to your Home Screen and always open it directly from the Home Screen app icon (not from temporary browser tabs or LINE/Instagram links) to keep track of everything—your workout history, daily activities, moods, and achievements.
+            </p>
+            <p data-i18n="dash_hs_reminder_note2" class="text-[10.5px] font-semibold text-peach/90 leading-snug mt-1">
+              ✦ Keep a safety copy or transfer logs between devices anytime with 1-tap Export / Import Backup below:
+            </p>
           </div>
           <button
             type="button"
@@ -1595,6 +1531,7 @@
           </button>
         </div>
       </div>
+    </details>
 
       <!-- Top Dashboard Card: Monthly Overview & Theme -->
       <div class="rounded-[26px] disco-card-glow p-4 sm:p-5">
@@ -2517,11 +2454,25 @@
   <!-- Classic scripts sharing one global scope: keep this order (config.js is loaded in <head>). -->
   <script src="js/plans.js?v=6"></script>
   <script src="js/state.js?v=6"></script>
-  <script src="js/share.js?v=8"></script>
+  <script src="js/share.js?v=10"></script>
   <script src="js/workout.js?v=10"></script>
   <script src="js/recipes-custom.js?v=4"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="js/app.js?v=11"></script>
   <script src="js/features.js?v=8"></script>
+<script>
+  (function () {
+    var list = window.ALL_HOUSE_PLAYLISTS || [];
+    var iframe = document.getElementById('vibe-spotify-embed');
+    if (!iframe || !list.length) return;
+
+    // 0 = Sun (Vol. 1) ... 6 = Sat (Vol. 7)
+    var today = list[new Date().getDay() % list.length];
+    var match = today && today.url && today.url.match(/playlist\/([a-zA-Z0-9]+)/);
+    if (!match) return;
+
+    iframe.src = 'https://open.spotify.com/embed/playlist/' + match[1] + '?utm_source=generator&theme=0';
+  })();
+</script>
 </body>
 </html>
 
