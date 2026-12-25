@@ -608,7 +608,7 @@ button * {
 #dashboard-view .disco-card-glow > div:has(> div > #dash-month-kicker) { padding: 14px 18px; }
 
 /* ---- Inner views glass (v7). Lounge (#welcome-view) is deliberately not listed. ---- */
-:is(#deck-back-view, #card-front-view, #menu-view, #bartender-view, #persona-view, #plans-view) {
+:is(#deck-back-view, #card-front-view, #menu-view, #bartender-view, #persona-view, #plans-view, #movemap-view) {
   background:
     linear-gradient(rgba(44, 6, 22, 0.35), rgba(44, 6, 22, 0.35)),
     url('../assets/bg-disco-cocktail.jpeg') center / cover no-repeat !important;
@@ -618,9 +618,9 @@ button * {
   padding: 12px !important;
 }
 /* The entry animation can stop the cards from blurring the artwork. */
-:is(#menu-view, #bartender-view, #persona-view, #plans-view).view-enter { animation: none; }
+:is(#menu-view, #bartender-view, #persona-view, #plans-view, #movemap-view).view-enter { animation: none; }
 
-:is(#deck-back-view, #card-front-view, #menu-view, #bartender-view, #persona-view, #plans-view)
+:is(#deck-back-view, #card-front-view, #menu-view, #bartender-view, #persona-view, #plans-view, #movemap-view)
   :is(.disco-card-glow, div[class*="bg-nocturnal"], div[class*="bg-mahogany"]),
 #plans-root > div {
   background: rgba(44, 6, 22, 0.46) !important;
@@ -845,7 +845,7 @@ html.bb-landing-on:not(.bb-landing-leaving) #global-top-bar {
 .bb-rail {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   margin-left: -16px; /* cancels hero p-4 */
   filter: drop-shadow(0 6px 14px rgba(15, 2, 8, 0.45));
 }
@@ -858,9 +858,9 @@ html.bb-landing-on:not(.bb-landing-leaving) #global-top-bar {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 78px;
-  padding: 12px 10px 12px 6px;
+  gap: 4px;
+  min-height: 62px;
+  padding: 8px 10px 8px 6px;
   border: 0 !important;
   border-radius: 0 !important;
   clip-path: polygon(0 0, 100% 14%, 100% 86%, 0 100%);
@@ -923,14 +923,16 @@ html.bb-landing-on:not(.bb-landing-leaving) #global-top-bar {
   }
   .bb-rail {
     margin-left: -12px;
+    gap: 4px;
   }
   .bb-stage {
     grid-template-columns: 58px minmax(0, 1fr);
     gap: 8px;
   }
   #welcome-view .bb-rail-btn {
-    min-height: 70px;
-    padding: 8px 6px 8px 4px;
+    min-height: 56px;
+    padding: 6px 6px 6px 4px;
+    gap: 3px;
     font-size: 9px;
   }
   .bb-vibe-card {
@@ -947,3 +949,878 @@ html, body { overflow-x: clip; }
 }
 .bb-reminder-summary::-webkit-details-marker { display: none; }
 #dashboard-homescreen-reminder[open] .bb-reminder-chevron { transform: rotate(180deg); }
+
+/* =====================================================================
+   MOVE MAP VIEW (#movemap-view) — Pinned Disco Silhouette + Option 2 List
+   Inherits the inner-view disco cocktail glass background from above.
+   ===================================================================== */
+#movemap-view .mm-shell {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 96px);
+  height: calc(100dvh - 88px - env(safe-area-inset-top, 0px));
+  min-height: 490px;
+  max-height: 820px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+#movemap-view .mm-pinned-top {
+  flex-shrink: 0;
+  padding: 10px 10px 8px;
+  border-radius: 18px 18px 14px 14px;
+  background: rgba(26, 3, 13, 0.56);
+  border: 1px solid rgba(218, 148, 19, 0.25);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  position: relative;
+  z-index: 5;
+}
+
+#movemap-view .mm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#movemap-view .mm-stage-wrap {
+  perspective: 1100px;
+  width: 100%;
+  height: clamp(188px, 27dvh, 232px);
+  position: relative;
+  margin: 0 auto 8px;
+}
+
+#movemap-view .mm-stage-overlay {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  right: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 6;
+}
+
+#movemap-view .mm-view-pill {
+  display: inline-block;
+  font-family: 'Space Mono', 'Noto Sans Thai', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #E4C29F;
+  background: rgba(26, 3, 13, 0.72);
+  border: 1px solid rgba(218, 148, 19, 0.28);
+  padding: 3px 8px;
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+#movemap-view .mm-stage-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#movemap-view .mm-stage-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+#movemap-view .mm-stage-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(218, 148, 19, 0.22) 0%, rgba(142, 17, 55, 0.14) 48%, rgba(26, 3, 13, 0.78) 85%);
+  border: 1px solid rgba(218, 148, 19, 0.22);
+  overflow: hidden;
+}
+
+#movemap-view .mm-stage-face.front { pointer-events: auto; }
+#movemap-view .mm-stage-face.back { transform: rotateY(180deg); pointer-events: none; }
+#movemap-view .mm-stage-card.is-flipped .mm-stage-face.front { pointer-events: none; }
+#movemap-view .mm-stage-card.is-flipped .mm-stage-face.back { pointer-events: auto; }
+
+#movemap-view .mm-disco-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background:
+    repeating-linear-gradient(90deg, rgba(218, 148, 19, 0.15) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(0deg, rgba(218, 148, 19, 0.15) 0 1px, transparent 1px 16px);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+  pointer-events: none;
+}
+
+#movemap-view svg.mm-dancer-svg {
+  width: auto;
+  height: 94%;
+  max-width: 100%;
+  overflow: visible;
+  position: relative;
+  z-index: 2;
+}
+
+#movemap-view .mm-silhouette-base {
+  fill: rgba(20, 3, 11, 0.88);
+  filter: drop-shadow(0 0 14px rgba(218, 148, 19, 0.28));
+  pointer-events: none;
+}
+
+#movemap-view .mm-silhouette-rim {
+  fill: none;
+  stroke: rgba(218, 148, 19, 0.32);
+  stroke-width: 1.15;
+  pointer-events: none;
+}
+
+#movemap-view .mm-zone {
+  cursor: pointer;
+  outline: none;
+}
+
+#movemap-view .mm-zone .mm-zone-fill {
+  fill: rgba(218, 148, 19, 0);
+  stroke: rgba(218, 148, 19, 0.20);
+  stroke-width: 1.0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill 0.18s ease, stroke 0.18s ease;
+}
+
+@media (hover: hover) {
+  #movemap-view .mm-zone:hover .mm-zone-fill {
+    fill: rgba(218, 148, 19, 0.30);
+    stroke: rgba(218, 148, 19, 0.60);
+  }
+}
+
+#movemap-view .mm-zone.active .mm-zone-fill {
+  fill: rgba(218, 148, 19, 0.62);
+  stroke: rgba(245, 185, 58, 0.85);
+  stroke-width: 1.4;
+}
+
+#movemap-view .mm-zone[data-zone="full_body"] .mm-sparkle-shape {
+  fill: rgba(56, 163, 165, 0.45);
+  stroke: #38a3a5;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 8px rgba(56, 163, 165, 0.8));
+  transition: fill 0.18s ease, stroke 0.18s ease, filter 0.18s ease;
+}
+
+#movemap-view .mm-zone[data-zone="full_body"]:hover .mm-sparkle-shape,
+#movemap-view .mm-zone[data-zone="full_body"].active .mm-sparkle-shape {
+  fill: #DA9413;
+  stroke: rgba(245, 185, 58, 0.9);
+  filter: drop-shadow(0 0 14px rgba(218, 148, 19, 0.95));
+}
+
+#movemap-view .mm-zone-label-tag {
+  font-family: 'Space Mono', 'Noto Sans Thai', monospace;
+  font-size: 7.5px;
+  font-weight: 700;
+  fill: rgba(246, 239, 228, 0.82);
+  pointer-events: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Single scrollable row of quick-tap zone pills */
+#movemap-view .mm-quick-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+#movemap-view .mm-quick-pills::-webkit-scrollbar { display: none; }
+
+#movemap-view .mm-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 148, 19, 0.26);
+  background: rgba(26, 3, 13, 0.65);
+  color: #F6EFE4;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#movemap-view .mm-pill.active {
+  background: linear-gradient(160deg, rgba(245, 185, 58, 0.95) 0%, rgba(218, 148, 19, 0.86) 100%);
+  color: #1A030D;
+  border-color: rgba(245, 185, 58, 0.72);
+  box-shadow: 0 0 14px rgba(218, 148, 19, 0.42);
+}
+
+/* Pinned zone readout bar */
+#movemap-view .mm-readout {
+  border-radius: 14px;
+  background: rgba(20, 3, 11, 0.72);
+  border: 1px solid rgba(218, 148, 19, 0.30);
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#movemap-view .mm-readout-title {
+  font-family: 'Playfair Display', 'Noto Sans Thai', serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #F6EFE4;
+  margin: 0;
+  line-height: 1.2;
+}
+
+#movemap-view .mm-readout-sub {
+  font-size: 11px;
+  color: rgba(228, 194, 159, 0.85);
+  margin: 1px 0 0;
+  line-height: 1.25;
+}
+
+#movemap-view .mm-count-badge {
+  font-family: 'Space Mono', 'Noto Sans Thai', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(218, 148, 19, 0.20);
+  border: 1px solid rgba(218, 148, 19, 0.50);
+  color: #DA9413;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Scrollable move list area below pinned silhouette */
+#movemap-view .mm-scroll-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 9px 1px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(218, 148, 19, 0.4) transparent;
+}
+
+#movemap-view .mm-filter-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+#movemap-view .mm-filter-row::-webkit-scrollbar { display: none; }
+
+#movemap-view .mm-filter-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 148, 19, 0.24);
+  background: rgba(26, 3, 13, 0.62);
+  color: rgba(246, 239, 228, 0.82);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#movemap-view .mm-filter-chip.active {
+  background: rgba(17, 95, 120, 0.78);
+  border-color: rgba(56, 163, 165, 0.65);
+  color: #FFF9F0;
+}
+
+#movemap-view .mm-move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#movemap-view .mm-empty-prompt {
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 16px;
+  background: rgba(26, 3, 13, 0.52);
+  border: 1px dashed rgba(246, 239, 228, 0.24);
+  color: rgba(246, 239, 228, 0.80);
+  font-size: 12.5px;
+  line-height: 1.5;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Option 2 Move Row Card */
+#movemap-view .mm-move-card {
+  border-radius: 16px;
+  background: rgba(26, 3, 13, 0.68);
+  border: 1px solid rgba(218, 148, 19, 0.22);
+  padding: 10px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.16s ease;
+}
+#movemap-view .mm-move-card.expanded {
+  border-color: rgba(218, 148, 19, 0.60);
+}
+
+#movemap-view .mm-move-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#movemap-view .mm-move-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(44, 6, 22, 0.85);
+  border: 1px solid rgba(218, 148, 19, 0.35);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#movemap-view .mm-move-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#movemap-view .mm-move-thumb .mm-thumb-fallback {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #DA9413;
+  display: none;
+}
+#movemap-view .mm-move-thumb.no-img img { display: none; }
+#movemap-view .mm-move-thumb.no-img .mm-thumb-fallback { display: block; }
+
+#movemap-view .mm-move-main {
+  flex: 1;
+  min-width: 0;
+}
+
+#movemap-view .mm-move-title-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+#movemap-view .mm-move-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F6EFE4;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+#movemap-view .mm-move-cat {
+  font-family: 'Space Mono', monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #E4C29F;
+  opacity: 0.85;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#movemap-view .mm-move-muscles {
+  font-size: 11px;
+  color: rgba(246, 239, 228, 0.72);
+  margin-bottom: 7px;
+  line-height: 1.3;
+}
+
+#movemap-view .mm-move-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#movemap-view .mm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#movemap-view .mm-chip-guide {
+  border: 1px solid rgba(218, 148, 19, 0.26);
+  background: rgba(246, 239, 228, 0.07);
+  color: #F6EFE4;
+}
+
+#movemap-view .mm-chip-pours {
+  border: 1px solid rgba(218, 148, 19, 0.55);
+  background: rgba(218, 148, 19, 0.16);
+  color: #DA9413;
+}
+#movemap-view .mm-chip-pours.open {
+  background: linear-gradient(160deg, rgba(245, 185, 58, 0.95) 0%, rgba(218, 148, 19, 0.86) 100%);
+  color: #1A030D;
+  border-color: rgba(245, 185, 58, 0.72);
+}
+
+#movemap-view .mm-chip-muted {
+  border: 1px solid rgba(246, 239, 228, 0.16);
+  background: rgba(246, 239, 228, 0.04);
+  color: rgba(228, 194, 159, 0.65);
+  cursor: default;
+}
+
+#movemap-view .mm-zero-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(17, 95, 120, 0.38);
+  border: 1px solid rgba(214, 244, 252, 0.35);
+  color: #D6F4FC;
+  margin-left: auto;
+}
+
+/* Inline Pours Accordion Drawer */
+#movemap-view .mm-pours-drawer {
+  display: none;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(246, 239, 228, 0.12);
+}
+#movemap-view .mm-move-card.expanded .mm-pours-drawer {
+  display: block;
+}
+
+#movemap-view .mm-pours-hint {
+  font-family: 'Space Mono', 'Noto Sans Thai', monospace;
+  font-size: 9.5px;
+  color: rgba(228, 194, 159, 0.8);
+  margin: 0 0 6px;
+}
+
+#movemap-view .mm-pours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#movemap-view .mm-pour-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 12px;
+  background: rgba(44, 6, 22, 0.72);
+  border: 1px solid rgba(218, 148, 19, 0.24);
+  color: #F6EFE4;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+#movemap-view .mm-pour-item:hover {
+  border-color: #DA9413;
+}
+#movemap-view .mm-pour-item:active {
+  transform: scale(0.985);
+}
+
+#movemap-view .mm-pour-glass {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(20, 3, 11, 0.82);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#movemap-view .mm-pour-glass svg {
+  width: 100%;
+  height: 100%;
+}
+
+#movemap-view .mm-pour-name {
+  font-family: 'Playfair Display', 'Noto Sans Thai', serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #F6EFE4;
+  line-height: 1.2;
+}
+
+#movemap-view .mm-pour-meta {
+  font-family: 'Space Mono', 'Noto Sans Thai', monospace;
+  font-size: 9.5px;
+  color: #E4C29F;
+  margin-top: 1px;
+}
+
+#movemap-view .mm-phase-note {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(44, 6, 22, 0.55);
+  border: 1px solid rgba(218, 148, 19, 0.22);
+  font-size: 11.5px;
+  color: rgba(246, 239, 228, 0.85);
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #movemap-view .mm-stage-card { transition: none; }
+}
+
+/* =====================================================================
+   GLOBAL POLISH (v22):
+   1. Remove harsh white/cream outer outlines everywhere
+   2. Modernize #move-guide-modal & modals to disco-cocktail glass theme
+   3. Pin #global-top-bar with position: fixed on every screen
+   ===================================================================== */
+
+/* ---- 1. Remove white outer outlines on cards, borders & active pills ---- */
+.disco-card-glow {
+  border: 1px solid rgba(218, 148, 19, 0.28) !important;
+  box-shadow: 0 16px 38px rgba(10, 2, 6, 0.58), 0 0 22px rgba(218, 148, 19, 0.12) !important;
+}
+
+.retro-border {
+  border: 1px solid rgba(218, 148, 19, 0.32) !important;
+}
+
+.retro-border-soft {
+  border: 1px solid rgba(218, 148, 19, 0.20) !important;
+}
+
+/* Soften bright white Tailwind border-cream utilities on buttons & panels */
+:is(button, a, label).retro-btn {
+  border-color: rgba(218, 148, 19, 0.30) !important;
+}
+:is(button, a, label).retro-btn.bg-mustard {
+  border-color: rgba(245, 185, 58, 0.55) !important;
+}
+:is(button, a, label).retro-btn.bg-teal,
+:is(button, a, label).retro-btn.bg-deepteal {
+  border-color: rgba(56, 163, 165, 0.55) !important;
+}
+
+/* Welcome screen buttons: replace bright white rim with warm subtle glass rim */
+#welcome-view .bb-bento-card,
+#welcome-view .bb-glass-pill,
+#welcome-view .retro-btn {
+  border: 1px solid rgba(218, 148, 19, 0.30) !important;
+}
+
+/* ---- 2. Restyle Move Guide Modal (#move-guide-modal) & modals to match theme ---- */
+:is(#move-guide-modal, #homescreen-modal, #phase-picker-modal, #tip-modal, #share-fallback-modal, #save-image-modal, [role="dialog"]) > .disco-card-glow,
+#photo-crop-modal > div {
+  background:
+    linear-gradient(rgba(28, 4, 14, 0.62), rgba(20, 3, 11, 0.78)),
+    url('../assets/bg-disco-cocktail.jpeg') center / cover no-repeat !important;
+  border: 1px solid rgba(218, 148, 19, 0.28) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 24px 56px rgba(8, 1, 5, 0.76), 0 0 28px rgba(218, 148, 19, 0.12) !important;
+}
+
+/* Move Guide Modal (#move-guide-modal) interior frosted glass panels */
+#move-guide-modal > .disco-card-glow > :first-child {
+  padding: 12px 14px !important;
+  margin-bottom: 12px !important;
+  border-radius: 20px !important;
+  background: rgba(44, 6, 22, 0.56) !important;
+  border: 1px solid rgba(218, 148, 19, 0.26) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+#move-guide-modal #mg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Illustration wrapper, Target Muscles card & Form Cues card inside #mg-body */
+#move-guide-modal #mg-body :is(div, figure, section)[class*="bg-"],
+#move-guide-modal #mg-body :is(div, figure, section)[class*="rounded"] {
+  background: rgba(44, 6, 22, 0.54) !important;
+  border: 1px solid rgba(218, 148, 19, 0.24) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Keep the exercise artwork crisp with a subtle gold edge and zero white outline */
+#move-guide-modal #mg-body img {
+  border: 1px solid rgba(218, 148, 19, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+/* Step number badges inside #mg-body */
+#move-guide-modal #mg-body :is(span, div)[class*="bg-mustard"] {
+  background: linear-gradient(160deg, rgba(245, 185, 58, 0.92), rgba(218, 148, 19, 0.80)) !important;
+  border: 1px solid rgba(245, 185, 58, 0.50) !important;
+  color: #1A030D !important;
+  box-shadow: none !important;
+}
+
+/* Action links/buttons inside #mg-body (e.g. Google / Video lookup) */
+#move-guide-modal #mg-body :is(a, button) {
+  background: linear-gradient(160deg, rgba(71, 11, 36, 0.70) 0%, rgba(44, 6, 22, 0.56) 100%) !important;
+  border: 1px solid rgba(218, 148, 19, 0.34) !important;
+  color: #F6EFE4 !important;
+  box-shadow: var(--lg-spec-top), 0 6px 16px -4px rgba(15, 2, 8, 0.55) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Keep PromptPay QR card inside #tip-modal white so Thai banking apps scan it reliably */
+#tip-modal .bg-white {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(218, 148, 19, 0.30) !important;
+}
+
+/* ---- 3. Truly Pin #global-top-bar to Top on Every Screen ---- */
+#global-top-bar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 32rem !important; /* matches Tailwind max-w-lg */
+  margin: 0 auto !important;
+  z-index: 45 !important;
+  padding: max(8px, env(safe-area-inset-top, 0px)) 16px 8px !important;
+}
+
+#global-top-bar::before {
+  border-radius: 0 0 18px 18px !important;
+  border-bottom: 1px solid rgba(218, 148, 19, 0.28) !important;
+  background: rgba(24, 3, 12, 0.88) !important;
+  box-shadow: 0 8px 24px rgba(10, 2, 6, 0.45);
+}
+
+/* Offset the main content shell below the fixed nav bar on every screen */
+body > div.max-w-lg {
+  padding-top: calc(58px + env(safe-area-inset-top, 0px)) !important;
+}
+
+/* Hide the top ribbon's white bottom border and keep it neatly behind the fixed bar */
+body > div.w-full.h-2\.5 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px !important;
+  border-bottom: 0 !important;
+  z-index: 46;
+  pointer-events: none;
+}
+
+/* Keep Move Map viewport height tuned cleanly below the fixed nav bar */
+#movemap-view .mm-shell {
+  height: calc(100vh - 84px);
+  height: calc(100dvh - 78px - env(safe-area-inset-top, 0px));
+}
+
+/* =====================================================================
+   SINGLE-SCREEN HOME FIT & PWA SAFE-AREA TUNING (v23)
+   Ensures #welcome-view (with all 5 rail tabs + bottom 2 dock buttons)
+   fits 100% inside the viewport on iOS Home Screen PWA and mobile
+   browsers with zero vertical scrolling.
+   ===================================================================== */
+
+/* Tighter top shell offset below the fixed nav bar */
+body > div.max-w-lg {
+  padding-top: calc(50px + env(safe-area-inset-top, 0px)) !important;
+}
+
+/* Remove extra body pb-14 bottom padding on single-screen views so the page doesn't scroll */
+body:has(#welcome-view[style*="block"]),
+body:has(#movemap-view[style*="block"]) {
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Lock #welcome-view hero cleanly inside 100dvh minus fixed nav + top/bottom safe areas */
+#welcome-view .bb-rail-hero {
+  height: calc(100vh - 66px);
+  height: calc(100dvh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  min-height: 485px;
+  max-height: 760px;
+  gap: 10px;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+#welcome-view .bb-home-headline {
+  margin-top: 6px;
+  font-size: clamp(1.85rem, 9.2vw, 2.55rem);
+  line-height: 1.04;
+}
+
+/* Prevent single-word Thai orphan wrap ("เอง") and keep header compact */
+#welcome-view .bb-home-lede {
+  margin-top: 4px;
+  max-width: none;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+/* Keep the 5-tab rail + Spotify card vertically balanced inside the remaining stage height */
+#welcome-view .bb-stage {
+  min-height: 0;
+}
+
+@media (max-width: 430px) {
+  #welcome-view .bb-rail-hero {
+    padding: 12px 12px 12px !important;
+    gap: 8px;
+  }
+  #welcome-view .bb-rail-btn {
+    min-height: 50px;
+    padding: 5px 6px 5px 4px;
+    gap: 2px;
+    font-size: 9px;
+  }
+  #welcome-view .bb-dock2-btn {
+    min-height: 42px;
+  }
+}
+
+/* Short viewports (e.g. iPhone SE / compact Android): tighten slightly more */
+@media (max-height: 720px) {
+  #welcome-view .bb-home-eyebrow { gap: 6px; }
+  #welcome-view .bb-home-emblem { width: 22px; height: 22px; }
+  #welcome-view .bb-home-headline { font-size: 1.75rem; margin-top: 4px; }
+  #welcome-view .bb-rail-btn { min-height: 46px; }
+}
+
+/* Match Move Map shell height to the exact same safe-area formula */
+#movemap-view .mm-shell {
+  height: calc(100vh - 90px);
+  height: calc(100dvh - 88px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  min-height: 460px;
+}
+
+/* ---- Move Map Pour Card & Inline Preview Drawer (v24) ---- */
+#movemap-view .mm-pour-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 9px;
+  border-radius: 13px;
+  background: rgba(44, 6, 22, 0.72);
+  border: 1px solid rgba(218, 148, 19, 0.24);
+  color: #F6EFE4;
+  transition: border-color 0.15s ease;
+}
+
+#movemap-view .mm-pour-card.is-preview-open {
+  border-color: rgba(218, 148, 19, 0.55);
+  background: rgba(36, 5, 18, 0.84);
+}
+
+#movemap-view .mm-pour-open {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  transition: opacity 0.14s ease, transform 0.1s ease;
+}
+
+#movemap-view .mm-pour-open:active {
+  transform: scale(0.985);
+}
+
+#movemap-view .mm-pour-preview-btn {
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(218, 148, 19, 0.28);
+  background: rgba(20, 3, 11, 0.58);
+  color: #E4C29F;
+  font-family: 'Space Mono', 'Noto Sans Thai', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+@media (hover: hover) {
+  #movemap-view .mm-pour-preview-btn:hover {
+    border-color: rgba(218, 148, 19, 0.58);
+    color: #F6EFE4;
+  }
+}
+
+#movemap-view .mm-pour-preview-btn.open {
+  background: rgba(218, 148, 19, 0.20);
+  border-color: rgba(218, 148, 19, 0.62);
+  color: #DA9413;
+}
+
+#movemap-view .mm-pour-preview-drawer {
+  border-top: 1px solid rgba(218, 148, 19, 0.20) !important;
+  color: rgba(246, 239, 228, 0.92);
+  font-size: 11.5px;
+}
+
+/* ---- Dynamic Dialogs (Recipe Builder, Recipe Picker, Plan Receipt) Glass Polish (v25) ---- */
+[role="dialog"]:not(#move-guide-modal):not(#phase-picker-modal):not(#photo-crop-modal) > .disco-card-glow > :first-child {
+  padding: 12px 14px !important;
+  border-radius: 20px !important;
+  background: rgba(44, 6, 22, 0.56) !important;
+  border: 1px solid rgba(218, 148, 19, 0.26) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+[role="dialog"] .sticky.bg-nocturnal {
+  background: rgba(26, 3, 13, 0.86) !important;
+  border-color: rgba(218, 148, 19, 0.34) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}

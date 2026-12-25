@@ -122,7 +122,11 @@
     for (var x in v) s = s.replace('{' + x + '}', String(v[x]));
     return s;
   }
-  function moveKey(s) { return mgTokens(s).join(' ') || s.toLowerCase(); }
+  function moveKey(s) {
+    var clean = String(s || '').replace(/&/g, ' ').replace(/\band\b/gi, ' ');
+    var toks = (typeof mgTokens === 'function' ? mgTokens(clean) : clean.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/)).filter(Boolean);
+    return toks.join(' ') || clean.toLowerCase().trim();
+  }
   // Form Guide library first, then every move used by the built-in recipes.
   function library() {
     var seen = {}, out = [];
@@ -404,7 +408,7 @@
           info.title = t('cr_guide', { name: m.name });
           info.setAttribute('aria-label', info.title);
           // Same Form Guide as the Lounge checklist (it falls back to a Google search by itself).
-          info.onclick = function () { window.openMoveGuide((reps(m.reps) ? reps(m.reps) + ' ' : '') + m.name); };
+          info.onclick = function () { if (typeof playSoftClick === 'function') playSoftClick(); window.openMoveGuide((reps(m.reps) ? reps(m.reps) + ' ' : '') + m.name); };
           row.append(qty, nm, info);
           [['↑', 'cr_up', -1], ['↓', 'cr_down', 1], ['✕', 'cr_remove', 0]].forEach(function (a) {
             var b = el('button', 'w-8 h-10 shrink-0 rounded-xl retro-btn ' + ui.DARK, a[0]);
@@ -438,11 +442,34 @@
           a.href = ui.google(q); a.target = '_blank'; a.rel = 'noopener noreferrer';
           box.append(use, a); results.appendChild(box);
         }
+        var pvLabel = t('rp_preview') !== 'rp_preview' ? t('rp_preview') : (state.lang === 'th' ? 'ดูท่า' : 'Preview');
         hits.forEach(function (n) {
-          var b = el('button', ui.CTL + ui.DARK + ' w-full !justify-start !text-left normal-case', '＋ ' + trDynamicText(n));
+          var row = el('div', 'flex items-center gap-1.5');
+          var b = el('button', ui.CTL + ui.DARK + ' flex-1 min-w-0 !justify-start !text-left normal-case break-words', '＋ ' + trDynamicText(n));
           b.dataset.move = n;
-          b.onclick = function () { add(n); };
-          results.appendChild(b);
+          b.onclick = function () {
+            if (typeof playSoftClick === 'function') playSoftClick();
+            add(n);
+          };
+
+          var pv = el('button', 'min-h-[40px] px-2.5 py-2 shrink-0 rounded-xl bg-nocturnal border border-mustard/40 text-mustard font-mono text-[10px] font-bold uppercase tracking-wide retro-shadow-sm retro-btn inline-flex items-center justify-center gap-1');
+          pv.type = 'button';
+          pv.dataset.movePreview = n;
+          pv.title = t('cr_guide', { name: n });
+          pv.setAttribute('aria-label', pv.title);
+          pv.innerHTML =
+            '<svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />' +
+              '<circle cx="12" cy="12" r="3" />' +
+            '</svg>' +
+            '<span>' + mgEsc(pvLabel) + '</span>';
+          pv.onclick = function () {
+            if (typeof playSoftClick === 'function') playSoftClick();
+            if (typeof window.openMoveGuide === 'function') window.openMoveGuide(n);
+          };
+
+          row.append(b, pv);
+          results.appendChild(row);
         });
       }
       search.oninput = find;

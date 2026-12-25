@@ -193,7 +193,7 @@ function switchView(viewName) {
   updateTopMenusUI();
   updateNavActiveUI();
   updatePlanBackUI();
-  var views = ['welcome', 'lounge', 'menu', 'bartender', 'persona', 'dashboard', 'plans'];
+  var views = ['welcome', 'lounge', 'menu', 'bartender', 'persona', 'dashboard', 'plans', 'movemap'];
   for (var i = 0; i < views.length; i++) {
     var v = views[i];
     var el = document.getElementById(v + '-view');
@@ -204,6 +204,7 @@ function switchView(viewName) {
   if (viewName === 'persona') renderPersonaSurvey();
   if (viewName === 'dashboard') renderDashboardView();
   if (viewName === 'plans') renderPlansView();
+  if (viewName === 'movemap' && window.renderMoveMapView) window.renderMoveMapView();
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
 }
 
@@ -933,6 +934,12 @@ function handleAction(action, el) {
     return;
   }
 
+  if (action === 'open-movemap') {
+    playSoftClick();
+    switchView('movemap');
+    return;
+  }
+
   if (action === 'open-bartender') {
     playSoftClick();
     state.quizStep = 0;
@@ -978,6 +985,7 @@ function handleAction(action, el) {
     if (state.currentView === 'persona') renderPersonaSurvey();
     if (state.currentView === 'dashboard') renderDashboardView();
     if (state.currentView === 'plans') renderPlansView();
+    if (state.currentView === 'movemap' && window.renderMoveMapView) window.renderMoveMapView();
     if (isPhasePickerOpen()) renderPhasePicker();
     if (MG.open) renderMoveGuide();
     return;
@@ -2005,6 +2013,7 @@ function applyRecipes(rawList) {
   if (state.currentView === 'dashboard') renderWorkoutHistoryList();
   // Plan day buttons depend on WORKOUTS; refresh them when recipes arrive after the Plans screen opened.
   if (state.currentView === 'plans') renderPlansView();
+  if (window.refreshMoveMapData) window.refreshMoveMapData();
   return true;
 }
 
@@ -2014,6 +2023,7 @@ function loadExternalData() {
     if (arr && arr.length) {
       BASE_MOVES = arr;
       rebuildMoveIndex();
+      if (window.refreshMoveMapData) window.refreshMoveMapData();
     }
   }).catch(function () { /* keep graceful fallback: guide shows Google lookup only */ });
 
@@ -2030,6 +2040,7 @@ function loadExternalData() {
       rebuildMoveIndex();
       updatePhaseButtonsUI();
       if (state.currentView === 'plans') renderPlansView();
+      if (window.refreshMoveMapData) window.refreshMoveMapData();
     }
   }).catch(function () { /* offline: warm-up / cool-down buttons stay hidden */ });
 
